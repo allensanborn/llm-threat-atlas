@@ -67,10 +67,17 @@ const ROLE = { entry: 'Entry', carrier: 'Carrier', impact: 'Impact', persists: '
 const walk = (r, n) => h('a', { class: 'pg', href: `c4/#/view/${r.risk.toLowerCase()}_${n.toLowerCase()}/`, title: `Step through scenario ${n}` }, n)
 
 // Per element: which roles it plays in this risk's scenarios, and what happens to it there.
-function spreadTable(r) {
+// Harm filter for "How it spreads": null = all scenarios; otherwise one impact type, matching the
+// per-type LikeC4 views tools/gen-c4.mjs writes for risks that mix types (keys must stay in sync).
+const IMPACT_KEY = { disclosure: 'leaks', integrity: 'poisons', 'unauthorized-action': 'actions', 'availability-cost': 'cost' }
+let harm = null
+let shownRisk = null
+const harmTypes = r => [...new Set(r.scenarios.map(s => s.impact.type))]
+
+function spreadTable(r, type) {
   const rows = {}
   const row = id => (rows[id] ??= { roles: new Set(), ids: new Set(), what: [] })
-  for (const s of r.scenarios) {
+  for (const s of r.scenarios.filter(s => !type || s.impact.type === type)) {
     const p = s.path.filter(st => st.from !== st.to)
     if (!p.length) continue
     const n = s.id.split('-')[1]
@@ -93,6 +100,8 @@ function spreadTable(r) {
 function select(id, tab = 'spread') {
   for (const b of document.querySelectorAll('.chip')) b.setAttribute('aria-pressed', String(b.dataset.risk === id))
   history.replaceState(null, '', `#${id}/${tab}`)
+  if (id !== shownRisk) harm = null
+  shownRisk = id
   const r = risk[id]
   const ring = g.rings.find(x => x.risks.includes(id))
   const body = h('div', { class: 'tabbody' })
@@ -110,24 +119,32 @@ function select(id, tab = 'spread') {
 }
 
 const render = {
-  spread: r => [
+  spread: r => {
+    const types = harmTypes(r)
+    const view = harm && types.length > 1 ? `${r.risk.toLowerCase()}_${IMPACT_KEY[harm]}` : r.risk.toLowerCase()
+    const count = t => r.scenarios.filter(s => s.impact.type === t).length
+    return [
+    types.length > 1 ? h('div', { class: 'harms', role: 'group', 'aria-label': 'Show scenarios by kind of harm' },
+      h('button', { class: 'xref', 'aria-pressed': String(!harm), onclick: () => { harm = null; select(r.risk, 'spread') } }, `All (${r.scenarios.length})`),
+      types.map(t => h('button', { class: `xref harm-${t}`, 'aria-pressed': String(harm === t), onclick: () => { harm = t; select(r.risk, 'spread') } }, `${IMPACT[t]} (${count(t)})`))) : null,
     h('ul', { class: 'legend' },
       h('li', { class: 'role entry' }, 'Entry: where attacker input gets in'),
       h('li', { class: 'role carrier' }, 'Carrier: passes it on'),
       h('li', { class: 'role impact' }, 'Impact: where harm lands'),
       h('li', { class: 'role persists' }, 'Stays infected: keeps poisoned state for later sessions')),
     h('p', { class: 'hint' }, 'Only elements on an attack path are drawn. Red dashed arrows are attack steps, labelled with scenario numbers. Figure 4 places this risk at ', r.placed_at.map(elName).join(', '), '.'),
-    h('likec4-view', { 'view-id': r.risk.toLowerCase(), browser: 'true' }),
-    h('p', {}, h('a', { href: `c4/#/view/${r.risk.toLowerCase()}/` }, 'Open in the diagram app →')),
+    h('likec4-view', { 'view-id': view, browser: 'true' }),
+    h('p', {}, h('a', { href: `c4/#/view/${view}/` }, 'Open in the diagram app →')),
     h('table', { class: 'spread' },
       h('thead', {}, h('tr', {}, h('th', {}, 'Element'), h('th', {}, 'Role'), h('th', {}, 'What happens there (scenario: step)'))),
-      h('tbody', {}, spreadTable(r).map(([id, x]) => h('tr', {},
+      h('tbody', {}, spreadTable(r, types.length > 1 ? harm : null).map(([id, x]) => h('tr', {},
         h('td', {}, elName(id)),
         h('td', {}, [...x.roles].map(k => h('span', { class: `role ${k}` }, ROLE[k]))),
         h('td', {}, x.what.length
           ? h('ul', {}, x.what.map(([n, t]) => h('li', {}, walk(r, n), ' ', t)))
           : [...x.ids].map(n => walk(r, n)).concat(x.roles.has('entry') ? ' attacker input enters here' : ' starts a step from here')))))),
-  ],
+    ]
+  },
   scenarios: r => r.scenarios.map(s => h('article', { class: 'card' },
     h('h3', {}, `${s.id.split('-')[1]} · ${s.title} `, page(s.page)),
     h('p', {}, h('span', { class: `impact ${s.impact.type}` }, IMPACT[s.impact.type]), ' at ', s.impact.at.map(elName).join(', '), ': ', s.impact.what),

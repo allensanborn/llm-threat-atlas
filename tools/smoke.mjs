@@ -23,6 +23,12 @@ for (const r of ['LLM04', 'LLM08', 'LLM10']) {
   await page.waitForTimeout(1200)
   if (!(await page.locator('likec4-view').count())) fails.push(`${r}: no diagram`)
 }
+await page.getByRole('button', { name: /^LLM01/ }).first().click()
+await page.getByRole('button', { name: /^Data leaks/ }).click()
+await page.waitForTimeout(1500)
+const harmView = await page.locator('likec4-view').getAttribute('view-id')
+if (harmView !== 'llm01_leaks') fails.push(`LLM01 harm filter: view ${harmView}, want llm01_leaks`)
+if (SHOTS) await page.screenshot({ path: `${SHOTS}/llm01-leaks.png` })
 await page.fill('#lookup-q', 'AML.TA0004')
 const hits = await page.locator('#lookup-out .hit').count()
 if (!hits) fails.push('lookup AML.TA0004: no hits')

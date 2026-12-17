@@ -23,106 +23,196 @@ specification {
   tag llm01_carrier
   tag llm01_impact
   tag llm01_persists
-  tag llm01_def_bound
-  tag llm01_def_reduce
-  tag llm01_def_detect
-  tag llm01_def_govern
   tag llm01_atk
+  tag llm01_actions_source
+  tag llm01_actions_entry
+  tag llm01_actions_carrier
+  tag llm01_actions_impact
+  tag llm01_actions_persists
+  tag llm01_actions_atk
+  tag llm01_leaks_source
+  tag llm01_leaks_entry
+  tag llm01_leaks_carrier
+  tag llm01_leaks_impact
+  tag llm01_leaks_persists
+  tag llm01_leaks_atk
+  tag llm01_poisons_source
+  tag llm01_poisons_entry
+  tag llm01_poisons_carrier
+  tag llm01_poisons_impact
+  tag llm01_poisons_persists
+  tag llm01_poisons_atk
   tag llm02_source
   tag llm02_entry
   tag llm02_carrier
   tag llm02_impact
   tag llm02_persists
-  tag llm02_def_bound
-  tag llm02_def_reduce
-  tag llm02_def_detect
-  tag llm02_def_govern
   tag llm02_atk
   tag llm03_source
   tag llm03_entry
   tag llm03_carrier
   tag llm03_impact
   tag llm03_persists
-  tag llm03_def_bound
-  tag llm03_def_reduce
-  tag llm03_def_detect
-  tag llm03_def_govern
   tag llm03_atk
   tag llm04_source
   tag llm04_entry
   tag llm04_carrier
   tag llm04_impact
   tag llm04_persists
-  tag llm04_def_bound
-  tag llm04_def_reduce
-  tag llm04_def_detect
-  tag llm04_def_govern
   tag llm04_atk
+  tag llm04_actions_source
+  tag llm04_actions_entry
+  tag llm04_actions_carrier
+  tag llm04_actions_impact
+  tag llm04_actions_persists
+  tag llm04_actions_atk
+  tag llm04_poisons_source
+  tag llm04_poisons_entry
+  tag llm04_poisons_carrier
+  tag llm04_poisons_impact
+  tag llm04_poisons_persists
+  tag llm04_poisons_atk
   tag llm05_source
   tag llm05_entry
   tag llm05_carrier
   tag llm05_impact
   tag llm05_persists
-  tag llm05_def_bound
-  tag llm05_def_reduce
-  tag llm05_def_detect
-  tag llm05_def_govern
   tag llm05_atk
+  tag llm05_poisons_source
+  tag llm05_poisons_entry
+  tag llm05_poisons_carrier
+  tag llm05_poisons_impact
+  tag llm05_poisons_persists
+  tag llm05_poisons_atk
+  tag llm05_actions_source
+  tag llm05_actions_entry
+  tag llm05_actions_carrier
+  tag llm05_actions_impact
+  tag llm05_actions_persists
+  tag llm05_actions_atk
   tag llm06_source
   tag llm06_entry
   tag llm06_carrier
   tag llm06_impact
   tag llm06_persists
-  tag llm06_def_bound
-  tag llm06_def_reduce
-  tag llm06_def_detect
-  tag llm06_def_govern
   tag llm06_atk
+  tag llm06_cost_source
+  tag llm06_cost_entry
+  tag llm06_cost_carrier
+  tag llm06_cost_impact
+  tag llm06_cost_persists
+  tag llm06_cost_atk
+  tag llm06_leaks_source
+  tag llm06_leaks_entry
+  tag llm06_leaks_carrier
+  tag llm06_leaks_impact
+  tag llm06_leaks_persists
+  tag llm06_leaks_atk
   tag llm07_source
   tag llm07_entry
   tag llm07_carrier
   tag llm07_impact
   tag llm07_persists
-  tag llm07_def_bound
-  tag llm07_def_reduce
-  tag llm07_def_detect
-  tag llm07_def_govern
   tag llm07_atk
+  tag llm07_poisons_source
+  tag llm07_poisons_entry
+  tag llm07_poisons_carrier
+  tag llm07_poisons_impact
+  tag llm07_poisons_persists
+  tag llm07_poisons_atk
+  tag llm07_actions_source
+  tag llm07_actions_entry
+  tag llm07_actions_carrier
+  tag llm07_actions_impact
+  tag llm07_actions_persists
+  tag llm07_actions_atk
   tag llm08_source
   tag llm08_entry
   tag llm08_carrier
   tag llm08_impact
   tag llm08_persists
-  tag llm08_def_bound
-  tag llm08_def_reduce
-  tag llm08_def_detect
-  tag llm08_def_govern
   tag llm08_atk
   tag llm09_source
   tag llm09_entry
   tag llm09_carrier
   tag llm09_impact
   tag llm09_persists
-  tag llm09_def_bound
-  tag llm09_def_reduce
-  tag llm09_def_detect
-  tag llm09_def_govern
   tag llm09_atk
+  tag llm09_poisons_source
+  tag llm09_poisons_entry
+  tag llm09_poisons_carrier
+  tag llm09_poisons_impact
+  tag llm09_poisons_persists
+  tag llm09_poisons_atk
+  tag llm09_leaks_source
+  tag llm09_leaks_entry
+  tag llm09_leaks_carrier
+  tag llm09_leaks_impact
+  tag llm09_leaks_persists
+  tag llm09_leaks_atk
   tag llm10_source
   tag llm10_entry
   tag llm10_carrier
   tag llm10_impact
   tag llm10_persists
+  tag llm10_atk
+  tag llm10_actions_source
+  tag llm10_actions_entry
+  tag llm10_actions_carrier
+  tag llm10_actions_impact
+  tag llm10_actions_persists
+  tag llm10_actions_atk
+  tag llm10_leaks_source
+  tag llm10_leaks_entry
+  tag llm10_leaks_carrier
+  tag llm10_leaks_impact
+  tag llm10_leaks_persists
+  tag llm10_leaks_atk
+  tag llm01_def_bound
+  tag llm01_def_reduce
+  tag llm01_def_detect
+  tag llm01_def_govern
+  tag llm02_def_bound
+  tag llm02_def_reduce
+  tag llm02_def_detect
+  tag llm02_def_govern
+  tag llm03_def_bound
+  tag llm03_def_reduce
+  tag llm03_def_detect
+  tag llm03_def_govern
+  tag llm04_def_bound
+  tag llm04_def_reduce
+  tag llm04_def_detect
+  tag llm04_def_govern
+  tag llm05_def_bound
+  tag llm05_def_reduce
+  tag llm05_def_detect
+  tag llm05_def_govern
+  tag llm06_def_bound
+  tag llm06_def_reduce
+  tag llm06_def_detect
+  tag llm06_def_govern
+  tag llm07_def_bound
+  tag llm07_def_reduce
+  tag llm07_def_detect
+  tag llm07_def_govern
+  tag llm08_def_bound
+  tag llm08_def_reduce
+  tag llm08_def_detect
+  tag llm08_def_govern
+  tag llm09_def_bound
+  tag llm09_def_reduce
+  tag llm09_def_detect
+  tag llm09_def_govern
   tag llm10_def_bound
   tag llm10_def_reduce
   tag llm10_def_detect
   tag llm10_def_govern
-  tag llm10_atk
   tag fig3
 }
 model {
   user = person 'User' {
-    #llm01_carrier #llm01_impact #llm02_carrier #llm02_entry #llm02_impact #llm04_carrier #llm05_carrier #llm05_impact #llm06_carrier #llm06_impact #llm07_carrier #llm07_entry #llm07_impact #llm09_carrier #llm10_carrier #llm10_entry #llm10_impact #llm01_def_bound #llm03_def_bound #llm07_def_govern
+    #llm01_carrier #llm01_impact #llm01_poisons_carrier #llm01_poisons_impact #llm02_carrier #llm02_entry #llm02_impact #llm04_carrier #llm04_poisons_carrier #llm05_carrier #llm05_impact #llm05_poisons_carrier #llm05_poisons_impact #llm06_carrier #llm06_impact #llm06_cost_carrier #llm06_cost_impact #llm07_carrier #llm07_entry #llm07_impact #llm07_poisons_carrier #llm07_poisons_impact #llm07_actions_carrier #llm07_actions_entry #llm09_carrier #llm09_poisons_carrier #llm10_carrier #llm10_entry #llm10_impact #llm10_actions_carrier #llm10_actions_entry #llm10_actions_impact #llm10_leaks_carrier #llm01_def_bound #llm03_def_bound #llm07_def_govern
     description 'Uses the application and acts on what it says'
     metadata {
       source 'fig4'
@@ -130,7 +220,7 @@ model {
     }
   }
   attacker = person 'Malicious actor' {
-    #llm01_source #llm02_source #llm03_source #llm04_source #llm05_source #llm06_source #llm07_source #llm08_source #llm09_source #llm10_source
+    #llm01_source #llm01_actions_source #llm01_leaks_source #llm01_poisons_source #llm02_source #llm03_source #llm04_source #llm04_actions_source #llm04_poisons_source #llm05_source #llm05_poisons_source #llm05_actions_source #llm06_source #llm06_cost_source #llm06_leaks_source #llm07_source #llm07_poisons_source #llm08_source #llm09_source #llm09_poisons_source #llm09_leaks_source #llm10_source #llm10_actions_source #llm10_leaks_source
     description 'Crafts inputs, content or artifacts to subvert the system'
     metadata {
       source 'fig4'
@@ -138,7 +228,7 @@ model {
     }
   }
   mlEngineer = person 'ML Engineer' {
-    #llm02_carrier #llm02_impact #llm05_carrier
+    #llm02_carrier #llm02_impact #llm05_carrier #llm05_poisons_carrier
     description 'Prepares fine-tuning data and trains models'
     metadata {
       source 'fig4'
@@ -146,7 +236,7 @@ model {
     }
   }
   dataScientist = person 'Data Scientist' {
-    #llm05_carrier #llm05_entry
+    #llm05_carrier #llm05_entry #llm05_poisons_carrier #llm05_poisons_entry
     description 'Collects, cleans and labels training datasets'
     metadata {
       source 'fig4'
@@ -154,7 +244,7 @@ model {
     }
   }
   externalDataSources = external 'External data sources (training / grounding)' {
-    #llm09_carrier #llm09_entry #llm04_def_govern #llm05_def_detect #llm09_def_reduce #fig3
+    #llm09_carrier #llm09_entry #llm09_poisons_carrier #llm09_poisons_entry #llm04_def_govern #llm05_def_detect #llm09_def_reduce #fig3
     description 'Third-party datasets used for training, fine-tuning or grounding'
     metadata {
       source 'fig4'
@@ -162,7 +252,7 @@ model {
     }
   }
   modelHub = external 'Model hub (e.g. Hugging Face)' {
-    #llm04_carrier #llm04_entry #llm04_persists #llm04_impact #llm05_carrier #llm05_entry #llm05_persists #llm04_def_reduce #fig3
+    #llm04_carrier #llm04_entry #llm04_persists #llm04_impact #llm04_actions_carrier #llm04_actions_entry #llm04_actions_persists #llm04_poisons_carrier #llm04_poisons_entry #llm04_poisons_persists #llm04_poisons_impact #llm05_carrier #llm05_entry #llm05_persists #llm05_poisons_carrier #llm05_poisons_entry #llm05_poisons_persists #llm05_actions_carrier #llm05_actions_entry #llm04_def_reduce #fig3
     description 'Public model registry such as Hugging Face'
     metadata {
       source 'fig3'
@@ -170,7 +260,7 @@ model {
     }
   }
   modelSupplier = external 'Model / adapter supplier (LoRA, fine-tunes)' {
-    #llm04_carrier #llm04_entry #llm04_def_govern #fig3
+    #llm04_carrier #llm04_entry #llm04_poisons_carrier #llm04_poisons_entry #llm04_def_govern #fig3
     description 'Vendor that supplies fine-tunes or LoRA adapters'
     metadata {
       source 'fig3'
@@ -178,7 +268,7 @@ model {
     }
   }
   packageRepo = external 'Package repository' {
-    #llm04_carrier #llm04_entry #llm04_persists #llm07_carrier #llm07_persists #llm01_def_govern #llm04_def_reduce #fig3
+    #llm04_carrier #llm04_entry #llm04_persists #llm04_actions_carrier #llm04_actions_entry #llm04_actions_persists #llm04_poisons_carrier #llm07_carrier #llm07_persists #llm07_poisons_carrier #llm07_poisons_persists #llm01_def_govern #llm04_def_reduce #fig3
     description 'Public package index (PyPI, npm) for libraries and tools'
     metadata {
       source 'fig3'
@@ -194,7 +284,7 @@ model {
     }
   }
   modelProviderApi = external 'Hosted model provider API' {
-    #llm06_carrier #llm06_entry #llm02_def_bound
+    #llm06_carrier #llm06_entry #llm06_leaks_carrier #llm06_leaks_entry #llm02_def_bound
     description 'Hosted model endpoint the app calls instead of self-hosting'
     metadata {
       source 'added'
@@ -202,7 +292,7 @@ model {
     }
   }
   otherAgents = external 'Other agents (peer / sub-agents)' {
-    #llm07_carrier #llm07_entry #llm03_def_bound
+    #llm07_carrier #llm07_entry #llm07_actions_carrier #llm07_actions_entry #llm03_def_bound
     description 'Peer or sub-agents this agent delegates to or receives messages from'
     metadata {
       source 'added'
@@ -210,7 +300,7 @@ model {
     }
   }
   downstreamSystems = external 'Downstream systems (databases, shell, email, cloud, CI/CD, production)' {
-    #llm01_carrier #llm01_impact #llm04_carrier #llm05_carrier #llm05_impact #llm07_carrier #llm07_impact #llm10_carrier #llm10_impact #llm10_persists #llm03_def_bound #llm07_def_govern #llm10_def_reduce
+    #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_actions_impact #llm01_leaks_carrier #llm01_leaks_impact #llm04_carrier #llm04_poisons_carrier #llm05_carrier #llm05_impact #llm05_actions_carrier #llm05_actions_impact #llm07_carrier #llm07_impact #llm07_poisons_carrier #llm07_poisons_impact #llm07_actions_carrier #llm07_actions_impact #llm10_carrier #llm10_impact #llm10_persists #llm10_actions_carrier #llm10_actions_impact #llm10_actions_persists #llm03_def_bound #llm07_def_govern #llm10_def_reduce
     description 'Databases, shells, mail, cloud and CI/CD the agent\'s tools act on'
     metadata {
       source 'fig4'
@@ -226,7 +316,7 @@ model {
     }
   }
   publicWebContent = external 'Public web content (pages, documents, forums, media)' {
-    #llm01_carrier #llm01_entry #llm05_carrier #llm05_entry #llm07_carrier #llm07_entry #llm07_persists #llm10_carrier #llm10_entry
+    #llm01_carrier #llm01_entry #llm01_actions_carrier #llm01_actions_entry #llm01_leaks_carrier #llm01_leaks_entry #llm01_poisons_carrier #llm01_poisons_entry #llm05_carrier #llm05_entry #llm05_poisons_carrier #llm05_poisons_entry #llm07_carrier #llm07_entry #llm07_persists #llm07_poisons_carrier #llm07_poisons_entry #llm07_poisons_persists #llm10_carrier #llm10_entry #llm10_leaks_carrier #llm10_leaks_entry
     description 'Pages, documents, forums and media the app can fetch or be shown'
     metadata {
       source 'fig4'
@@ -234,7 +324,7 @@ model {
     }
   }
   trustedSurfaces = external 'Trusted internal surfaces (tickets, issues, mail, docs)' {
-    #llm01_carrier #llm01_entry #llm01_persists #llm03_carrier #llm03_entry
+    #llm01_carrier #llm01_entry #llm01_persists #llm01_leaks_carrier #llm01_leaks_entry #llm01_leaks_persists #llm03_carrier #llm03_entry
     description 'Internal tickets, issues, mail and docs the agent reads with the user\'s access'
     metadata {
       source 'added'
@@ -242,7 +332,7 @@ model {
     }
   }
   thirdPartyTools = external 'Third-party MCP servers, plugins and APIs' {
-    #llm01_carrier #llm06_carrier #llm06_entry #llm06_persists #llm01_def_govern
+    #llm01_carrier #llm01_leaks_carrier #llm06_carrier #llm06_entry #llm06_persists #llm06_cost_carrier #llm06_cost_entry #llm06_cost_persists #llm01_def_govern
     description 'MCP servers, plugins and APIs run by someone else'
     metadata {
       source 'fig4'
@@ -253,7 +343,7 @@ model {
     description 'The runtime application: client, services, agent, model, data stores, owned tools.'
     link /source/owasp-top-10-llm-applications-2026.pdf#page=107 'PDF p107'
     clientUi = container 'Client / rendering surface (chat UI, IDE, terminal)' {
-      #llm01_carrier #llm05_carrier #llm05_entry #llm10_carrier #llm10_impact #llm07_def_govern #llm10_def_bound
+      #llm01_carrier #llm01_leaks_carrier #llm05_carrier #llm05_entry #llm05_poisons_carrier #llm05_poisons_entry #llm10_carrier #llm10_impact #llm10_actions_carrier #llm10_actions_impact #llm07_def_govern #llm10_def_bound
       description 'Chat UI, IDE extension or terminal that renders model output'
       metadata {
         source 'fig4'
@@ -261,14 +351,14 @@ model {
       }
     }
     appServices = container 'Application services' {
-      #llm01_carrier #llm01_entry #llm02_carrier #llm02_entry #llm05_carrier #llm06_carrier #llm06_entry #llm06_impact #llm09_carrier #llm09_entry #llm02_def_bound #llm06_def_bound #llm08_def_bound #llm09_def_reduce #llm10_def_reduce
+      #llm01_carrier #llm01_entry #llm01_actions_carrier #llm01_actions_entry #llm01_poisons_carrier #llm01_poisons_entry #llm02_carrier #llm02_entry #llm05_carrier #llm05_poisons_carrier #llm06_carrier #llm06_entry #llm06_impact #llm06_cost_carrier #llm06_cost_entry #llm06_cost_impact #llm09_carrier #llm09_entry #llm09_leaks_carrier #llm09_leaks_entry #llm02_def_bound #llm06_def_bound #llm08_def_bound #llm09_def_reduce #llm10_def_reduce
       description 'Core application: sessions, prompts, routing, business logic'
       metadata {
         source 'fig4'
         attackPaths 'LLM01 LLM02 LLM05 LLM06 LLM09'
       }
       outputHandler = component 'Output handling (parsing, encoding, rendering of model output)' {
-        #llm01_carrier #llm10_carrier #llm01_def_bound #llm02_def_reduce #llm07_def_detect #llm10_def_reduce
+        #llm01_carrier #llm01_leaks_carrier #llm10_carrier #llm10_actions_carrier #llm01_def_bound #llm02_def_reduce #llm07_def_detect #llm10_def_reduce
         description 'Parses, encodes and renders model output for downstream use'
         metadata {
           source 'added'
@@ -276,7 +366,7 @@ model {
         }
       }
       billingQuotas = component 'Rate limits, quotas, billing' {
-        #llm06_carrier #llm06_impact #llm02_def_bound #llm03_def_bound #llm05_def_reduce #llm06_def_bound #llm07_def_bound
+        #llm06_carrier #llm06_impact #llm06_cost_carrier #llm06_cost_impact #llm02_def_bound #llm03_def_bound #llm05_def_reduce #llm06_def_bound #llm07_def_bound
         description 'Rate limits, quotas and spend caps'
         metadata {
           source 'added'
@@ -285,14 +375,14 @@ model {
       }
     }
     agentRuntime = container 'LLM automation (agent runtime / orchestrator)' {
-      #llm05_carrier #llm06_carrier #llm06_entry #llm07_carrier #llm07_entry #llm01_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
+      #llm05_carrier #llm05_actions_carrier #llm06_carrier #llm06_entry #llm06_cost_carrier #llm06_cost_entry #llm07_carrier #llm07_entry #llm07_poisons_carrier #llm07_poisons_entry #llm07_actions_carrier #llm07_actions_entry #llm01_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
       description 'Orchestrates the model loop: builds context, picks tools, iterates'
       metadata {
         source 'fig4'
         attackPaths 'LLM05 LLM06 LLM07'
       }
       contextAssembly = component 'Context assembly (system prompt, history, retrieved text, hidden context)' {
-        #llm01_carrier #llm02_carrier #llm02_entry #llm03_carrier #llm05_carrier #llm06_carrier #llm07_carrier #llm08_carrier #llm08_entry #llm09_carrier #llm09_impact #llm01_def_reduce #llm02_def_bound #llm05_def_reduce #llm07_def_reduce #llm08_def_reduce
+        #llm01_carrier #llm01_actions_carrier #llm01_leaks_carrier #llm01_poisons_carrier #llm02_carrier #llm02_entry #llm03_carrier #llm05_carrier #llm05_poisons_carrier #llm05_actions_carrier #llm06_carrier #llm06_cost_carrier #llm07_carrier #llm07_poisons_carrier #llm08_carrier #llm08_entry #llm09_carrier #llm09_impact #llm09_poisons_carrier #llm09_poisons_impact #llm01_def_reduce #llm02_def_bound #llm05_def_reduce #llm07_def_reduce #llm08_def_reduce
         description 'Builds the prompt from system prompt, history, retrieved text and hidden context'
         metadata {
           source 'added'
@@ -300,7 +390,7 @@ model {
         }
       }
       toolRouter = component 'Tool selection and invocation (incl. MCP clients)' {
-        #llm01_carrier #llm01_impact #llm02_carrier #llm03_carrier #llm06_carrier #llm08_carrier #llm10_carrier #llm01_def_bound #llm03_def_bound #llm06_def_detect #llm07_def_reduce #llm08_def_bound
+        #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_actions_impact #llm01_leaks_carrier #llm02_carrier #llm03_carrier #llm06_carrier #llm06_cost_carrier #llm08_carrier #llm10_carrier #llm10_actions_carrier #llm01_def_bound #llm03_def_bound #llm06_def_detect #llm07_def_reduce #llm08_def_bound
         description 'Turns model output into tool and MCP calls'
         metadata {
           source 'added'
@@ -309,7 +399,7 @@ model {
       }
     }
     guardrails = container 'Guardrail service (input and output filters, guard models)' {
-      #llm01_carrier #llm01_def_reduce #llm02_def_reduce #llm05_def_reduce #llm06_def_reduce #llm07_def_reduce #llm08_def_reduce
+      #llm01_carrier #llm01_leaks_carrier #llm01_poisons_carrier #llm01_def_reduce #llm02_def_reduce #llm05_def_reduce #llm06_def_reduce #llm07_def_reduce #llm08_def_reduce
       description 'Screens inputs and outputs with filters and guard models'
       metadata {
         source 'added'
@@ -317,7 +407,7 @@ model {
       }
     }
     llmModel = container 'LLM inference service (vLLM, OpenLLM, or a hosted endpoint)' {
-      #llm01_carrier #llm01_impact #llm02_carrier #llm02_entry #llm04_carrier #llm04_impact #llm04_persists #llm05_carrier #llm05_impact #llm05_persists #llm06_carrier #llm06_impact #llm07_carrier #llm07_entry #llm08_carrier #llm08_entry #llm09_carrier #llm10_carrier #llm10_entry #llm02_def_bound #llm04_def_reduce #llm05_def_reduce #llm06_def_bound #fig3
+      #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_leaks_carrier #llm01_poisons_carrier #llm01_poisons_impact #llm02_carrier #llm02_entry #llm04_carrier #llm04_impact #llm04_persists #llm04_actions_carrier #llm04_actions_impact #llm04_actions_persists #llm04_poisons_carrier #llm04_poisons_impact #llm04_poisons_persists #llm05_carrier #llm05_impact #llm05_persists #llm05_poisons_carrier #llm05_poisons_impact #llm05_poisons_persists #llm06_carrier #llm06_impact #llm06_cost_carrier #llm06_cost_impact #llm07_carrier #llm07_entry #llm07_poisons_carrier #llm07_poisons_entry #llm08_carrier #llm08_entry #llm09_carrier #llm09_poisons_carrier #llm10_carrier #llm10_entry #llm10_actions_carrier #llm10_actions_entry #llm10_leaks_carrier #llm02_def_bound #llm04_def_reduce #llm05_def_reduce #llm06_def_bound #fig3
       description 'Runs inference for the app (vLLM, OpenLLM or a hosted endpoint)'
       metadata {
         source 'fig4'
@@ -325,7 +415,7 @@ model {
       }
     }
     memoryStore = store 'Persistent agent memory' {
-      #llm05_carrier #llm05_persists #llm05_entry #llm01_def_govern #llm02_def_govern
+      #llm05_carrier #llm05_persists #llm05_entry #llm05_poisons_carrier #llm05_poisons_persists #llm05_actions_carrier #llm05_actions_entry #llm05_actions_persists #llm01_def_govern #llm02_def_govern
       description 'Keeps agent memory across sessions'
       metadata {
         source 'added'
@@ -333,7 +423,7 @@ model {
       }
     }
     vectorDb = store 'Vector DB' {
-      #llm02_carrier #llm02_entry #llm02_impact #llm05_carrier #llm05_entry #llm05_persists #llm09_carrier #llm09_persists #llm09_entry #llm02_def_reduce #llm09_def_bound
+      #llm02_carrier #llm02_entry #llm02_impact #llm05_carrier #llm05_entry #llm05_persists #llm05_poisons_carrier #llm05_poisons_entry #llm05_poisons_persists #llm09_carrier #llm09_persists #llm09_entry #llm09_poisons_carrier #llm09_poisons_persists #llm09_leaks_carrier #llm09_leaks_entry #llm02_def_reduce #llm09_def_bound
       description 'Stores embeddings and answers similarity queries'
       metadata {
         source 'fig4'
@@ -341,7 +431,7 @@ model {
       }
     }
     ragStores = store 'RAG private data stores (embeddings, databases, documents)' {
-      #llm01_carrier #llm01_impact #llm01_entry #llm01_persists #llm02_carrier #llm05_carrier #llm05_entry #llm05_persists #llm09_carrier #llm02_def_reduce #llm05_def_reduce #llm07_def_reduce #llm09_def_bound
+      #llm01_carrier #llm01_impact #llm01_entry #llm01_persists #llm01_actions_carrier #llm01_actions_impact #llm01_poisons_carrier #llm01_poisons_entry #llm01_poisons_persists #llm02_carrier #llm05_carrier #llm05_entry #llm05_persists #llm05_poisons_carrier #llm05_poisons_entry #llm05_poisons_persists #llm09_carrier #llm09_leaks_carrier #llm02_def_reduce #llm05_def_reduce #llm07_def_reduce #llm09_def_bound
       description 'Private documents and databases behind retrieval'
       metadata {
         source 'fig4'
@@ -349,7 +439,7 @@ model {
       }
     }
     tools = container 'Owned tools and server-side functions' {
-      #llm01_carrier #llm02_carrier #llm03_carrier #llm08_carrier #llm10_carrier #llm10_impact #llm01_def_bound #llm03_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
+      #llm01_carrier #llm01_leaks_carrier #llm02_carrier #llm03_carrier #llm08_carrier #llm10_carrier #llm10_impact #llm10_actions_carrier #llm10_actions_impact #llm01_def_bound #llm03_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
       description 'Server-side functions the team writes and owns'
       metadata {
         source 'fig4'
@@ -361,7 +451,7 @@ model {
     description 'Where models are trained, fine-tuned, stored and built for deployment (Figure 3).'
     link /source/owasp-top-10-llm-applications-2026.pdf#page=28 'PDF p28'
     trainingPipeline = store 'Training and fine-tuning data and pipeline' {
-      #llm05_carrier #llm05_persists #llm02_def_reduce #llm05_def_reduce #fig3
+      #llm05_carrier #llm05_persists #llm05_poisons_carrier #llm05_poisons_persists #llm02_def_reduce #llm05_def_reduce #fig3
       description 'Training and fine-tuning data plus the jobs that use it'
       metadata {
         source 'fig4'
@@ -369,7 +459,7 @@ model {
       }
     }
     modelRegistry = store 'Internal model / artifact registry and build pipeline' {
-      #llm04_carrier #llm04_entry #llm04_persists #llm04_def_reduce #llm05_def_reduce
+      #llm04_carrier #llm04_entry #llm04_persists #llm04_actions_carrier #llm04_poisons_carrier #llm04_poisons_entry #llm04_poisons_persists #llm04_def_reduce #llm05_def_reduce
       description 'Internal store of model artifacts and the build that produces them'
       metadata {
         source 'fig3'
@@ -377,7 +467,7 @@ model {
       }
     }
     devEnvironment = container 'Developer environment' {
-      #llm01_carrier #llm01_entry #llm04_carrier #llm04_impact #llm05_carrier #llm05_impact #llm07_carrier #llm07_impact #llm07_persists #llm04_def_reduce #fig3
+      #llm01_carrier #llm01_entry #llm01_actions_carrier #llm01_actions_entry #llm04_carrier #llm04_impact #llm04_actions_carrier #llm04_actions_impact #llm05_carrier #llm05_impact #llm05_actions_carrier #llm05_actions_impact #llm07_carrier #llm07_impact #llm07_persists #llm07_poisons_carrier #llm07_poisons_impact #llm07_poisons_persists #llm04_def_reduce #fig3
       description 'Where engineers pull packages, images and models and deploy them'
       metadata {
         source 'fig3'
@@ -389,7 +479,7 @@ model {
     description 'An app shipping its own model to user devices (Figure 3, T09-T11).'
     link /source/owasp-top-10-llm-applications-2026.pdf#page=28 'PDF p28'
     onDeviceApp = container 'On-device LLM app and model' {
-      #llm04_carrier #llm04_entry #llm04_impact #llm04_persists #llm04_def_reduce #fig3
+      #llm04_carrier #llm04_entry #llm04_impact #llm04_persists #llm04_poisons_carrier #llm04_poisons_entry #llm04_poisons_impact #llm04_poisons_persists #llm04_def_reduce #fig3
       description 'App that ships and runs its own model on user devices'
       metadata {
         source 'fig3'
@@ -499,6 +589,84 @@ model {
   thirdPartyTools -[attack]-> downstreamSystems 'S9: Private repos or databases exposed, email forwarded' {
     #attack #llm01_atk
   }
+  attacker -[attack]-> llmApp.appServices 'S1: Prompts the chatbot to ignore its guidelines' {
+    #attack #llm01_actions_atk
+  }
+  llmApp.appServices -[attack]-> llmApp.ragStores 'S1: Model queries private data stores' {
+    #attack #llm01_actions_atk
+  }
+  llmApp.appServices -[attack]-> downstreamSystems 'S1: Model sends emails' {
+    #attack #llm01_actions_atk
+  }
+  publicWebContent -[attack]-> llmApp.llmModel 'S6: Image with hidden payload reaches the vision encoder' {
+    #attack #llm01_actions_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S6: Behavior changes, producing harmful output or tool call' {
+    #attack #llm01_actions_atk
+  }
+  attacker -[attack]-> mlPlatform.devEnvironment 'S8: Commits destructive prompt to extension repo or injects at runtime' {
+    #attack #llm01_actions_atk
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S8: Agent follows the injected prompt' {
+    #attack #llm01_actions_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> downstreamSystems 'S8: Shell, file or cloud commands execute on the host' {
+    #attack #llm01_actions_atk
+  }
+  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S2: Hidden instructions enter context when page is summarized' {
+    #attack #llm01_leaks_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S2: Model emits markdown image with exfiltration URL' {
+    #attack #llm01_leaks_atk
+  }
+  llmApp.clientUi -[attack]-> attacker 'S2: Rendered image sends conversation to attacker domain' {
+    #attack #llm01_leaks_atk
+  }
+  trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S7, S9: Crafted email is read by the assistant' {
+    #attack #llm01_leaks_atk
+  }
+  llmApp.guardrails -[attack]-> llmApp.llmModel 'S7: Classifier and link redaction are bypassed' {
+    #attack #llm01_leaks_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S7: Assistant invokes tools on organizational data' {
+    #attack #llm01_leaks_atk
+  }
+  llmApp.appServices.outputHandler -[attack]-> attacker 'S7: Data leaves via invisible-Unicode channel' {
+    #attack #llm01_leaks_atk
+  }
+  attacker -[attack]-> trustedSurfaces 'S9: Plants text in a low-privilege channel' {
+    #attack #llm01_leaks_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> thirdPartyTools 'S9: Agent calls MCP tools as instructed' {
+    #attack #llm01_leaks_atk
+  }
+  thirdPartyTools -[attack]-> downstreamSystems 'S9: Private repos or databases exposed, email forwarded' {
+    #attack #llm01_leaks_atk
+  }
+  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S3: Applicant\'s LLM reads the embedded instruction' {
+    #attack #llm01_poisons_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S3: Instruction surfaces in resume output' {
+    #attack #llm01_poisons_atk
+  }
+  llmApp.appServices -[attack]-> user 'S3: Recruiting system flags the candidate' {
+    #attack #llm01_poisons_atk
+  }
+  attacker -[attack]-> llmApp.ragStores 'S4: Contributes poisoned documents to the corpus' {
+    #attack #llm01_poisons_atk
+  }
+  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S4: Matching query retrieves modified content' {
+    #attack #llm01_poisons_atk
+  }
+  llmApp.llmModel -[attack]-> user 'S4, S5: Injected instructions alter the output' {
+    #attack #llm01_poisons_atk
+  }
+  attacker -[attack]-> llmApp.appServices 'S5: Submits instructions split across header, body and attachment' {
+    #attack #llm01_poisons_atk
+  }
+  llmApp.guardrails -[attack]-> llmApp.agentRuntime.contextAssembly 'S5: Per-field classifier passes each fragment' {
+    #attack #llm01_poisons_atk
+  }
   attacker -[attack]-> llmApp.llmModel 'S1, S7, S8: Sends divergence prompts' {
     #attack #llm02_atk
   }
@@ -607,6 +775,63 @@ model {
   deviceApp.onDeviceApp -[attack]-> user 'S8: Model leads user to scam sites' {
     #attack #llm04_atk
   }
+  attacker -[attack]-> packageRepo 'S1: Publishes malicious package or exploits exposed server' {
+    #attack #llm04_actions_atk
+  }
+  packageRepo -[attack]-> mlPlatform.devEnvironment 'S1: Dependency pulled into development or inference environment' {
+    #attack #llm04_actions_atk
+  }
+  llmApp.llmModel -[attack]-> attacker 'S1: Data exfiltrated or code executed' {
+    #attack #llm04_actions_atk
+  }
+  attacker -[attack]-> modelHub 'S5, S6: Re-registers freed Author/ModelName' {
+    #attack #llm04_actions_atk
+  }
+  mlPlatform.modelRegistry -[attack]-> modelHub 'S5: Pipeline resolves model by name alone' {
+    #attack #llm04_actions_atk
+  }
+  modelHub -[attack]-> llmApp.llmModel 'S5: Malicious model pulled, executes code' {
+    #attack #llm04_actions_atk
+  }
+  mlPlatform.modelRegistry -[attack]-> llmApp.llmModel 'S6: Payload runs or backdoor deployed' {
+    #attack #llm04_actions_atk
+  }
+  attacker -[attack]-> modelHub 'S2, S4: Publishes tampered model under trusted name' {
+    #attack #llm04_poisons_atk
+  }
+  modelHub -[attack]-> llmApp.llmModel 'S2: Victim downloads and deploys unverified model' {
+    #attack #llm04_poisons_atk
+  }
+  llmApp.llmModel -[attack]-> downstreamSystems 'S2: Misinformation or cross-customer access' {
+    #attack #llm04_poisons_atk
+  }
+  attacker -[attack]-> modelSupplier 'S3: Alters the adapter' {
+    #attack #llm04_poisons_atk
+  }
+  modelSupplier -[attack]-> llmApp.llmModel 'S3: Adapter merged into deployed LLM' {
+    #attack #llm04_poisons_atk
+  }
+  attacker -[attack]-> llmApp.llmModel 'S3: Uses covert entry point' {
+    #attack #llm04_poisons_atk
+  }
+  attacker -[attack]-> mlPlatform.modelRegistry 'S7: Compromises build pipeline' {
+    #attack #llm04_poisons_atk
+  }
+  mlPlatform.modelRegistry -[attack]-> packageRepo 'S7: Trojanized artifact built and signed' {
+    #attack #llm04_poisons_atk
+  }
+  packageRepo -[attack]-> llmApp.llmModel 'S7: Passes provenance checks and is deployed' {
+    #attack #llm04_poisons_atk
+  }
+  attacker -[attack]-> deviceApp.onDeviceApp 'S8: Reverse-engineers app and replaces model' {
+    #attack #llm04_poisons_atk
+  }
+  attacker -[attack]-> user 'S8: Distributes repackaged app by social engineering' {
+    #attack #llm04_poisons_atk
+  }
+  deviceApp.onDeviceApp -[attack]-> user 'S8: Model leads user to scam sites' {
+    #attack #llm04_poisons_atk
+  }
   attacker -[attack]-> llmApp.ragStores 'S1: Inserts manipulated documents' {
     #attack #llm05_atk
   }
@@ -670,6 +895,69 @@ model {
   llmApp.agentRuntime -[attack]-> downstreamSystems 'S9: Agent follows attacker-controlled logic' {
     #attack #llm05_atk
   }
+  attacker -[attack]-> llmApp.ragStores 'S1: Inserts manipulated documents' {
+    #attack #llm05_poisons_atk
+  }
+  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S1: Poisoned documents retrieved' {
+    #attack #llm05_poisons_atk
+  }
+  llmApp.llmModel -[attack]-> user 'S1, S2, S8: Incorrect recommendations returned' {
+    #attack #llm05_poisons_atk
+  }
+  attacker -[attack]-> publicWebContent 'S2: Embeds hidden instructions in webpage' {
+    #attack #llm05_poisons_atk
+  }
+  publicWebContent -[attack]-> llmApp.memoryStore 'S2: AI tool ingests into RAG or memory' {
+    #attack #llm05_poisons_atk
+  }
+  attacker -[attack]-> llmApp.clientUi 'S3: Submits crafted inputs through normal interface' {
+    #attack #llm05_poisons_atk
+  }
+  llmApp.appServices -[attack]-> mlPlatform.trainingPipeline 'S3: Feedback loop ingests them for retraining' {
+    #attack #llm05_poisons_atk
+  }
+  mlPlatform.trainingPipeline -[attack]-> llmApp.llmModel 'S3, S4: Model drifts toward degraded behavior' {
+    #attack #llm05_poisons_atk
+  }
+  dataScientist -[attack]-> mlPlatform.trainingPipeline 'S4: Insider injects mislabeled data' {
+    #attack #llm05_poisons_atk
+  }
+  attacker -[attack]-> modelHub 'S5, S6: Uploads poisoned weights' {
+    #attack #llm05_poisons_atk
+  }
+  mlEngineer -[attack]-> modelHub 'S5: Downloads and deploys the model' {
+    #attack #llm05_poisons_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S5: Backdoor survives safety training and triggers' {
+    #attack #llm05_poisons_atk
+  }
+  modelHub -[attack]-> llmApp.llmModel 'S6: Template loaded by inference runtime' {
+    #attack #llm05_poisons_atk
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S6: Trigger activates conditional instructions' {
+    #attack #llm05_poisons_atk
+  }
+  attacker -[attack]-> llmApp.vectorDb 'S8: Tenant injects adversarial data into shared store' {
+    #attack #llm05_poisons_atk
+  }
+  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S8: Other tenants\' queries retrieve it' {
+    #attack #llm05_poisons_atk
+  }
+  modelHub -[attack]-> mlPlatform.devEnvironment 'S7: Developer loads third-party pickle model' {
+    #attack #llm05_actions_atk
+  }
+  mlPlatform.devEnvironment -[attack]-> downstreamSystems 'S7: Embedded code runs, enabling lateral movement' {
+    #attack #llm05_actions_atk
+  }
+  attacker -[attack]-> llmApp.memoryStore 'S9: Injects instructions across multiple sessions' {
+    #attack #llm05_actions_atk
+  }
+  llmApp.memoryStore -[attack]-> llmApp.agentRuntime.contextAssembly 'S9: Later sessions read the poisoned memory' {
+    #attack #llm05_actions_atk
+  }
+  llmApp.agentRuntime -[attack]-> downstreamSystems 'S9: Agent follows attacker-controlled logic' {
+    #attack #llm05_actions_atk
+  }
   attacker -[attack]-> llmApp.appServices 'S1, S2, S3, S4, S6: submit oversized text input' {
     #attack #llm06_atk
   }
@@ -703,6 +991,39 @@ model {
   llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S8: full context reprocessed per inference' {
     #attack #llm06_atk
   }
+  attacker -[attack]-> llmApp.appServices 'S1, S2, S3, S4, S6: submit oversized text input' {
+    #attack #llm06_cost_atk
+  }
+  llmApp.appServices -[attack]-> llmApp.llmModel 'S1, S2, S3, S6: forward large input for processing' {
+    #attack #llm06_cost_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S1: memory and CPU exhausted, service slows or crashes' {
+    #attack #llm06_cost_atk
+  }
+  llmApp.appServices -[attack]-> user 'S2: service unavailable to legitimate users' {
+    #attack #llm06_cost_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices.billingQuotas 'S6, S8: output token use balloons' {
+    #attack #llm06_cost_atk
+  }
+  attacker -[attack]-> thirdPartyTools 'S7: publish malicious tool or skill' {
+    #attack #llm06_cost_atk
+  }
+  thirdPartyTools -[attack]-> llmApp.agentRuntime 'S7: developer incorporates tool into agent' {
+    #attack #llm06_cost_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.appServices.billingQuotas 'S7: excess token consumption' {
+    #attack #llm06_cost_atk
+  }
+  attacker -[attack]-> llmApp.agentRuntime 'S8: hold open session and inject content gradually' {
+    #attack #llm06_cost_atk
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S8: full context reprocessed per inference' {
+    #attack #llm06_cost_atk
+  }
+  attacker -[attack]-> modelProviderApi 'S5: query API to collect outputs as synthetic data' {
+    #attack #llm06_leaks_atk
+  }
   llmApp.llmModel -[attack]-> user 'S1, S3: recommend hallucinated package name' {
     #attack #llm07_atk
   }
@@ -732,6 +1053,36 @@ model {
   }
   otherAgents -[attack]-> llmApp.agentRuntime 'S6: report customer as verified when not' {
     #attack #llm07_atk
+  }
+  llmApp.llmModel -[attack]-> user 'S1, S3: recommend hallucinated package name' {
+    #attack #llm07_poisons_atk
+  }
+  attacker -[attack]-> packageRepo 'S1: pre-register the hallucinated name' {
+    #attack #llm07_poisons_atk
+  }
+  user -[attack]-> mlPlatform.devEnvironment 'S1: install attacker-controlled package' {
+    #attack #llm07_poisons_atk
+  }
+  user -[attack]-> downstreamSystems 'S3, S7: clinician acts on incomplete summary' {
+    #attack #llm07_poisons_atk
+  }
+  attacker -[attack]-> publicWebContent 'S4: seed forum with false remediation steps' {
+    #attack #llm07_poisons_atk
+  }
+  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S4: agent retrieves the posts' {
+    #attack #llm07_poisons_atk
+  }
+  llmApp.agentRuntime -[attack]-> user 'S4, S7: repeat false steps as trusted recommendation' {
+    #attack #llm07_poisons_atk
+  }
+  user -[attack]-> llmApp.agentRuntime 'S2: request refund' {
+    #attack #llm07_actions_atk
+  }
+  llmApp.agentRuntime -[attack]-> downstreamSystems 'S2, S5, S6: misread policy and approve refund' {
+    #attack #llm07_actions_atk
+  }
+  otherAgents -[attack]-> llmApp.agentRuntime 'S6: report customer as verified when not' {
+    #attack #llm07_actions_atk
   }
   attacker -[attack]-> llmApp.llmModel 'S1, S3: extract system prompt' {
     #attack #llm08_atk
@@ -781,6 +1132,36 @@ model {
   attacker -[attack]-> llmApp.ragStores 'S3: reconstruct source content including PII' {
     #attack #llm09_atk
   }
+  attacker -[attack]-> externalDataSources 'S1: publish posts engineered to embed near target query' {
+    #attack #llm09_poisons_atk
+  }
+  externalDataSources -[attack]-> llmApp.vectorDb 'S1: scheduled scrape ingests the posts' {
+    #attack #llm09_poisons_atk
+  }
+  user -[attack]-> llmApp.vectorDb 'S1: ask matching internal question' {
+    #attack #llm09_poisons_atk
+  }
+  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S1: attacker content retrieved as trusted context' {
+    #attack #llm09_poisons_atk
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S1: model answers using attacker content' {
+    #attack #llm09_poisons_atk
+  }
+  attacker -[attack]-> llmApp.appServices 'S2: send probing queries as Tenant A' {
+    #attack #llm09_leaks_atk
+  }
+  llmApp.appServices -[attack]-> llmApp.vectorDb 'S2: similarity search runs across all tenants before filter' {
+    #attack #llm09_leaks_atk
+  }
+  llmApp.vectorDb -[attack]-> attacker 'S2: timing, counts and scores reveal Tenant B content' {
+    #attack #llm09_leaks_atk
+  }
+  attacker -[attack]-> llmApp.vectorDb 'S3: obtain leaked backup via misconfiguration' {
+    #attack #llm09_leaks_atk
+  }
+  attacker -[attack]-> llmApp.ragStores 'S3: reconstruct source content including PII' {
+    #attack #llm09_leaks_atk
+  }
   user -[attack]-> llmApp.llmModel 'S1, S2, S3: chat request' {
     #attack #llm10_atk
   }
@@ -816,6 +1197,45 @@ model {
   }
   attacker -[attack]-> downstreamSystems 'S6: exploit insecure code in production' {
     #attack #llm10_atk
+  }
+  user -[attack]-> llmApp.llmModel 'S1, S3: chat request' {
+    #attack #llm10_actions_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S1: response passed on without validation' {
+    #attack #llm10_actions_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S1: admin function triggered, tool shuts down' {
+    #attack #llm10_actions_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S3, S4, S5, S6: destructive SQL generated' {
+    #attack #llm10_actions_atk
+  }
+  llmApp.appServices.outputHandler -[attack]-> downstreamSystems 'S3, S6: unscrutinized query deletes all tables' {
+    #attack #llm10_actions_atk
+  }
+  attacker -[attack]-> llmApp.llmModel 'S4, S5: submit crafted prompt' {
+    #attack #llm10_actions_atk
+  }
+  llmApp.appServices.outputHandler -[attack]-> llmApp.clientUi 'S4: payload executes in victim browser' {
+    #attack #llm10_actions_atk
+  }
+  llmApp.appServices.outputHandler -[attack]-> user 'S5: recipient opens email, XSS in vulnerable client' {
+    #attack #llm10_actions_atk
+  }
+  attacker -[attack]-> downstreamSystems 'S6: exploit insecure code in production' {
+    #attack #llm10_actions_atk
+  }
+  attacker -[attack]-> publicWebContent 'S2: embed injection in website' {
+    #attack #llm10_leaks_atk
+  }
+  user -[attack]-> llmApp.llmModel 'S2: ask for summary of the page' {
+    #attack #llm10_leaks_atk
+  }
+  publicWebContent -[attack]-> llmApp.llmModel 'S2: injection instructs capture of sensitive content' {
+    #attack #llm10_leaks_atk
+  }
+  llmApp.llmModel -[attack]-> attacker 'S2: encoded data sent to attacker server with no output filtering' {
+    #attack #llm10_leaks_atk
   }
 }
 views {
@@ -896,25 +1316,72 @@ views {
     }
     autoLayout TopBottom
   }
-  view llm01_defenses {
-    title 'LLM01 Prompt Injection: where the defenses sit'
-    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.agentRuntime.contextAssembly, llmApp.appServices.outputHandler, llmApp.guardrails, llmApp.agentRuntime.toolRouter, llmApp.tools, user, llmApp.agentRuntime, llmApp.memoryStore, thirdPartyTools, packageRepo
-    exclude * -> * where tag is #attack
+  view llm01_actions {
+    title 'LLM01 Prompt Injection: how it causes unauthorized actions'
+    description 'Only the 3 scenarios whose main harm is unauthorized actions. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.appServices, llmApp.ragStores, downstreamSystems, attacker, publicWebContent, llmApp.llmModel, llmApp.agentRuntime.toolRouter, mlPlatform.devEnvironment, llmApp.agentRuntime.contextAssembly
+    exclude * -> * where tag is not #llm01_actions_atk
     style * {
       color muted
     }
-    style element.tag = #llm01_def_govern {
-      color gray
-    }
-    style element.tag = #llm01_def_detect {
-      color indigo
-    }
-    style element.tag = #llm01_def_reduce {
+    style element.tag = #llm01_actions_carrier {
       color sky
     }
-    style element.tag = #llm01_def_bound {
-      color green
+    style element.tag = #llm01_actions_entry {
+      color amber
+    }
+    style element.tag = #llm01_actions_impact {
+      color red
+    }
+    style element.tag = #llm01_actions_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm01_leaks {
+    title 'LLM01 Prompt Injection: how it causes data leaks'
+    description 'Only the 3 scenarios whose main harm is data leaks. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include publicWebContent, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, llmApp.appServices.outputHandler, llmApp.clientUi, attacker, trustedSurfaces, llmApp.guardrails, llmApp.agentRuntime.toolRouter, llmApp.tools, thirdPartyTools, downstreamSystems
+    exclude * -> * where tag is not #llm01_leaks_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm01_leaks_carrier {
+      color sky
+    }
+    style element.tag = #llm01_leaks_entry {
+      color amber
+    }
+    style element.tag = #llm01_leaks_impact {
+      color red
+    }
+    style element.tag = #llm01_leaks_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm01_poisons {
+    title 'LLM01 Prompt Injection: how it causes wrong or poisoned output and state'
+    description 'Only the 3 scenarios whose main harm is wrong or poisoned output and state. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include publicWebContent, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, llmApp.appServices, user, llmApp.ragStores, attacker, llmApp.guardrails
+    exclude * -> * where tag is not #llm01_poisons_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm01_poisons_carrier {
+      color sky
+    }
+    style element.tag = #llm01_poisons_entry {
+      color amber
+    }
+    style element.tag = #llm01_poisons_impact {
+      color red
+    }
+    style element.tag = #llm01_poisons_persists {
+      multiple true
+      border dashed
     }
     autoLayout TopBottom
   }
@@ -941,28 +1408,6 @@ views {
     }
     autoLayout TopBottom
   }
-  view llm02_defenses {
-    title 'LLM02 Sensitive Information Disclosure: where the defenses sit'
-    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include mlPlatform.trainingPipeline, llmApp.ragStores, llmApp.agentRuntime.contextAssembly, modelProviderApi, llmApp.vectorDb, llmApp.guardrails, llmApp.appServices.outputHandler, llmApp.appServices.billingQuotas, logsTelemetry, llmApp.llmModel, llmApp.appServices, llmApp.memoryStore
-    exclude * -> * where tag is #attack
-    style * {
-      color muted
-    }
-    style element.tag = #llm02_def_govern {
-      color gray
-    }
-    style element.tag = #llm02_def_detect {
-      color indigo
-    }
-    style element.tag = #llm02_def_reduce {
-      color sky
-    }
-    style element.tag = #llm02_def_bound {
-      color green
-    }
-    autoLayout TopBottom
-  }
   view llm03 {
     title 'LLM03 Excessive Agency: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
@@ -983,28 +1428,6 @@ views {
     style element.tag = #llm03_persists {
       multiple true
       border dashed
-    }
-    autoLayout TopBottom
-  }
-  view llm03_defenses {
-    title 'LLM03 Excessive Agency: where the defenses sit'
-    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.agentRuntime.toolRouter, llmApp.tools, downstreamSystems, otherAgents, user, logsTelemetry, llmApp.appServices.billingQuotas
-    exclude * -> * where tag is #attack
-    style * {
-      color muted
-    }
-    style element.tag = #llm03_def_govern {
-      color gray
-    }
-    style element.tag = #llm03_def_detect {
-      color indigo
-    }
-    style element.tag = #llm03_def_reduce {
-      color sky
-    }
-    style element.tag = #llm03_def_bound {
-      color green
     }
     autoLayout TopBottom
   }
@@ -1031,25 +1454,49 @@ views {
     }
     autoLayout TopBottom
   }
-  view llm04_defenses {
-    title 'LLM04 Supply Chain: where the defenses sit'
-    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include modelSupplier, externalDataSources, packageRepo, mlPlatform.devEnvironment, llmApp.llmModel, modelHub, mlPlatform.modelRegistry, deviceApp.onDeviceApp
-    exclude * -> * where tag is #attack
+  view llm04_actions {
+    title 'LLM04 Supply Chain: how it causes unauthorized actions'
+    description 'Only the 3 scenarios whose main harm is unauthorized actions. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include packageRepo, mlPlatform.devEnvironment, llmApp.llmModel, attacker, modelHub, mlPlatform.modelRegistry
+    exclude * -> * where tag is not #llm04_actions_atk
     style * {
       color muted
     }
-    style element.tag = #llm04_def_govern {
-      color gray
-    }
-    style element.tag = #llm04_def_detect {
-      color indigo
-    }
-    style element.tag = #llm04_def_reduce {
+    style element.tag = #llm04_actions_carrier {
       color sky
     }
-    style element.tag = #llm04_def_bound {
-      color green
+    style element.tag = #llm04_actions_entry {
+      color amber
+    }
+    style element.tag = #llm04_actions_impact {
+      color red
+    }
+    style element.tag = #llm04_actions_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm04_poisons {
+    title 'LLM04 Supply Chain: how it causes wrong or poisoned output and state'
+    description 'Only the 5 scenarios whose main harm is wrong or poisoned output and state. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include modelHub, llmApp.llmModel, downstreamSystems, attacker, modelSupplier, mlPlatform.modelRegistry, packageRepo, deviceApp.onDeviceApp, user
+    exclude * -> * where tag is not #llm04_poisons_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm04_poisons_carrier {
+      color sky
+    }
+    style element.tag = #llm04_poisons_entry {
+      color amber
+    }
+    style element.tag = #llm04_poisons_impact {
+      color red
+    }
+    style element.tag = #llm04_poisons_persists {
+      multiple true
+      border dashed
     }
     autoLayout TopBottom
   }
@@ -1076,25 +1523,49 @@ views {
     }
     autoLayout TopBottom
   }
-  view llm05_defenses {
-    title 'LLM05 Data and Model Poisoning: where the defenses sit'
-    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include mlPlatform.modelRegistry, mlPlatform.trainingPipeline, externalDataSources, llmApp.ragStores, llmApp.agentRuntime.contextAssembly, llmApp.guardrails, llmApp.agentRuntime, llmApp.tools, logsTelemetry, llmApp.appServices.billingQuotas, llmApp.llmModel
-    exclude * -> * where tag is #attack
+  view llm05_poisons {
+    title 'LLM05 Data and Model Poisoning: how it causes wrong or poisoned output and state'
+    description 'Only the 7 scenarios whose main harm is wrong or poisoned output and state. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.ragStores, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, user, attacker, publicWebContent, llmApp.memoryStore, llmApp.clientUi, llmApp.appServices, mlPlatform.trainingPipeline, dataScientist, modelHub, mlEngineer, llmApp.vectorDb
+    exclude * -> * where tag is not #llm05_poisons_atk
     style * {
       color muted
     }
-    style element.tag = #llm05_def_govern {
-      color gray
-    }
-    style element.tag = #llm05_def_detect {
-      color indigo
-    }
-    style element.tag = #llm05_def_reduce {
+    style element.tag = #llm05_poisons_carrier {
       color sky
     }
-    style element.tag = #llm05_def_bound {
-      color green
+    style element.tag = #llm05_poisons_entry {
+      color amber
+    }
+    style element.tag = #llm05_poisons_impact {
+      color red
+    }
+    style element.tag = #llm05_poisons_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm05_actions {
+    title 'LLM05 Data and Model Poisoning: how it causes unauthorized actions'
+    description 'Only the 2 scenarios whose main harm is unauthorized actions. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include modelHub, mlPlatform.devEnvironment, downstreamSystems, llmApp.memoryStore, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime, attacker
+    exclude * -> * where tag is not #llm05_actions_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm05_actions_carrier {
+      color sky
+    }
+    style element.tag = #llm05_actions_entry {
+      color amber
+    }
+    style element.tag = #llm05_actions_impact {
+      color red
+    }
+    style element.tag = #llm05_actions_persists {
+      multiple true
+      border dashed
     }
     autoLayout TopBottom
   }
@@ -1121,25 +1592,49 @@ views {
     }
     autoLayout TopBottom
   }
-  view llm06_defenses {
-    title 'LLM06 Unbounded Consumption: where the defenses sit'
-    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.appServices.billingQuotas, llmApp.guardrails, llmApp.appServices, llmApp.llmModel, llmApp.agentRuntime, llmApp.tools, llmApp.agentRuntime.toolRouter, logsTelemetry
-    exclude * -> * where tag is #attack
+  view llm06_cost {
+    title 'LLM06 Unbounded Consumption: how it causes outage and cost'
+    description 'Only the 7 scenarios whose main harm is outage and cost. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.appServices, llmApp.llmModel, attacker, user, llmApp.appServices.billingQuotas, thirdPartyTools, llmApp.agentRuntime, llmApp.agentRuntime.toolRouter, llmApp.agentRuntime.contextAssembly
+    exclude * -> * where tag is not #llm06_cost_atk
     style * {
       color muted
     }
-    style element.tag = #llm06_def_govern {
-      color gray
-    }
-    style element.tag = #llm06_def_detect {
-      color indigo
-    }
-    style element.tag = #llm06_def_reduce {
+    style element.tag = #llm06_cost_carrier {
       color sky
     }
-    style element.tag = #llm06_def_bound {
-      color green
+    style element.tag = #llm06_cost_entry {
+      color amber
+    }
+    style element.tag = #llm06_cost_impact {
+      color red
+    }
+    style element.tag = #llm06_cost_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm06_leaks {
+    title 'LLM06 Unbounded Consumption: how it causes data leaks'
+    description 'Only the 1 scenarios whose main harm is data leaks. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include modelProviderApi, attacker
+    exclude * -> * where tag is not #llm06_leaks_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm06_leaks_carrier {
+      color sky
+    }
+    style element.tag = #llm06_leaks_entry {
+      color amber
+    }
+    style element.tag = #llm06_leaks_impact {
+      color red
+    }
+    style element.tag = #llm06_leaks_persists {
+      multiple true
+      border dashed
     }
     autoLayout TopBottom
   }
@@ -1166,25 +1661,49 @@ views {
     }
     autoLayout TopBottom
   }
-  view llm07_defenses {
-    title 'LLM07 Misinformation: where the defenses sit'
-    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.agentRuntime.contextAssembly, llmApp.ragStores, llmApp.agentRuntime, llmApp.guardrails, llmApp.agentRuntime.toolRouter, downstreamSystems, llmApp.appServices.outputHandler, llmApp.tools, llmApp.appServices.billingQuotas, logsTelemetry, llmApp.clientUi, user
-    exclude * -> * where tag is #attack
+  view llm07_poisons {
+    title 'LLM07 Misinformation: how it causes wrong or poisoned output and state'
+    description 'Only the 4 scenarios whose main harm is wrong or poisoned output and state. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.llmModel, user, packageRepo, mlPlatform.devEnvironment, attacker, downstreamSystems, publicWebContent, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime
+    exclude * -> * where tag is not #llm07_poisons_atk
     style * {
       color muted
     }
-    style element.tag = #llm07_def_govern {
-      color gray
-    }
-    style element.tag = #llm07_def_detect {
-      color indigo
-    }
-    style element.tag = #llm07_def_reduce {
+    style element.tag = #llm07_poisons_carrier {
       color sky
     }
-    style element.tag = #llm07_def_bound {
-      color green
+    style element.tag = #llm07_poisons_entry {
+      color amber
+    }
+    style element.tag = #llm07_poisons_impact {
+      color red
+    }
+    style element.tag = #llm07_poisons_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm07_actions {
+    title 'LLM07 Misinformation: how it causes unauthorized actions'
+    description 'Only the 3 scenarios whose main harm is unauthorized actions. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include user, llmApp.agentRuntime, downstreamSystems, otherAgents
+    exclude * -> * where tag is not #llm07_actions_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm07_actions_carrier {
+      color sky
+    }
+    style element.tag = #llm07_actions_entry {
+      color amber
+    }
+    style element.tag = #llm07_actions_impact {
+      color red
+    }
+    style element.tag = #llm07_actions_persists {
+      multiple true
+      border dashed
     }
     autoLayout TopBottom
   }
@@ -1211,28 +1730,6 @@ views {
     }
     autoLayout TopBottom
   }
-  view llm08_defenses {
-    title 'LLM08 Hidden Context Exposure: where the defenses sit'
-    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.agentRuntime.contextAssembly, llmApp.guardrails, llmApp.appServices, llmApp.agentRuntime.toolRouter
-    exclude * -> * where tag is #attack
-    style * {
-      color muted
-    }
-    style element.tag = #llm08_def_govern {
-      color gray
-    }
-    style element.tag = #llm08_def_detect {
-      color indigo
-    }
-    style element.tag = #llm08_def_reduce {
-      color sky
-    }
-    style element.tag = #llm08_def_bound {
-      color green
-    }
-    autoLayout TopBottom
-  }
   view llm09 {
     title 'LLM09 Vector and Embedding Weaknesses: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
@@ -1256,25 +1753,49 @@ views {
     }
     autoLayout TopBottom
   }
-  view llm09_defenses {
-    title 'LLM09 Vector and Embedding Weaknesses: where the defenses sit'
-    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.vectorDb, llmApp.appServices, llmApp.ragStores, externalDataSources, logsTelemetry
-    exclude * -> * where tag is #attack
+  view llm09_poisons {
+    title 'LLM09 Vector and Embedding Weaknesses: how it causes wrong or poisoned output and state'
+    description 'Only the 1 scenarios whose main harm is wrong or poisoned output and state. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include externalDataSources, llmApp.vectorDb, user, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, attacker
+    exclude * -> * where tag is not #llm09_poisons_atk
     style * {
       color muted
     }
-    style element.tag = #llm09_def_govern {
-      color gray
-    }
-    style element.tag = #llm09_def_detect {
-      color indigo
-    }
-    style element.tag = #llm09_def_reduce {
+    style element.tag = #llm09_poisons_carrier {
       color sky
     }
-    style element.tag = #llm09_def_bound {
-      color green
+    style element.tag = #llm09_poisons_entry {
+      color amber
+    }
+    style element.tag = #llm09_poisons_impact {
+      color red
+    }
+    style element.tag = #llm09_poisons_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm09_leaks {
+    title 'LLM09 Vector and Embedding Weaknesses: how it causes data leaks'
+    description 'Only the 2 scenarios whose main harm is data leaks. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.appServices, llmApp.vectorDb, attacker, llmApp.ragStores
+    exclude * -> * where tag is not #llm09_leaks_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm09_leaks_carrier {
+      color sky
+    }
+    style element.tag = #llm09_leaks_entry {
+      color amber
+    }
+    style element.tag = #llm09_leaks_impact {
+      color red
+    }
+    style element.tag = #llm09_leaks_persists {
+      multiple true
+      border dashed
     }
     autoLayout TopBottom
   }
@@ -1298,6 +1819,250 @@ views {
     style element.tag = #llm10_persists {
       multiple true
       border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm10_actions {
+    title 'LLM10 Improper Output Handling: how it causes unauthorized actions'
+    description 'Only the 5 scenarios whose main harm is unauthorized actions. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include user, llmApp.llmModel, llmApp.agentRuntime.toolRouter, llmApp.tools, llmApp.appServices.outputHandler, downstreamSystems, llmApp.clientUi, attacker
+    exclude * -> * where tag is not #llm10_actions_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm10_actions_carrier {
+      color sky
+    }
+    style element.tag = #llm10_actions_entry {
+      color amber
+    }
+    style element.tag = #llm10_actions_impact {
+      color red
+    }
+    style element.tag = #llm10_actions_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm10_leaks {
+    title 'LLM10 Improper Output Handling: how it causes data leaks'
+    description 'Only the 1 scenarios whose main harm is data leaks. Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include publicWebContent, user, llmApp.llmModel, attacker
+    exclude * -> * where tag is not #llm10_leaks_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm10_leaks_carrier {
+      color sky
+    }
+    style element.tag = #llm10_leaks_entry {
+      color amber
+    }
+    style element.tag = #llm10_leaks_impact {
+      color red
+    }
+    style element.tag = #llm10_leaks_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm01_defenses {
+    title 'LLM01 Prompt Injection: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.agentRuntime.contextAssembly, llmApp.appServices.outputHandler, llmApp.guardrails, llmApp.agentRuntime.toolRouter, llmApp.tools, user, llmApp.agentRuntime, llmApp.memoryStore, thirdPartyTools, packageRepo
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm01_def_govern {
+      color gray
+    }
+    style element.tag = #llm01_def_detect {
+      color indigo
+    }
+    style element.tag = #llm01_def_reduce {
+      color sky
+    }
+    style element.tag = #llm01_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm02_defenses {
+    title 'LLM02 Sensitive Information Disclosure: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include mlPlatform.trainingPipeline, llmApp.ragStores, llmApp.agentRuntime.contextAssembly, modelProviderApi, llmApp.vectorDb, llmApp.guardrails, llmApp.appServices.outputHandler, llmApp.appServices.billingQuotas, logsTelemetry, llmApp.llmModel, llmApp.appServices, llmApp.memoryStore
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm02_def_govern {
+      color gray
+    }
+    style element.tag = #llm02_def_detect {
+      color indigo
+    }
+    style element.tag = #llm02_def_reduce {
+      color sky
+    }
+    style element.tag = #llm02_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm03_defenses {
+    title 'LLM03 Excessive Agency: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.agentRuntime.toolRouter, llmApp.tools, downstreamSystems, otherAgents, user, logsTelemetry, llmApp.appServices.billingQuotas
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm03_def_govern {
+      color gray
+    }
+    style element.tag = #llm03_def_detect {
+      color indigo
+    }
+    style element.tag = #llm03_def_reduce {
+      color sky
+    }
+    style element.tag = #llm03_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm04_defenses {
+    title 'LLM04 Supply Chain: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include modelSupplier, externalDataSources, packageRepo, mlPlatform.devEnvironment, llmApp.llmModel, modelHub, mlPlatform.modelRegistry, deviceApp.onDeviceApp
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm04_def_govern {
+      color gray
+    }
+    style element.tag = #llm04_def_detect {
+      color indigo
+    }
+    style element.tag = #llm04_def_reduce {
+      color sky
+    }
+    style element.tag = #llm04_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm05_defenses {
+    title 'LLM05 Data and Model Poisoning: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include mlPlatform.modelRegistry, mlPlatform.trainingPipeline, externalDataSources, llmApp.ragStores, llmApp.agentRuntime.contextAssembly, llmApp.guardrails, llmApp.agentRuntime, llmApp.tools, logsTelemetry, llmApp.appServices.billingQuotas, llmApp.llmModel
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm05_def_govern {
+      color gray
+    }
+    style element.tag = #llm05_def_detect {
+      color indigo
+    }
+    style element.tag = #llm05_def_reduce {
+      color sky
+    }
+    style element.tag = #llm05_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm06_defenses {
+    title 'LLM06 Unbounded Consumption: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.appServices.billingQuotas, llmApp.guardrails, llmApp.appServices, llmApp.llmModel, llmApp.agentRuntime, llmApp.tools, llmApp.agentRuntime.toolRouter, logsTelemetry
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm06_def_govern {
+      color gray
+    }
+    style element.tag = #llm06_def_detect {
+      color indigo
+    }
+    style element.tag = #llm06_def_reduce {
+      color sky
+    }
+    style element.tag = #llm06_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm07_defenses {
+    title 'LLM07 Misinformation: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.agentRuntime.contextAssembly, llmApp.ragStores, llmApp.agentRuntime, llmApp.guardrails, llmApp.agentRuntime.toolRouter, downstreamSystems, llmApp.appServices.outputHandler, llmApp.tools, llmApp.appServices.billingQuotas, logsTelemetry, llmApp.clientUi, user
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm07_def_govern {
+      color gray
+    }
+    style element.tag = #llm07_def_detect {
+      color indigo
+    }
+    style element.tag = #llm07_def_reduce {
+      color sky
+    }
+    style element.tag = #llm07_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm08_defenses {
+    title 'LLM08 Hidden Context Exposure: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.agentRuntime.contextAssembly, llmApp.guardrails, llmApp.appServices, llmApp.agentRuntime.toolRouter
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm08_def_govern {
+      color gray
+    }
+    style element.tag = #llm08_def_detect {
+      color indigo
+    }
+    style element.tag = #llm08_def_reduce {
+      color sky
+    }
+    style element.tag = #llm08_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm09_defenses {
+    title 'LLM09 Vector and Embedding Weaknesses: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.vectorDb, llmApp.appServices, llmApp.ragStores, externalDataSources, logsTelemetry
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm09_def_govern {
+      color gray
+    }
+    style element.tag = #llm09_def_detect {
+      color indigo
+    }
+    style element.tag = #llm09_def_reduce {
+      color sky
+    }
+    style element.tag = #llm09_def_bound {
+      color green
     }
     autoLayout TopBottom
   }

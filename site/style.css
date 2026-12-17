@@ -97,3 +97,5 @@ table.spread th, table.spread td { text-align: left; vertical-align: top; paddin
 table.spread th { color: var(--muted); font-weight: 600; }
 table.spread td ul { margin: 0; padding-left: 1rem; }
 table.spread td:first-child { font-weight: 600; min-width: 9rem; }
+.harms { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .6rem; }
+.harms .xref[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
