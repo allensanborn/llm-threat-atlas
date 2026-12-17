@@ -1,7 +1,12 @@
 // Generate model/atlas.c4 (LikeC4 DSL) from data/graph.json.
 // Usage: BASE=/llm-threat-atlas/ node tools/gen-c4.mjs   (BASE defaults to "/")
-// One model, many views: context, containers, components, one view per risk,
-// one dynamic view per attack scenario, and the supply-chain view.
+// One model, many views:
+//   architecture: two context views (runtime, model supply chain), containers per system, components
+//   per risk: an attack view (only elements on its scenario paths, coloured entry/carrier/impact,
+//             stacked when they keep poisoned state, attack edges only) and a defenses view
+//             (where its mitigations are enforced, coloured by what they do)
+//   per scenario: a dynamic view you can step through
+// Attack edges are model relationships of kind `attack`, tagged per risk, hidden from architecture views.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 
 const BASE = process.env.BASE ?? '/'
@@ -17,18 +22,38 @@ const fqn = id => {
   if (e.kind === 'container') return `${camel(e.system)}.${camel(id)}`
   return `${fqn(e.parent)}.${camel(id)}`
 }
-const riskTag = r => r.toLowerCase()
+const rk = r => r.toLowerCase()
+const TB = '    autoLayout TopBottom'
+const steps = s => s.path.filter(st => st.from !== st.to)
 
-// Which risks touch each element: Figure 4 placement plus every item that names it.
-const touched = Object.fromEntries(g.elements.map(e => [e.id, new Set()]))
-const riskElements = {}
+// ---------- roles per risk, derived from scenario paths + impact annotations ----------
+// entry: first element on a path that is not the attacker (where attacker input gets in)
+// impact: where the harm lands (impact.at); persists: keeps poisoned state (persists_in)
+// carrier: everything else on a path; the attacker stays neutral
+const roles = {} // risk -> element id -> Set(role)
+const defenses = {} // risk -> element id -> strongest mitigation effect
+const DEF_ORDER = ['govern', 'detect', 'reduce-likelihood', 'bound-impact']
 for (const r of g.risks) {
-  const set = new Set(r.placed_at)
-  for (const k of ['examples', 'mitigations', 'scenarios']) for (const it of r[k]) it.components.forEach(c => set.add(c))
-  for (const s of r.scenarios) for (const st of s.path) set.add(st.from), set.add(st.to)
-  riskElements[r.risk] = set
-  set.forEach(c => touched[c].add(r.risk))
+  const m = (roles[r.risk] = {})
+  const add = (id, role) => (m[id] ??= new Set()).add(role)
+  for (const s of r.scenarios) {
+    const p = steps(s)
+    if (!p.length) continue
+    const entry = p[0].from === 'attacker' ? p[0].to : p[0].from
+    for (const st of p) for (const id of [st.from, st.to]) if (id !== 'attacker') add(id, 'carrier')
+    if (p.some(st => st.from === 'attacker' || st.to === 'attacker')) add('attacker', 'source')
+    add(entry, 'entry')
+    // data reaching the attacker is shown by the red arrow; keep the attacker itself neutral
+    for (const id of s.impact.at) if (id !== 'attacker') add(id, 'impact')
+    for (const id of s.persists_in) add(id, 'persists')
+  }
+  const d = (defenses[r.risk] = {})
+  for (const mi of r.mitigations) for (const id of mi.components) {
+    if (!d[id] || DEF_ORDER.indexOf(mi.effect) > DEF_ORDER.indexOf(d[id])) d[id] = mi.effect
+  }
 }
+const roleTags = id => g.risks.flatMap(r => [...(roles[r.risk][id] ?? [])].map(x => `#${rk(r.risk)}_${x}`))
+const defTags = id => g.risks.filter(r => defenses[r.risk][id]).map(r => `#${rk(r.risk)}_def_${defenses[r.risk][id].split('-')[0]}`)
 
 const out = []
 const w = (s = '') => out.push(s)
@@ -41,29 +66,32 @@ w('  element system')
 w('  element container')
 w('  element component')
 w('  element store {\n    style { shape storage }\n  }')
-for (const r of g.risks) w(`  tag ${riskTag(r.risk)}`), w(`  tag at_${riskTag(r.risk)}`) // at_ = where Figure 4 places it
+w('  relationship attack {\n    color red\n    line dashed\n    head normal\n  }')
+w('  tag attack')
+for (const r of g.risks) {
+  for (const t of ['source', 'entry', 'carrier', 'impact', 'persists', 'def_bound', 'def_reduce', 'def_detect', 'def_govern', 'atk']) w(`  tag ${rk(r.risk)}_${t}`)
+}
 w('  tag fig3')
 w('}')
 
-const STORES = new Set(['vector-db', 'rag-stores', 'memory-store', 'training-pipeline', 'model-registry', 'logs-telemetry'])
+const STORES = new Set(['vector-db', 'rag-stores', 'memory-store', 'training-pipeline', 'model-registry'])
 function element(e, indent) {
   const pad = ' '.repeat(indent)
   const kind = STORES.has(e.id) && e.kind === 'container' ? 'store' : e.kind
   w(`${pad}${camel(e.id)} = ${kind} ${q(e.name)} {`)
-  const tags = [...touched[e.id]].sort().map(r => `#${riskTag(r)}`)
-  for (const r of g.risks) if (r.placed_at.includes(e.id)) tags.push(`#at_${riskTag(r.risk)}`)
+  const tags = [...roleTags(e.id), ...defTags(e.id)]
   if (g.supply_chain_threats.some(t => t.components.includes(e.id))) tags.push('#fig3')
   if (tags.length) w(`${pad}  ${tags.join(' ')}`)
-  const risks = [...touched[e.id]].sort()
-  w(`${pad}  description ${q(risks.length ? `Touched by ${risks.join(', ')}` : 'No risk names this element')}`)
-  w(`${pad}  metadata {\n${pad}    source ${q(e.source)}\n${pad}    risks ${q(risks.join(' ') || 'none')}\n${pad}  }`)
+  w(`${pad}  description ${q(e.description)}`)
+  const onPath = g.risks.filter(r => roles[r.risk][e.id]).map(r => r.risk)
+  w(`${pad}  metadata {\n${pad}    source ${q(e.source)}\n${pad}    attackPaths ${q(onPath.join(' ') || 'none')}\n${pad}  }`)
   for (const c of g.elements.filter(c => c.parent === e.id)) element(c, indent + 2)
   w(`${pad}}`)
 }
 
+const FIG_PAGE = { 'llm-app': 107, 'ml-platform': 28, 'device-app': 28 }
 w('model {')
 for (const e of g.elements.filter(e => e.kind === 'person' || e.kind === 'external')) element(e, 2)
-const FIG_PAGE = { 'llm-app': 107, 'ml-platform': 28, 'device-app': 28 }
 for (const s of g.systems) {
   w(`  ${camel(s.id)} = system ${q(s.name)} {`)
   w(`    description ${q(s.description)}`)
@@ -72,6 +100,23 @@ for (const s of g.systems) {
   w('  }')
 }
 for (const r of g.relations) w(`  ${fqn(r.from)} -> ${fqn(r.to)} ${q(r.label)}`)
+// attack edges: one per (risk, from, to), labelled with the scenarios that use it.
+// LikeC4 forbids parent<->own-child relationships; those steps happen inside one container, so skip them.
+const ancestor = (a, b) => { for (let p = byId[b].parent; p; p = byId[p].parent) if (p === a) return true; return false }
+let attackEdges = 0
+for (const r of g.risks) {
+  const edges = new Map()
+  for (const s of r.scenarios) for (const st of steps(s)) {
+    if (ancestor(st.from, st.to) || ancestor(st.to, st.from)) continue
+    const k = `${st.from}>${st.to}`
+    if (!edges.has(k)) edges.set(k, { ...st, ids: [] })
+    edges.get(k).ids.push(s.id.split('-')[1])
+  }
+  for (const e of edges.values()) {
+    attackEdges++
+    w(`  ${fqn(e.from)} -[attack]-> ${fqn(e.to)} ${q(`${e.ids.join(', ')}: ${e.action}`)} {\n    #attack #${rk(r.risk)}_atk\n  }`)
+  }
+}
 w('}')
 
 // In a scenario, fold a component into its container when both appear (sequence layout rule).
@@ -80,41 +125,73 @@ function stepEnds(path) {
   const fold = id => (byId[id].parent && ids.has(byId[id].parent) ? byId[id].parent : id)
   return path.map(s => ({ ...s, from: fold(s.from), to: fold(s.to) })).filter(s => s.from !== s.to)
 }
-
-w('views {')
-w(`  view index {\n    title 'System context'\n    include *\n  }`)
-for (const s of g.systems) {
-  const key = s.id === 'llm-app' ? 'containers' : `${camel(s.id)}Containers`
-  w(`  view ${key} of ${camel(s.id)} {\n    title ${q(`Containers: ${s.name}`)}\n    include *\n  }`)
-}
-// For readers of the document: only the elements Figure 4 itself draws.
-const fig4 = g.elements.filter(e => e.source === 'fig4' && e.kind !== 'component').map(e => fqn(e.id))
-w(`  view figure4 {\n    title 'Figure 4 as drawn (Appendix B, p107)'\n    include ${fig4.join(', ')}\n  }`)
-for (const p of g.elements.filter(e => g.elements.some(c => c.parent === e.id))) {
-  w(`  view ${camel(p.id)} of ${fqn(p.id)} {\n    title ${q(`Components of ${p.name}`)}\n    include *\n  }`)
-}
-for (const r of g.risks) {
-  const els = [...riskElements[r.risk]].map(fqn)
-  w(`  view ${riskTag(r.risk)} {`)
-  w(`    title ${q(`${r.risk} ${r.title}`)}`)
-  w(`    description ${q(r.description)}`)
-  w(`    include ${els.join(', ')}`)
-  w(`    style * {\n      color muted\n    }`)
-  w(`    style element.tag = #at_${riskTag(r.risk)} {\n      color red\n    }`)
+const archView = (key, title, includes, of) => {
+  w(`  view ${key}${of ? ` of ${of}` : ''} {`)
+  w(`    title ${q(title)}`)
+  w(`    include ${includes}`)
+  w('    exclude * -> * where tag is #attack')
+  w(TB)
   w('  }')
 }
+
+w('views {')
+// two context views instead of one wide one
+const RUNTIME = ['user', 'attacker', 'public-web-content', 'trusted-surfaces', 'third-party-tools', 'other-agents', 'model-provider-api', 'downstream-systems', 'logs-telemetry']
+const SUPPLY = ['ml-engineer', 'data-scientist', 'external-data-sources', 'model-hub', 'model-supplier', 'package-repo', 'container-registry']
+archView('index', 'Runtime context: who and what the LLM application talks to', [...RUNTIME.map(fqn), 'llmApp'].join(', '))
+archView('supplyChainContext', 'Model supply chain context: where models, data and code come from', [...SUPPLY.map(fqn), 'mlPlatform', 'llmApp', 'deviceApp'].join(', '))
+for (const s of g.systems) {
+  archView(s.id === 'llm-app' ? 'containers' : `${camel(s.id)}Containers`, `Containers: ${s.name}`, '*', camel(s.id))
+}
+for (const p of g.elements.filter(e => g.elements.some(c => c.parent === e.id))) {
+  archView(camel(p.id), `Components of ${p.name}`, '*', fqn(p.id))
+}
+const fig4 = g.elements.filter(e => e.source === 'fig4' && e.kind !== 'component').map(e => fqn(e.id))
+archView('figure4', 'Figure 4 as drawn (Appendix B, p107)', fig4.join(', '))
 const sc = new Set(g.supply_chain_threats.flatMap(t => t.components))
-w(`  view supplyChain {\n    title 'Supply chain threats T01-T11 (Figure 3)'\n    include ${[...sc].map(fqn).join(', ')}\n  }`)
+archView('supplyChain', 'Supply chain threats T01-T11 (Figure 3)', [...sc].map(fqn).join(', '))
+
+const ROLE_STYLE = [ // later rules win
+  ['carrier', 'color sky'],
+  ['entry', 'color amber'],
+  ['impact', 'color red'],
+  ['persists', 'multiple true\n      border dashed'],
+]
+const DEF_STYLE = [['def_govern', 'color gray'], ['def_detect', 'color indigo'], ['def_reduce', 'color sky'], ['def_bound', 'color green']]
+for (const r of g.risks) {
+  const k = rk(r.risk)
+  const onPath = Object.keys(roles[r.risk])
+  w(`  view ${k} {`)
+  w(`    title ${q(`${r.risk} ${r.title}: how it spreads`)}`)
+  w(`    description ${q('Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.')}`)
+  w(`    include ${onPath.map(fqn).join(', ')}`)
+  w(`    exclude * -> * where tag is not #${k}_atk`)
+  w('    style * {\n      color muted\n    }')
+  for (const [role, st] of ROLE_STYLE) w(`    style element.tag = #${k}_${role} {\n      ${st}\n    }`)
+  w(TB)
+  w('  }')
+  const defEls = Object.keys(defenses[r.risk])
+  w(`  view ${k}_defenses {`)
+  w(`    title ${q(`${r.risk} ${r.title}: where the defenses sit`)}`)
+  w(`    description ${q('Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.')}`)
+  w(`    include ${defEls.map(fqn).join(', ')}`)
+  w('    exclude * -> * where tag is #attack')
+  w('    style * {\n      color muted\n    }')
+  for (const [t, st] of DEF_STYLE) w(`    style element.tag = #${k}_${t} {\n      ${st}\n    }`)
+  w(TB)
+  w('  }')
+}
 let dynamic = 0
 for (const r of g.risks) {
   for (const s of r.scenarios) {
-    const steps = stepEnds(s.path)
-    if (steps.length < 1) continue
+    const st = stepEnds(steps(s))
+    if (!st.length) continue
     dynamic++
-    w(`  dynamic view ${riskTag(r.risk)}_${s.id.split('-')[1].toLowerCase()} {`)
+    w(`  dynamic view ${rk(r.risk)}_${s.id.split('-')[1].toLowerCase()} {`)
     w(`    title ${q(`${s.id}: ${s.title}`)}`)
-    w(`    description ${q(`${s.summary} (PDF p${s.page})`)}`)
-    for (const st of steps) w(`    ${fqn(st.from)} -> ${fqn(st.to)} ${q(st.action)}`)
+    w(`    description ${q(`${s.summary} Impact (${s.impact.type}): ${s.impact.what}. (PDF p${s.page})`)}`)
+    for (const x of st) w(`    ${fqn(x.from)} -> ${fqn(x.to)} ${q(x.action)}`)
+    w(TB)
     w('  }')
   }
 }
@@ -122,4 +199,4 @@ w('}')
 
 mkdirSync('model', { recursive: true })
 writeFileSync('model/atlas.c4', out.join('\n') + '\n')
-console.log(`model/atlas.c4: ${g.elements.length} elements, ${g.relations.length} relations, ${g.risks.length} risk views, ${dynamic} dynamic views`)
+console.log(`model/atlas.c4: ${g.elements.length} elements, ${g.relations.length} relations, ${attackEdges} attack edges, ${g.risks.length} attack + ${g.risks.length} defense views, ${dynamic} dynamic views`)

@@ -23,8 +23,35 @@ flowchart LR
 
 - `data/graph.json` is the single source every view reads. `model/atlas.c4` is generated from it; never edit it by hand.
 - `data/components.json` is the C4 vocabulary: people, external systems, containers and components, each marked as drawn in Figure 4, drawn in Figure 3, or `added` because the risk text needs it.
-- LikeC4 renders the context, container and component views, one view per risk (red = where Figure 4 places it), one dynamic view per attack scenario (64, with a step-through player), and the Figure 3 supply-chain view.
-- `site/` is a small static shell: the bullseye, per-risk panels, and a framework lookup. It embeds LikeC4 views with the `<likec4-view>` web component.
+- LikeC4 renders, all top to bottom:
+  - two context views (runtime; model supply chain), containers for each of the three systems, components, Figure 4 as drawn, and the Figure 3 supply-chain view;
+  - per risk, an **attack view** ("how it spreads") and a **defenses view** ("where the defenses sit");
+  - per attack scenario, a dynamic view with a step-through player (64).
+- `site/` is a small static shell: the bullseye, per-risk panels, and a framework lookup. It embeds LikeC4 views with the `<likec4-view>` web component. Its "How it spreads" table says, per element, what role it plays and what happens to it in each scenario.
+
+## Reading the risk views
+
+| In the attack view | Means |
+| --- | --- |
+| Amber | Entry: where attacker input gets in (the first element on a scenario's path after the attacker) |
+| Blue | Carrier: passes the attack on |
+| Red | Impact: where the harm lands (the scenario's `impact.at`) |
+| Stacked, dashed border | Stays infected: keeps poisoned state for later sessions (`persists_in`) |
+| Red dashed arrow | One attack step, labelled with the scenario numbers that use it |
+| Not drawn | Anything the risk only mentions in examples or mitigations, with no attack path to it |
+
+Defenses views colour each element by the strongest kind of mitigation enforced there: green bounds the damage, blue lowers the odds, indigo detects, grey governs. Architecture views hide attack edges; attack views show only their own.
+
+## Modeling decisions
+
+Settled in a C4 grill on 2026-12-17. The audience is engineers deciding where a risk lands and where to enforce a fix, with a "Figure 4 as drawn" view kept for readers of the document.
+
+- **Three systems.** The LLM application (runtime), the ML / model platform (training, model registry, developer environment) and the on-device LLM app (Figure 3's T09 to T11) are separate systems, because different teams own and fix them.
+- **No separate inference platform.** vLLM, OpenLLM or a hosted endpoint is the technology of one container, the LLM inference service, not a second box.
+- **Trust drops at the tool boundary.** Owned tools and server-side functions are a container; third-party MCP servers, plugins and APIs are external. Downstream systems (databases, shell, mail, cloud, CI/CD) are external.
+- **Two kinds of outside content.** Public web content and trusted internal surfaces (tickets, issues, mail, docs) are separate externals, because the document treats trusted-surface injection as its own vector.
+- **Guardrails are a container**, a separate service with its own model, since many mitigations land there.
+- **Observability is external**, so data leaving through logs shows as crossing a boundary.
 
 ## Run it
 
@@ -48,6 +75,7 @@ python3 -I tools/appendix_a.py layout.txt data/appendix-a.json   # asserts every
 ## Data caveats
 
 - Examples, mitigations and scenarios in `data/risks-*.json` were extracted by a model from the transcription and checked by script (ids, page ranges, component vocabulary, scenario counts against the headings). The attack `path` in each scenario, and every mitigation `effect` marked `inferred`, are readings, not the document's words.
+- Each scenario's `impact` (type, where it lands) and `persists_in` were added by a model from the scenario's summary and path, not from a fresh reading of the PDF; the validator only guarantees they sit on the scenario's path. They drive the attack-view colours, so treat those as a first reading until reviewed.
 - Figure 3 and Figure 4 labels are not in the PDF's text layer; they were read from the images. One ATLAS id on LLM07 in Figure 4 is partly hidden.
 - Appendix A mappings are parsed mechanically from the PDF's layout text and checked against the coverage matrix.
 

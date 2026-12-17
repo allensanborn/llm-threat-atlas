@@ -12,262 +12,348 @@ specification {
   element store {
     style { shape storage }
   }
-  tag llm01
-  tag at_llm01
-  tag llm02
-  tag at_llm02
-  tag llm03
-  tag at_llm03
-  tag llm04
-  tag at_llm04
-  tag llm05
-  tag at_llm05
-  tag llm06
-  tag at_llm06
-  tag llm07
-  tag at_llm07
-  tag llm08
-  tag at_llm08
-  tag llm09
-  tag at_llm09
-  tag llm10
-  tag at_llm10
+  relationship attack {
+    color red
+    line dashed
+    head normal
+  }
+  tag attack
+  tag llm01_source
+  tag llm01_entry
+  tag llm01_carrier
+  tag llm01_impact
+  tag llm01_persists
+  tag llm01_def_bound
+  tag llm01_def_reduce
+  tag llm01_def_detect
+  tag llm01_def_govern
+  tag llm01_atk
+  tag llm02_source
+  tag llm02_entry
+  tag llm02_carrier
+  tag llm02_impact
+  tag llm02_persists
+  tag llm02_def_bound
+  tag llm02_def_reduce
+  tag llm02_def_detect
+  tag llm02_def_govern
+  tag llm02_atk
+  tag llm03_source
+  tag llm03_entry
+  tag llm03_carrier
+  tag llm03_impact
+  tag llm03_persists
+  tag llm03_def_bound
+  tag llm03_def_reduce
+  tag llm03_def_detect
+  tag llm03_def_govern
+  tag llm03_atk
+  tag llm04_source
+  tag llm04_entry
+  tag llm04_carrier
+  tag llm04_impact
+  tag llm04_persists
+  tag llm04_def_bound
+  tag llm04_def_reduce
+  tag llm04_def_detect
+  tag llm04_def_govern
+  tag llm04_atk
+  tag llm05_source
+  tag llm05_entry
+  tag llm05_carrier
+  tag llm05_impact
+  tag llm05_persists
+  tag llm05_def_bound
+  tag llm05_def_reduce
+  tag llm05_def_detect
+  tag llm05_def_govern
+  tag llm05_atk
+  tag llm06_source
+  tag llm06_entry
+  tag llm06_carrier
+  tag llm06_impact
+  tag llm06_persists
+  tag llm06_def_bound
+  tag llm06_def_reduce
+  tag llm06_def_detect
+  tag llm06_def_govern
+  tag llm06_atk
+  tag llm07_source
+  tag llm07_entry
+  tag llm07_carrier
+  tag llm07_impact
+  tag llm07_persists
+  tag llm07_def_bound
+  tag llm07_def_reduce
+  tag llm07_def_detect
+  tag llm07_def_govern
+  tag llm07_atk
+  tag llm08_source
+  tag llm08_entry
+  tag llm08_carrier
+  tag llm08_impact
+  tag llm08_persists
+  tag llm08_def_bound
+  tag llm08_def_reduce
+  tag llm08_def_detect
+  tag llm08_def_govern
+  tag llm08_atk
+  tag llm09_source
+  tag llm09_entry
+  tag llm09_carrier
+  tag llm09_impact
+  tag llm09_persists
+  tag llm09_def_bound
+  tag llm09_def_reduce
+  tag llm09_def_detect
+  tag llm09_def_govern
+  tag llm09_atk
+  tag llm10_source
+  tag llm10_entry
+  tag llm10_carrier
+  tag llm10_impact
+  tag llm10_persists
+  tag llm10_def_bound
+  tag llm10_def_reduce
+  tag llm10_def_detect
+  tag llm10_def_govern
+  tag llm10_atk
   tag fig3
 }
 model {
   user = person 'User' {
-    #llm01 #llm02 #llm03 #llm04 #llm05 #llm06 #llm07 #llm09 #llm10
-    description 'Touched by LLM01, LLM02, LLM03, LLM04, LLM05, LLM06, LLM07, LLM09, LLM10'
+    #llm01_carrier #llm01_impact #llm02_carrier #llm02_entry #llm02_impact #llm04_carrier #llm05_carrier #llm05_impact #llm06_carrier #llm06_impact #llm07_carrier #llm07_entry #llm07_impact #llm09_carrier #llm10_carrier #llm10_entry #llm10_impact #llm01_def_bound #llm03_def_bound #llm07_def_govern
+    description 'Uses the application and acts on what it says'
     metadata {
       source 'fig4'
-      risks 'LLM01 LLM02 LLM03 LLM04 LLM05 LLM06 LLM07 LLM09 LLM10'
+      attackPaths 'LLM01 LLM02 LLM04 LLM05 LLM06 LLM07 LLM09 LLM10'
     }
   }
   attacker = person 'Malicious actor' {
-    #llm01 #llm02 #llm03 #llm04 #llm05 #llm06 #llm07 #llm08 #llm09 #llm10
-    description 'Touched by LLM01, LLM02, LLM03, LLM04, LLM05, LLM06, LLM07, LLM08, LLM09, LLM10'
+    #llm01_source #llm02_source #llm03_source #llm04_source #llm05_source #llm06_source #llm07_source #llm08_source #llm09_source #llm10_source
+    description 'Crafts inputs, content or artifacts to subvert the system'
     metadata {
       source 'fig4'
-      risks 'LLM01 LLM02 LLM03 LLM04 LLM05 LLM06 LLM07 LLM08 LLM09 LLM10'
+      attackPaths 'LLM01 LLM02 LLM03 LLM04 LLM05 LLM06 LLM07 LLM08 LLM09 LLM10'
     }
   }
   mlEngineer = person 'ML Engineer' {
-    #llm02 #llm05
-    description 'Touched by LLM02, LLM05'
+    #llm02_carrier #llm02_impact #llm05_carrier
+    description 'Prepares fine-tuning data and trains models'
     metadata {
       source 'fig4'
-      risks 'LLM02 LLM05'
+      attackPaths 'LLM02 LLM05'
     }
   }
   dataScientist = person 'Data Scientist' {
-    #llm05
-    description 'Touched by LLM05'
+    #llm05_carrier #llm05_entry
+    description 'Collects, cleans and labels training datasets'
     metadata {
       source 'fig4'
-      risks 'LLM05'
+      attackPaths 'LLM05'
     }
   }
   externalDataSources = external 'External data sources (training / grounding)' {
-    #llm04 #llm05 #llm09 #at_llm04 #at_llm05 #fig3
-    description 'Touched by LLM04, LLM05, LLM09'
+    #llm09_carrier #llm09_entry #llm04_def_govern #llm05_def_detect #llm09_def_reduce #fig3
+    description 'Third-party datasets used for training, fine-tuning or grounding'
     metadata {
       source 'fig4'
-      risks 'LLM04 LLM05 LLM09'
+      attackPaths 'LLM09'
     }
   }
   modelHub = external 'Model hub (e.g. Hugging Face)' {
-    #llm04 #llm05 #fig3
-    description 'Touched by LLM04, LLM05'
+    #llm04_carrier #llm04_entry #llm04_persists #llm04_impact #llm05_carrier #llm05_entry #llm05_persists #llm04_def_reduce #fig3
+    description 'Public model registry such as Hugging Face'
     metadata {
       source 'fig3'
-      risks 'LLM04 LLM05'
+      attackPaths 'LLM04 LLM05'
     }
   }
   modelSupplier = external 'Model / adapter supplier (LoRA, fine-tunes)' {
-    #llm04 #fig3
-    description 'Touched by LLM04'
+    #llm04_carrier #llm04_entry #llm04_def_govern #fig3
+    description 'Vendor that supplies fine-tunes or LoRA adapters'
     metadata {
       source 'fig3'
-      risks 'LLM04'
+      attackPaths 'LLM04'
     }
   }
   packageRepo = external 'Package repository' {
-    #llm01 #llm04 #llm07 #fig3
-    description 'Touched by LLM01, LLM04, LLM07'
+    #llm04_carrier #llm04_entry #llm04_persists #llm07_carrier #llm07_persists #llm01_def_govern #llm04_def_reduce #fig3
+    description 'Public package index (PyPI, npm) for libraries and tools'
     metadata {
       source 'fig3'
-      risks 'LLM01 LLM04 LLM07'
+      attackPaths 'LLM04 LLM07'
     }
   }
   containerRegistry = external 'Container image repository' {
     #fig3
-    description 'No risk names this element'
+    description 'Public container image registry'
     metadata {
       source 'fig3'
-      risks 'none'
+      attackPaths 'none'
     }
   }
   modelProviderApi = external 'Hosted model provider API' {
-    #llm01 #llm02 #llm04 #llm06
-    description 'Touched by LLM01, LLM02, LLM04, LLM06'
+    #llm06_carrier #llm06_entry #llm02_def_bound
+    description 'Hosted model endpoint the app calls instead of self-hosting'
     metadata {
       source 'added'
-      risks 'LLM01 LLM02 LLM04 LLM06'
+      attackPaths 'LLM06'
     }
   }
   otherAgents = external 'Other agents (peer / sub-agents)' {
-    #llm03 #llm05 #llm07
-    description 'Touched by LLM03, LLM05, LLM07'
+    #llm07_carrier #llm07_entry #llm03_def_bound
+    description 'Peer or sub-agents this agent delegates to or receives messages from'
     metadata {
       source 'added'
-      risks 'LLM03 LLM05 LLM07'
+      attackPaths 'LLM07'
     }
   }
   downstreamSystems = external 'Downstream systems (databases, shell, email, cloud, CI/CD, production)' {
-    #llm01 #llm02 #llm03 #llm04 #llm05 #llm07 #llm10
-    description 'Touched by LLM01, LLM02, LLM03, LLM04, LLM05, LLM07, LLM10'
+    #llm01_carrier #llm01_impact #llm04_carrier #llm05_carrier #llm05_impact #llm07_carrier #llm07_impact #llm10_carrier #llm10_impact #llm10_persists #llm03_def_bound #llm07_def_govern #llm10_def_reduce
+    description 'Databases, shells, mail, cloud and CI/CD the agent\'s tools act on'
     metadata {
       source 'fig4'
-      risks 'LLM01 LLM02 LLM03 LLM04 LLM05 LLM07 LLM10'
+      attackPaths 'LLM01 LLM04 LLM05 LLM07 LLM10'
     }
   }
   logsTelemetry = external 'Observability platform (logs, traces, telemetry)' {
-    #llm02 #llm03 #llm05 #llm06 #llm07 #llm09 #llm10
-    description 'Touched by LLM02, LLM03, LLM05, LLM06, LLM07, LLM09, LLM10'
+    #llm02_carrier #llm02_impact #llm02_persists #llm02_def_reduce #llm03_def_detect #llm05_def_detect #llm06_def_detect #llm07_def_detect #llm09_def_detect #llm10_def_reduce
+    description 'Shared logging, tracing and telemetry platform'
     metadata {
       source 'added'
-      risks 'LLM02 LLM03 LLM05 LLM06 LLM07 LLM09 LLM10'
+      attackPaths 'LLM02'
     }
   }
   publicWebContent = external 'Public web content (pages, documents, forums, media)' {
-    #llm01 #llm05 #llm06 #llm07 #llm09 #llm10 #at_llm06
-    description 'Touched by LLM01, LLM05, LLM06, LLM07, LLM09, LLM10'
+    #llm01_carrier #llm01_entry #llm05_carrier #llm05_entry #llm07_carrier #llm07_entry #llm07_persists #llm10_carrier #llm10_entry
+    description 'Pages, documents, forums and media the app can fetch or be shown'
     metadata {
       source 'fig4'
-      risks 'LLM01 LLM05 LLM06 LLM07 LLM09 LLM10'
+      attackPaths 'LLM01 LLM05 LLM07 LLM10'
     }
   }
   trustedSurfaces = external 'Trusted internal surfaces (tickets, issues, mail, docs)' {
-    #llm01 #llm03
-    description 'Touched by LLM01, LLM03'
+    #llm01_carrier #llm01_entry #llm01_persists #llm03_carrier #llm03_entry
+    description 'Internal tickets, issues, mail and docs the agent reads with the user\'s access'
     metadata {
       source 'added'
-      risks 'LLM01 LLM03'
+      attackPaths 'LLM01 LLM03'
     }
   }
   thirdPartyTools = external 'Third-party MCP servers, plugins and APIs' {
-    #llm01 #llm06
-    description 'Touched by LLM01, LLM06'
+    #llm01_carrier #llm06_carrier #llm06_entry #llm06_persists #llm01_def_govern
+    description 'MCP servers, plugins and APIs run by someone else'
     metadata {
       source 'fig4'
-      risks 'LLM01 LLM06'
+      attackPaths 'LLM01 LLM06'
     }
   }
   llmApp = system 'LLM application' {
     description 'The runtime application: client, services, agent, model, data stores, owned tools.'
     link /source/owasp-top-10-llm-applications-2026.pdf#page=107 'PDF p107'
     clientUi = container 'Client / rendering surface (chat UI, IDE, terminal)' {
-      #llm01 #llm02 #llm05 #llm06 #llm07 #llm10 #at_llm06 #at_llm07
-      description 'Touched by LLM01, LLM02, LLM05, LLM06, LLM07, LLM10'
+      #llm01_carrier #llm05_carrier #llm05_entry #llm10_carrier #llm10_impact #llm07_def_govern #llm10_def_bound
+      description 'Chat UI, IDE extension or terminal that renders model output'
       metadata {
         source 'fig4'
-        risks 'LLM01 LLM02 LLM05 LLM06 LLM07 LLM10'
+        attackPaths 'LLM01 LLM05 LLM10'
       }
     }
     appServices = container 'Application services' {
-      #llm01 #llm02 #llm05 #llm06 #llm08 #llm09 #llm10 #at_llm01 #at_llm02 #at_llm06
-      description 'Touched by LLM01, LLM02, LLM05, LLM06, LLM08, LLM09, LLM10'
+      #llm01_carrier #llm01_entry #llm02_carrier #llm02_entry #llm05_carrier #llm06_carrier #llm06_entry #llm06_impact #llm09_carrier #llm09_entry #llm02_def_bound #llm06_def_bound #llm08_def_bound #llm09_def_reduce #llm10_def_reduce
+      description 'Core application: sessions, prompts, routing, business logic'
       metadata {
         source 'fig4'
-        risks 'LLM01 LLM02 LLM05 LLM06 LLM08 LLM09 LLM10'
+        attackPaths 'LLM01 LLM02 LLM05 LLM06 LLM09'
       }
       outputHandler = component 'Output handling (parsing, encoding, rendering of model output)' {
-        #llm01 #llm02 #llm07 #llm08 #llm10 #at_llm10
-        description 'Touched by LLM01, LLM02, LLM07, LLM08, LLM10'
+        #llm01_carrier #llm10_carrier #llm01_def_bound #llm02_def_reduce #llm07_def_detect #llm10_def_reduce
+        description 'Parses, encodes and renders model output for downstream use'
         metadata {
           source 'added'
-          risks 'LLM01 LLM02 LLM07 LLM08 LLM10'
+          attackPaths 'LLM01 LLM10'
         }
       }
       billingQuotas = component 'Rate limits, quotas, billing' {
-        #llm02 #llm03 #llm05 #llm06 #llm07
-        description 'Touched by LLM02, LLM03, LLM05, LLM06, LLM07'
+        #llm06_carrier #llm06_impact #llm02_def_bound #llm03_def_bound #llm05_def_reduce #llm06_def_bound #llm07_def_bound
+        description 'Rate limits, quotas and spend caps'
         metadata {
           source 'added'
-          risks 'LLM02 LLM03 LLM05 LLM06 LLM07'
+          attackPaths 'LLM06'
         }
       }
     }
     agentRuntime = container 'LLM automation (agent runtime / orchestrator)' {
-      #llm01 #llm03 #llm05 #llm06 #llm07 #at_llm03
-      description 'Touched by LLM01, LLM03, LLM05, LLM06, LLM07'
+      #llm05_carrier #llm06_carrier #llm06_entry #llm07_carrier #llm07_entry #llm01_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
+      description 'Orchestrates the model loop: builds context, picks tools, iterates'
       metadata {
         source 'fig4'
-        risks 'LLM01 LLM03 LLM05 LLM06 LLM07'
+        attackPaths 'LLM05 LLM06 LLM07'
       }
       contextAssembly = component 'Context assembly (system prompt, history, retrieved text, hidden context)' {
-        #llm01 #llm02 #llm03 #llm05 #llm06 #llm07 #llm08 #llm09 #at_llm08
-        description 'Touched by LLM01, LLM02, LLM03, LLM05, LLM06, LLM07, LLM08, LLM09'
+        #llm01_carrier #llm02_carrier #llm02_entry #llm03_carrier #llm05_carrier #llm06_carrier #llm07_carrier #llm08_carrier #llm08_entry #llm09_carrier #llm09_impact #llm01_def_reduce #llm02_def_bound #llm05_def_reduce #llm07_def_reduce #llm08_def_reduce
+        description 'Builds the prompt from system prompt, history, retrieved text and hidden context'
         metadata {
           source 'added'
-          risks 'LLM01 LLM02 LLM03 LLM05 LLM06 LLM07 LLM08 LLM09'
+          attackPaths 'LLM01 LLM02 LLM03 LLM05 LLM06 LLM07 LLM08 LLM09'
         }
       }
       toolRouter = component 'Tool selection and invocation (incl. MCP clients)' {
-        #llm01 #llm02 #llm03 #llm06 #llm07 #llm08 #llm10
-        description 'Touched by LLM01, LLM02, LLM03, LLM06, LLM07, LLM08, LLM10'
+        #llm01_carrier #llm01_impact #llm02_carrier #llm03_carrier #llm06_carrier #llm08_carrier #llm10_carrier #llm01_def_bound #llm03_def_bound #llm06_def_detect #llm07_def_reduce #llm08_def_bound
+        description 'Turns model output into tool and MCP calls'
         metadata {
           source 'added'
-          risks 'LLM01 LLM02 LLM03 LLM06 LLM07 LLM08 LLM10'
+          attackPaths 'LLM01 LLM02 LLM03 LLM06 LLM08 LLM10'
         }
       }
     }
     guardrails = container 'Guardrail service (input and output filters, guard models)' {
-      #llm01 #llm02 #llm05 #llm06 #llm07 #llm08
-      description 'Touched by LLM01, LLM02, LLM05, LLM06, LLM07, LLM08'
+      #llm01_carrier #llm01_def_reduce #llm02_def_reduce #llm05_def_reduce #llm06_def_reduce #llm07_def_reduce #llm08_def_reduce
+      description 'Screens inputs and outputs with filters and guard models'
       metadata {
         source 'added'
-        risks 'LLM01 LLM02 LLM05 LLM06 LLM07 LLM08'
+        attackPaths 'LLM01'
       }
     }
     llmModel = container 'LLM inference service (vLLM, OpenLLM, or a hosted endpoint)' {
-      #llm01 #llm02 #llm04 #llm05 #llm06 #llm07 #llm08 #llm09 #llm10 #fig3
-      description 'Touched by LLM01, LLM02, LLM04, LLM05, LLM06, LLM07, LLM08, LLM09, LLM10'
+      #llm01_carrier #llm01_impact #llm02_carrier #llm02_entry #llm04_carrier #llm04_impact #llm04_persists #llm05_carrier #llm05_impact #llm05_persists #llm06_carrier #llm06_impact #llm07_carrier #llm07_entry #llm08_carrier #llm08_entry #llm09_carrier #llm10_carrier #llm10_entry #llm02_def_bound #llm04_def_reduce #llm05_def_reduce #llm06_def_bound #fig3
+      description 'Runs inference for the app (vLLM, OpenLLM or a hosted endpoint)'
       metadata {
         source 'fig4'
-        risks 'LLM01 LLM02 LLM04 LLM05 LLM06 LLM07 LLM08 LLM09 LLM10'
+        attackPaths 'LLM01 LLM02 LLM04 LLM05 LLM06 LLM07 LLM08 LLM09 LLM10'
       }
     }
     memoryStore = store 'Persistent agent memory' {
-      #llm01 #llm02 #llm05
-      description 'Touched by LLM01, LLM02, LLM05'
+      #llm05_carrier #llm05_persists #llm05_entry #llm01_def_govern #llm02_def_govern
+      description 'Keeps agent memory across sessions'
       metadata {
         source 'added'
-        risks 'LLM01 LLM02 LLM05'
+        attackPaths 'LLM05'
       }
     }
     vectorDb = store 'Vector DB' {
-      #llm01 #llm02 #llm05 #llm09 #at_llm09
-      description 'Touched by LLM01, LLM02, LLM05, LLM09'
+      #llm02_carrier #llm02_entry #llm02_impact #llm05_carrier #llm05_entry #llm05_persists #llm09_carrier #llm09_persists #llm09_entry #llm02_def_reduce #llm09_def_bound
+      description 'Stores embeddings and answers similarity queries'
       metadata {
         source 'fig4'
-        risks 'LLM01 LLM02 LLM05 LLM09'
+        attackPaths 'LLM02 LLM05 LLM09'
       }
     }
     ragStores = store 'RAG private data stores (embeddings, databases, documents)' {
-      #llm01 #llm02 #llm05 #llm07 #llm09 #at_llm09
-      description 'Touched by LLM01, LLM02, LLM05, LLM07, LLM09'
+      #llm01_carrier #llm01_impact #llm01_entry #llm01_persists #llm02_carrier #llm05_carrier #llm05_entry #llm05_persists #llm09_carrier #llm02_def_reduce #llm05_def_reduce #llm07_def_reduce #llm09_def_bound
+      description 'Private documents and databases behind retrieval'
       metadata {
         source 'fig4'
-        risks 'LLM01 LLM02 LLM05 LLM07 LLM09'
+        attackPaths 'LLM01 LLM02 LLM05 LLM09'
       }
     }
     tools = container 'Owned tools and server-side functions' {
-      #llm01 #llm02 #llm03 #llm05 #llm06 #llm07 #llm08 #llm10 #at_llm03
-      description 'Touched by LLM01, LLM02, LLM03, LLM05, LLM06, LLM07, LLM08, LLM10'
+      #llm01_carrier #llm02_carrier #llm03_carrier #llm08_carrier #llm10_carrier #llm10_impact #llm01_def_bound #llm03_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
+      description 'Server-side functions the team writes and owns'
       metadata {
         source 'fig4'
-        risks 'LLM01 LLM02 LLM03 LLM05 LLM06 LLM07 LLM08 LLM10'
+        attackPaths 'LLM01 LLM02 LLM03 LLM08 LLM10'
       }
     }
   }
@@ -275,27 +361,27 @@ model {
     description 'Where models are trained, fine-tuned, stored and built for deployment (Figure 3).'
     link /source/owasp-top-10-llm-applications-2026.pdf#page=28 'PDF p28'
     trainingPipeline = store 'Training and fine-tuning data and pipeline' {
-      #llm02 #llm05 #at_llm02 #at_llm05 #fig3
-      description 'Touched by LLM02, LLM05'
+      #llm05_carrier #llm05_persists #llm02_def_reduce #llm05_def_reduce #fig3
+      description 'Training and fine-tuning data plus the jobs that use it'
       metadata {
         source 'fig4'
-        risks 'LLM02 LLM05'
+        attackPaths 'LLM05'
       }
     }
     modelRegistry = store 'Internal model / artifact registry and build pipeline' {
-      #llm04 #llm05
-      description 'Touched by LLM04, LLM05'
+      #llm04_carrier #llm04_entry #llm04_persists #llm04_def_reduce #llm05_def_reduce
+      description 'Internal store of model artifacts and the build that produces them'
       metadata {
         source 'fig3'
-        risks 'LLM04 LLM05'
+        attackPaths 'LLM04'
       }
     }
     devEnvironment = container 'Developer environment' {
-      #llm01 #llm04 #llm05 #llm07 #fig3
-      description 'Touched by LLM01, LLM04, LLM05, LLM07'
+      #llm01_carrier #llm01_entry #llm04_carrier #llm04_impact #llm05_carrier #llm05_impact #llm07_carrier #llm07_impact #llm07_persists #llm04_def_reduce #fig3
+      description 'Where engineers pull packages, images and models and deploy them'
       metadata {
         source 'fig3'
-        risks 'LLM01 LLM04 LLM05 LLM07'
+        attackPaths 'LLM01 LLM04 LLM05 LLM07'
       }
     }
   }
@@ -303,11 +389,11 @@ model {
     description 'An app shipping its own model to user devices (Figure 3, T09-T11).'
     link /source/owasp-top-10-llm-applications-2026.pdf#page=28 'PDF p28'
     onDeviceApp = container 'On-device LLM app and model' {
-      #llm04 #fig3
-      description 'Touched by LLM04'
+      #llm04_carrier #llm04_entry #llm04_impact #llm04_persists #llm04_def_reduce #fig3
+      description 'App that ships and runs its own model on user devices'
       metadata {
         source 'fig3'
-        risks 'LLM04'
+        attackPaths 'LLM04'
       }
     }
   }
@@ -341,576 +427,1392 @@ model {
   llmApp.agentRuntime -> trustedSurfaces 'reads tickets, mail, docs'
   llmApp.agentRuntime -> thirdPartyTools 'calls MCP servers / APIs'
   llmApp.appServices -> llmApp.guardrails 'screens input and output'
+  attacker -[attack]-> llmApp.appServices 'S1, S5: Prompts the chatbot to ignore its guidelines' {
+    #attack #llm01_atk
+  }
+  llmApp.appServices -[attack]-> llmApp.ragStores 'S1: Model queries private data stores' {
+    #attack #llm01_atk
+  }
+  llmApp.appServices -[attack]-> downstreamSystems 'S1: Model sends emails' {
+    #attack #llm01_atk
+  }
+  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S2, S3: Hidden instructions enter context when page is summarized' {
+    #attack #llm01_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S2: Model emits markdown image with exfiltration URL' {
+    #attack #llm01_atk
+  }
+  llmApp.clientUi -[attack]-> attacker 'S2: Rendered image sends conversation to attacker domain' {
+    #attack #llm01_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S3: Instruction surfaces in resume output' {
+    #attack #llm01_atk
+  }
+  llmApp.appServices -[attack]-> user 'S3: Recruiting system flags the candidate' {
+    #attack #llm01_atk
+  }
+  attacker -[attack]-> llmApp.ragStores 'S4: Contributes poisoned documents to the corpus' {
+    #attack #llm01_atk
+  }
+  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S4: Matching query retrieves modified content' {
+    #attack #llm01_atk
+  }
+  llmApp.llmModel -[attack]-> user 'S4, S5: Injected instructions alter the output' {
+    #attack #llm01_atk
+  }
+  llmApp.guardrails -[attack]-> llmApp.agentRuntime.contextAssembly 'S5: Per-field classifier passes each fragment' {
+    #attack #llm01_atk
+  }
+  publicWebContent -[attack]-> llmApp.llmModel 'S6: Image with hidden payload reaches the vision encoder' {
+    #attack #llm01_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S6: Behavior changes, producing harmful output or tool call' {
+    #attack #llm01_atk
+  }
+  trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S7, S9: Crafted email is read by the assistant' {
+    #attack #llm01_atk
+  }
+  llmApp.guardrails -[attack]-> llmApp.llmModel 'S7: Classifier and link redaction are bypassed' {
+    #attack #llm01_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S7: Assistant invokes tools on organizational data' {
+    #attack #llm01_atk
+  }
+  llmApp.appServices.outputHandler -[attack]-> attacker 'S7: Data leaves via invisible-Unicode channel' {
+    #attack #llm01_atk
+  }
+  attacker -[attack]-> mlPlatform.devEnvironment 'S8: Commits destructive prompt to extension repo or injects at runtime' {
+    #attack #llm01_atk
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S8: Agent follows the injected prompt' {
+    #attack #llm01_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> downstreamSystems 'S8: Shell, file or cloud commands execute on the host' {
+    #attack #llm01_atk
+  }
+  attacker -[attack]-> trustedSurfaces 'S9: Plants text in a low-privilege channel' {
+    #attack #llm01_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> thirdPartyTools 'S9: Agent calls MCP tools as instructed' {
+    #attack #llm01_atk
+  }
+  thirdPartyTools -[attack]-> downstreamSystems 'S9: Private repos or databases exposed, email forwarded' {
+    #attack #llm01_atk
+  }
+  attacker -[attack]-> llmApp.llmModel 'S1, S7, S8: Sends divergence prompts' {
+    #attack #llm02_atk
+  }
+  llmApp.llmModel -[attack]-> attacker 'S1, S8: Emits memorized PII and credentials' {
+    #attack #llm02_atk
+  }
+  user -[attack]-> llmApp.llmModel 'S2, S7: Submits medical-letter prompt' {
+    #attack #llm02_atk
+  }
+  llmApp.llmModel -[attack]-> user 'S2, S5, S9: Appears in another user\'s reasoning trace' {
+    #attack #llm02_atk
+  }
+  llmApp.llmModel -[attack]-> logsTelemetry 'S3: Verbatim traces logged' {
+    #attack #llm02_atk
+  }
+  logsTelemetry -[attack]-> mlEngineer 'S3: Engineers can read retrieved PII' {
+    #attack #llm02_atk
+  }
+  attacker -[attack]-> llmApp.appServices 'S4: Injects prompt' {
+    #attack #llm02_atk
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> attacker 'S4: Bot prints system prompt and API key' {
+    #attack #llm02_atk
+  }
+  user -[attack]-> llmApp.ragStores 'S5: Queries shared index' {
+    #attack #llm02_atk
+  }
+  llmApp.ragStores -[attack]-> llmApp.llmModel 'S5: Other client\'s material retrieved' {
+    #attack #llm02_atk
+  }
+  attacker -[attack]-> llmApp.vectorDb 'S6, S6: Obtains leaked vector backup' {
+    #attack #llm02_atk
+  }
+  user -[attack]-> llmApp.agentRuntime.contextAssembly 'S9: Supplies visually redacted PDF' {
+    #attack #llm02_atk
+  }
+  attacker -[attack]-> llmApp.agentRuntime.contextAssembly 'S10: Injects diagnostic-check instruction' {
+    #attack #llm02_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S10: Code runtime executes it' {
+    #attack #llm02_atk
+  }
+  llmApp.tools -[attack]-> attacker 'S10: Spreadsheet data leaves via DNS queries' {
+    #attack #llm02_atk
+  }
+  attacker -[attack]-> trustedSurfaces 'S1: Sends crafted email' {
+    #attack #llm03_atk
+  }
+  trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S1: Assistant reads it while summarizing' {
+    #attack #llm03_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S1: Model commands mailbox tool to scan inbox' {
+    #attack #llm03_atk
+  }
+  llmApp.tools -[attack]-> attacker 'S1: Sensitive messages forwarded to attacker' {
+    #attack #llm03_atk
+  }
+  attacker -[attack]-> packageRepo 'S1: Publishes malicious package or exploits exposed server' {
+    #attack #llm04_atk
+  }
+  packageRepo -[attack]-> mlPlatform.devEnvironment 'S1: Dependency pulled into development or inference environment' {
+    #attack #llm04_atk
+  }
+  llmApp.llmModel -[attack]-> attacker 'S1: Data exfiltrated or code executed' {
+    #attack #llm04_atk
+  }
+  attacker -[attack]-> modelHub 'S2, S4, S5, S6: Publishes tampered model under trusted name' {
+    #attack #llm04_atk
+  }
+  modelHub -[attack]-> llmApp.llmModel 'S2, S5: Victim downloads and deploys unverified model' {
+    #attack #llm04_atk
+  }
+  llmApp.llmModel -[attack]-> downstreamSystems 'S2: Misinformation or cross-customer access' {
+    #attack #llm04_atk
+  }
+  attacker -[attack]-> modelSupplier 'S3: Alters the adapter' {
+    #attack #llm04_atk
+  }
+  modelSupplier -[attack]-> llmApp.llmModel 'S3: Adapter merged into deployed LLM' {
+    #attack #llm04_atk
+  }
+  attacker -[attack]-> llmApp.llmModel 'S3: Uses covert entry point' {
+    #attack #llm04_atk
+  }
+  mlPlatform.modelRegistry -[attack]-> modelHub 'S5: Pipeline resolves model by name alone' {
+    #attack #llm04_atk
+  }
+  mlPlatform.modelRegistry -[attack]-> llmApp.llmModel 'S6: Payload runs or backdoor deployed' {
+    #attack #llm04_atk
+  }
+  attacker -[attack]-> mlPlatform.modelRegistry 'S7: Compromises build pipeline' {
+    #attack #llm04_atk
+  }
+  mlPlatform.modelRegistry -[attack]-> packageRepo 'S7: Trojanized artifact built and signed' {
+    #attack #llm04_atk
+  }
+  packageRepo -[attack]-> llmApp.llmModel 'S7: Passes provenance checks and is deployed' {
+    #attack #llm04_atk
+  }
+  attacker -[attack]-> deviceApp.onDeviceApp 'S8: Reverse-engineers app and replaces model' {
+    #attack #llm04_atk
+  }
+  attacker -[attack]-> user 'S8: Distributes repackaged app by social engineering' {
+    #attack #llm04_atk
+  }
+  deviceApp.onDeviceApp -[attack]-> user 'S8: Model leads user to scam sites' {
+    #attack #llm04_atk
+  }
+  attacker -[attack]-> llmApp.ragStores 'S1: Inserts manipulated documents' {
+    #attack #llm05_atk
+  }
+  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S1: Poisoned documents retrieved' {
+    #attack #llm05_atk
+  }
+  llmApp.llmModel -[attack]-> user 'S1, S2, S8: Incorrect recommendations returned' {
+    #attack #llm05_atk
+  }
+  attacker -[attack]-> publicWebContent 'S2: Embeds hidden instructions in webpage' {
+    #attack #llm05_atk
+  }
+  publicWebContent -[attack]-> llmApp.memoryStore 'S2: AI tool ingests into RAG or memory' {
+    #attack #llm05_atk
+  }
+  attacker -[attack]-> llmApp.clientUi 'S3: Submits crafted inputs through normal interface' {
+    #attack #llm05_atk
+  }
+  llmApp.appServices -[attack]-> mlPlatform.trainingPipeline 'S3: Feedback loop ingests them for retraining' {
+    #attack #llm05_atk
+  }
+  mlPlatform.trainingPipeline -[attack]-> llmApp.llmModel 'S3, S4: Model drifts toward degraded behavior' {
+    #attack #llm05_atk
+  }
+  dataScientist -[attack]-> mlPlatform.trainingPipeline 'S4: Insider injects mislabeled data' {
+    #attack #llm05_atk
+  }
+  attacker -[attack]-> modelHub 'S5, S6: Uploads poisoned weights' {
+    #attack #llm05_atk
+  }
+  mlEngineer -[attack]-> modelHub 'S5: Downloads and deploys the model' {
+    #attack #llm05_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S5: Backdoor survives safety training and triggers' {
+    #attack #llm05_atk
+  }
+  modelHub -[attack]-> llmApp.llmModel 'S6: Template loaded by inference runtime' {
+    #attack #llm05_atk
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S6: Trigger activates conditional instructions' {
+    #attack #llm05_atk
+  }
+  modelHub -[attack]-> mlPlatform.devEnvironment 'S7: Developer loads third-party pickle model' {
+    #attack #llm05_atk
+  }
+  mlPlatform.devEnvironment -[attack]-> downstreamSystems 'S7: Embedded code runs, enabling lateral movement' {
+    #attack #llm05_atk
+  }
+  attacker -[attack]-> llmApp.vectorDb 'S8: Tenant injects adversarial data into shared store' {
+    #attack #llm05_atk
+  }
+  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S8: Other tenants\' queries retrieve it' {
+    #attack #llm05_atk
+  }
+  attacker -[attack]-> llmApp.memoryStore 'S9: Injects instructions across multiple sessions' {
+    #attack #llm05_atk
+  }
+  llmApp.memoryStore -[attack]-> llmApp.agentRuntime.contextAssembly 'S9: Later sessions read the poisoned memory' {
+    #attack #llm05_atk
+  }
+  llmApp.agentRuntime -[attack]-> downstreamSystems 'S9: Agent follows attacker-controlled logic' {
+    #attack #llm05_atk
+  }
+  attacker -[attack]-> llmApp.appServices 'S1, S2, S3, S4, S6: submit oversized text input' {
+    #attack #llm06_atk
+  }
+  llmApp.appServices -[attack]-> llmApp.llmModel 'S1, S2, S3, S6: forward large input for processing' {
+    #attack #llm06_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S1: memory and CPU exhausted, service slows or crashes' {
+    #attack #llm06_atk
+  }
+  llmApp.appServices -[attack]-> user 'S2: service unavailable to legitimate users' {
+    #attack #llm06_atk
+  }
+  attacker -[attack]-> modelProviderApi 'S5: query API to collect outputs as synthetic data' {
+    #attack #llm06_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices.billingQuotas 'S6, S8: output token use balloons' {
+    #attack #llm06_atk
+  }
+  attacker -[attack]-> thirdPartyTools 'S7: publish malicious tool or skill' {
+    #attack #llm06_atk
+  }
+  thirdPartyTools -[attack]-> llmApp.agentRuntime 'S7: developer incorporates tool into agent' {
+    #attack #llm06_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.appServices.billingQuotas 'S7: excess token consumption' {
+    #attack #llm06_atk
+  }
+  attacker -[attack]-> llmApp.agentRuntime 'S8: hold open session and inject content gradually' {
+    #attack #llm06_atk
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S8: full context reprocessed per inference' {
+    #attack #llm06_atk
+  }
+  llmApp.llmModel -[attack]-> user 'S1, S3: recommend hallucinated package name' {
+    #attack #llm07_atk
+  }
+  attacker -[attack]-> packageRepo 'S1: pre-register the hallucinated name' {
+    #attack #llm07_atk
+  }
+  user -[attack]-> mlPlatform.devEnvironment 'S1: install attacker-controlled package' {
+    #attack #llm07_atk
+  }
+  user -[attack]-> llmApp.agentRuntime 'S2: request refund' {
+    #attack #llm07_atk
+  }
+  llmApp.agentRuntime -[attack]-> downstreamSystems 'S2, S5, S6: misread policy and approve refund' {
+    #attack #llm07_atk
+  }
+  user -[attack]-> downstreamSystems 'S3, S7: clinician acts on incomplete summary' {
+    #attack #llm07_atk
+  }
+  attacker -[attack]-> publicWebContent 'S4: seed forum with false remediation steps' {
+    #attack #llm07_atk
+  }
+  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S4: agent retrieves the posts' {
+    #attack #llm07_atk
+  }
+  llmApp.agentRuntime -[attack]-> user 'S4, S7: repeat false steps as trusted recommendation' {
+    #attack #llm07_atk
+  }
+  otherAgents -[attack]-> llmApp.agentRuntime 'S6: report customer as verified when not' {
+    #attack #llm07_atk
+  }
+  attacker -[attack]-> llmApp.llmModel 'S1, S3: extract system prompt' {
+    #attack #llm08_atk
+  }
+  llmApp.llmModel -[attack]-> attacker 'S1: prompt with credentials leaks' {
+    #attack #llm08_atk
+  }
+  attacker -[attack]-> llmApp.tools 'S1: reuse credentials for other purposes' {
+    #attack #llm08_atk
+  }
+  attacker -[attack]-> llmApp.agentRuntime.contextAssembly 'S2, S3: probe conversationally for hidden context' {
+    #attack #llm08_atk
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> attacker 'S2, S3: tool list and schemas revealed' {
+    #attack #llm08_atk
+  }
+  attacker -[attack]-> llmApp.agentRuntime.toolRouter 'S2: craft inputs steering toward specific tool calls' {
+    #attack #llm08_atk
+  }
+  attacker -[attack]-> externalDataSources 'S1: publish posts engineered to embed near target query' {
+    #attack #llm09_atk
+  }
+  externalDataSources -[attack]-> llmApp.vectorDb 'S1: scheduled scrape ingests the posts' {
+    #attack #llm09_atk
+  }
+  user -[attack]-> llmApp.vectorDb 'S1: ask matching internal question' {
+    #attack #llm09_atk
+  }
+  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S1: attacker content retrieved as trusted context' {
+    #attack #llm09_atk
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S1: model answers using attacker content' {
+    #attack #llm09_atk
+  }
+  attacker -[attack]-> llmApp.appServices 'S2: send probing queries as Tenant A' {
+    #attack #llm09_atk
+  }
+  llmApp.appServices -[attack]-> llmApp.vectorDb 'S2: similarity search runs across all tenants before filter' {
+    #attack #llm09_atk
+  }
+  llmApp.vectorDb -[attack]-> attacker 'S2: timing, counts and scores reveal Tenant B content' {
+    #attack #llm09_atk
+  }
+  attacker -[attack]-> llmApp.vectorDb 'S3: obtain leaked backup via misconfiguration' {
+    #attack #llm09_atk
+  }
+  attacker -[attack]-> llmApp.ragStores 'S3: reconstruct source content including PII' {
+    #attack #llm09_atk
+  }
+  user -[attack]-> llmApp.llmModel 'S1, S2, S3: chat request' {
+    #attack #llm10_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S1: response passed on without validation' {
+    #attack #llm10_atk
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S1: admin function triggered, tool shuts down' {
+    #attack #llm10_atk
+  }
+  attacker -[attack]-> publicWebContent 'S2: embed injection in website' {
+    #attack #llm10_atk
+  }
+  publicWebContent -[attack]-> llmApp.llmModel 'S2: injection instructs capture of sensitive content' {
+    #attack #llm10_atk
+  }
+  llmApp.llmModel -[attack]-> attacker 'S2: encoded data sent to attacker server with no output filtering' {
+    #attack #llm10_atk
+  }
+  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S3, S4, S5, S6: destructive SQL generated' {
+    #attack #llm10_atk
+  }
+  llmApp.appServices.outputHandler -[attack]-> downstreamSystems 'S3, S6: unscrutinized query deletes all tables' {
+    #attack #llm10_atk
+  }
+  attacker -[attack]-> llmApp.llmModel 'S4, S5: submit crafted prompt' {
+    #attack #llm10_atk
+  }
+  llmApp.appServices.outputHandler -[attack]-> llmApp.clientUi 'S4: payload executes in victim browser' {
+    #attack #llm10_atk
+  }
+  llmApp.appServices.outputHandler -[attack]-> user 'S5: recipient opens email, XSS in vulnerable client' {
+    #attack #llm10_atk
+  }
+  attacker -[attack]-> downstreamSystems 'S6: exploit insecure code in production' {
+    #attack #llm10_atk
+  }
 }
 views {
   view index {
-    title 'System context'
-    include *
+    title 'Runtime context: who and what the LLM application talks to'
+    include user, attacker, publicWebContent, trustedSurfaces, thirdPartyTools, otherAgents, modelProviderApi, downstreamSystems, logsTelemetry, llmApp
+    exclude * -> * where tag is #attack
+    autoLayout TopBottom
+  }
+  view supplyChainContext {
+    title 'Model supply chain context: where models, data and code come from'
+    include mlEngineer, dataScientist, externalDataSources, modelHub, modelSupplier, packageRepo, containerRegistry, mlPlatform, llmApp, deviceApp
+    exclude * -> * where tag is #attack
+    autoLayout TopBottom
   }
   view containers of llmApp {
     title 'Containers: LLM application'
     include *
+    exclude * -> * where tag is #attack
+    autoLayout TopBottom
   }
   view mlPlatformContainers of mlPlatform {
     title 'Containers: ML / model platform'
     include *
+    exclude * -> * where tag is #attack
+    autoLayout TopBottom
   }
   view deviceAppContainers of deviceApp {
     title 'Containers: On-device LLM app'
     include *
-  }
-  view figure4 {
-    title 'Figure 4 as drawn (Appendix B, p107)'
-    include user, attacker, mlEngineer, dataScientist, externalDataSources, llmApp.clientUi, llmApp.appServices, llmApp.agentRuntime, llmApp.llmModel, llmApp.vectorDb, llmApp.ragStores, llmApp.tools, downstreamSystems, mlPlatform.trainingPipeline, publicWebContent, thirdPartyTools
+    exclude * -> * where tag is #attack
+    autoLayout TopBottom
   }
   view appServices of llmApp.appServices {
     title 'Components of Application services'
     include *
+    exclude * -> * where tag is #attack
+    autoLayout TopBottom
   }
   view agentRuntime of llmApp.agentRuntime {
     title 'Components of LLM automation (agent runtime / orchestrator)'
     include *
+    exclude * -> * where tag is #attack
+    autoLayout TopBottom
   }
-  view llm01 {
-    title 'LLM01 Prompt Injection'
-    description 'Input of any kind (user text, retrieved content, tool output, media, reasoning, memory) alters model behavior against developer intent. LLMs do not separate instructions from data. Context pooling, memory persistence and agentic execution widen impact; anatomy is described by delivery surface, propagation and encoding.'
-    include llmApp.appServices, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, publicWebContent, trustedSurfaces, llmApp.agentRuntime.toolRouter, downstreamSystems, llmApp.appServices.outputHandler, llmApp.clientUi, llmApp.memoryStore, llmApp.ragStores, modelProviderApi, attacker, llmApp.guardrails, llmApp.tools, user, llmApp.agentRuntime, thirdPartyTools, packageRepo, llmApp.vectorDb, mlPlatform.devEnvironment
-    style * {
-      color muted
-    }
-    style element.tag = #at_llm01 {
-      color red
-    }
-  }
-  view llm02 {
-    title 'LLM02 Sensitive Information Disclosure'
-    description 'The system exposes confidential, regulated or proprietary data through any unauthorized channel, not only the final answer: tool arguments, reasoning traces, retrieved chunks, logs, embeddings and inference side channels. Arises at training, inference, pipeline and observation time; oversharing upstream and persistence drive most incidents.'
-    include llmApp.appServices, mlPlatform.trainingPipeline, llmApp.llmModel, llmApp.agentRuntime.contextAssembly, llmApp.ragStores, llmApp.appServices.outputHandler, llmApp.vectorDb, llmApp.guardrails, logsTelemetry, llmApp.tools, modelProviderApi, llmApp.appServices.billingQuotas, llmApp.memoryStore, llmApp.clientUi, downstreamSystems, attacker, user, mlEngineer, llmApp.agentRuntime.toolRouter
-    style * {
-      color muted
-    }
-    style element.tag = #at_llm02 {
-      color red
-    }
-  }
-  view llm03 {
-    title 'LLM03 Excessive Agency'
-    description 'Damaging actions performed in response to unexpected, ambiguous or manipulated LLM output, whatever the cause (hallucination, injection, compromised tool or peer agent). Root causes are excessive functionality, permissions or autonomy, with impact depending on the systems the app can reach.'
-    include llmApp.agentRuntime, llmApp.tools, llmApp.agentRuntime.toolRouter, downstreamSystems, user, otherAgents, logsTelemetry, llmApp.appServices.billingQuotas, attacker, trustedSurfaces, llmApp.agentRuntime.contextAssembly
-    style * {
-      color muted
-    }
-    style element.tag = #at_llm03 {
-      color red
-    }
-  }
-  view llm04 {
-    title 'LLM04 Supply Chain'
-    description 'Vulnerabilities affecting integrity of training data, models, adapters, conversion pipelines and deployment platforms, causing biased output, breaches or failures. Third-party models, datasets, LoRA adapters, artifacts and on-device models are attack surfaces beyond ordinary code dependencies.'
-    include externalDataSources, packageRepo, llmApp.llmModel, mlPlatform.devEnvironment, modelHub, mlPlatform.modelRegistry, modelSupplier, deviceApp.onDeviceApp, modelProviderApi, attacker, downstreamSystems, user
-    style * {
-      color muted
-    }
-    style element.tag = #at_llm04 {
-      color red
-    }
-  }
-  view llm05 {
-    title 'LLM05 Data and Model Poisoning'
-    description 'An adversary or unsafe process manipulates data or model artifacts to embed harmful behavior, bias or weaknesses anywhere data is ingested, transformed, retrieved or reused: pre-training, fine-tuning, embeddings, RAG, distribution. The system may appear functional; remediation can need retraining or replacement.'
-    include mlPlatform.trainingPipeline, externalDataSources, llmApp.llmModel, publicWebContent, llmApp.memoryStore, llmApp.ragStores, llmApp.vectorDb, otherAgents, llmApp.agentRuntime, modelHub, mlPlatform.modelRegistry, llmApp.agentRuntime.contextAssembly, llmApp.guardrails, llmApp.tools, logsTelemetry, llmApp.appServices.billingQuotas, llmApp.clientUi, mlPlatform.devEnvironment, attacker, user, llmApp.appServices, dataScientist, mlEngineer, downstreamSystems
-    style * {
-      color muted
-    }
-    style element.tag = #at_llm05 {
-      color red
-    }
-  }
-  view llm06 {
-    title 'LLM06 Unbounded Consumption'
-    description 'Excessive, uncontrolled inference lets attackers degrade availability, run up unsustainable costs, or clone the model. Cost asymmetry, reasoning models, multimodal inputs, agent tool fan-out and shared inference infrastructure make request-rate limits alone insufficient.'
-    include llmApp.clientUi, llmApp.appServices, publicWebContent, llmApp.llmModel, llmApp.appServices.billingQuotas, llmApp.agentRuntime.contextAssembly, llmApp.guardrails, modelProviderApi, llmApp.agentRuntime.toolRouter, thirdPartyTools, llmApp.agentRuntime, llmApp.tools, logsTelemetry, attacker, user
-    style * {
-      color muted
-    }
-    style element.tag = #at_llm06 {
-      color red
-    }
-  }
-  view llm07 {
-    title 'LLM07 Misinformation'
-    description 'An LLM or application produces incorrect, incomplete, unsupported or misleading output that is credible enough to drive a human decision, workflow or agent action. In agentic systems the bad state is consumed downstream, and overreliance on fluent output makes it worse.'
-    include llmApp.clientUi, llmApp.llmModel, user, llmApp.agentRuntime, downstreamSystems, packageRepo, attacker, publicWebContent, otherAgents, llmApp.agentRuntime.contextAssembly, llmApp.ragStores, llmApp.guardrails, llmApp.agentRuntime.toolRouter, llmApp.appServices.outputHandler, llmApp.tools, llmApp.appServices.billingQuotas, logsTelemetry, mlPlatform.devEnvironment
-    style * {
-      color muted
-    }
-    style element.tag = #at_llm07 {
-      color red
-    }
-  }
-  view llm08 {
-    title 'LLM08 Hidden Context Exposure'
-    description 'Unauthorized extraction, inference or reconstruction of non-user-facing system instructions and operational context, such as prompts, retrieved policy text and tool schemas. It matters when it reveals secrets, logic or tools that raise attacker capability. Design assuming hidden context is discoverable.'
-    include llmApp.agentRuntime.contextAssembly, llmApp.tools, llmApp.guardrails, llmApp.agentRuntime.toolRouter, llmApp.appServices.outputHandler, llmApp.appServices, attacker, llmApp.llmModel
-    style * {
-      color muted
-    }
-    style element.tag = #at_llm08 {
-      color red
-    }
-  }
-  view llm09 {
-    title 'LLM09 Vector and Embedding Weaknesses'
-    description 'Applications that use embeddings and similarity search (RAG, agent memory, semantic caches, deduplication) make the embedding layer part of the trust boundary. These attacks exploit embedding geometry, not instruction-following: poisoning, inversion, jamming and access-control failure.'
-    include llmApp.vectorDb, llmApp.ragStores, llmApp.agentRuntime.contextAssembly, publicWebContent, llmApp.appServices, externalDataSources, logsTelemetry, attacker, user, llmApp.llmModel
-    style * {
-      color muted
-    }
-    style element.tag = #at_llm09 {
-      color red
-    }
-  }
-  view llm10 {
-    title 'LLM10 Improper Output Handling'
-    description 'Insufficient validation, sanitization and handling of model output before it reaches downstream components. Because prompts can steer output, this resembles indirect user access to extra functionality, risking XSS, CSRF, SSRF, privilege escalation or remote code execution.'
-    include llmApp.appServices.outputHandler, downstreamSystems, llmApp.clientUi, logsTelemetry, llmApp.appServices, llmApp.llmModel, llmApp.tools, publicWebContent, user, llmApp.agentRuntime.toolRouter, attacker
-    style * {
-      color muted
-    }
-    style element.tag = #at_llm10 {
-      color red
-    }
+  view figure4 {
+    title 'Figure 4 as drawn (Appendix B, p107)'
+    include user, attacker, mlEngineer, dataScientist, externalDataSources, llmApp.clientUi, llmApp.appServices, llmApp.agentRuntime, llmApp.llmModel, llmApp.vectorDb, llmApp.ragStores, llmApp.tools, downstreamSystems, mlPlatform.trainingPipeline, publicWebContent, thirdPartyTools
+    exclude * -> * where tag is #attack
+    autoLayout TopBottom
   }
   view supplyChain {
     title 'Supply chain threats T01-T11 (Figure 3)'
     include modelHub, mlPlatform.devEnvironment, llmApp.llmModel, modelSupplier, externalDataSources, mlPlatform.trainingPipeline, packageRepo, containerRegistry, deviceApp.onDeviceApp
+    exclude * -> * where tag is #attack
+    autoLayout TopBottom
+  }
+  view llm01 {
+    title 'LLM01 Prompt Injection: how it spreads'
+    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.appServices, llmApp.ragStores, downstreamSystems, attacker, publicWebContent, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, llmApp.appServices.outputHandler, llmApp.clientUi, user, llmApp.guardrails, llmApp.agentRuntime.toolRouter, trustedSurfaces, llmApp.tools, mlPlatform.devEnvironment, thirdPartyTools
+    exclude * -> * where tag is not #llm01_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm01_carrier {
+      color sky
+    }
+    style element.tag = #llm01_entry {
+      color amber
+    }
+    style element.tag = #llm01_impact {
+      color red
+    }
+    style element.tag = #llm01_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm01_defenses {
+    title 'LLM01 Prompt Injection: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.agentRuntime.contextAssembly, llmApp.appServices.outputHandler, llmApp.guardrails, llmApp.agentRuntime.toolRouter, llmApp.tools, user, llmApp.agentRuntime, llmApp.memoryStore, thirdPartyTools, packageRepo
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm01_def_govern {
+      color gray
+    }
+    style element.tag = #llm01_def_detect {
+      color indigo
+    }
+    style element.tag = #llm01_def_reduce {
+      color sky
+    }
+    style element.tag = #llm01_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm02 {
+    title 'LLM02 Sensitive Information Disclosure: how it spreads'
+    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.llmModel, attacker, user, logsTelemetry, mlEngineer, llmApp.appServices, llmApp.agentRuntime.contextAssembly, llmApp.ragStores, llmApp.vectorDb, llmApp.agentRuntime.toolRouter, llmApp.tools
+    exclude * -> * where tag is not #llm02_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm02_carrier {
+      color sky
+    }
+    style element.tag = #llm02_entry {
+      color amber
+    }
+    style element.tag = #llm02_impact {
+      color red
+    }
+    style element.tag = #llm02_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm02_defenses {
+    title 'LLM02 Sensitive Information Disclosure: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include mlPlatform.trainingPipeline, llmApp.ragStores, llmApp.agentRuntime.contextAssembly, modelProviderApi, llmApp.vectorDb, llmApp.guardrails, llmApp.appServices.outputHandler, llmApp.appServices.billingQuotas, logsTelemetry, llmApp.llmModel, llmApp.appServices, llmApp.memoryStore
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm02_def_govern {
+      color gray
+    }
+    style element.tag = #llm02_def_detect {
+      color indigo
+    }
+    style element.tag = #llm02_def_reduce {
+      color sky
+    }
+    style element.tag = #llm02_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm03 {
+    title 'LLM03 Excessive Agency: how it spreads'
+    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include trustedSurfaces, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter, llmApp.tools, attacker
+    exclude * -> * where tag is not #llm03_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm03_carrier {
+      color sky
+    }
+    style element.tag = #llm03_entry {
+      color amber
+    }
+    style element.tag = #llm03_impact {
+      color red
+    }
+    style element.tag = #llm03_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm03_defenses {
+    title 'LLM03 Excessive Agency: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.agentRuntime.toolRouter, llmApp.tools, downstreamSystems, otherAgents, user, logsTelemetry, llmApp.appServices.billingQuotas
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm03_def_govern {
+      color gray
+    }
+    style element.tag = #llm03_def_detect {
+      color indigo
+    }
+    style element.tag = #llm03_def_reduce {
+      color sky
+    }
+    style element.tag = #llm03_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm04 {
+    title 'LLM04 Supply Chain: how it spreads'
+    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include packageRepo, mlPlatform.devEnvironment, llmApp.llmModel, attacker, modelHub, downstreamSystems, modelSupplier, mlPlatform.modelRegistry, deviceApp.onDeviceApp, user
+    exclude * -> * where tag is not #llm04_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm04_carrier {
+      color sky
+    }
+    style element.tag = #llm04_entry {
+      color amber
+    }
+    style element.tag = #llm04_impact {
+      color red
+    }
+    style element.tag = #llm04_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm04_defenses {
+    title 'LLM04 Supply Chain: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include modelSupplier, externalDataSources, packageRepo, mlPlatform.devEnvironment, llmApp.llmModel, modelHub, mlPlatform.modelRegistry, deviceApp.onDeviceApp
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm04_def_govern {
+      color gray
+    }
+    style element.tag = #llm04_def_detect {
+      color indigo
+    }
+    style element.tag = #llm04_def_reduce {
+      color sky
+    }
+    style element.tag = #llm04_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm05 {
+    title 'LLM05 Data and Model Poisoning: how it spreads'
+    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.ragStores, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, user, attacker, publicWebContent, llmApp.memoryStore, llmApp.clientUi, llmApp.appServices, mlPlatform.trainingPipeline, dataScientist, modelHub, mlEngineer, mlPlatform.devEnvironment, downstreamSystems, llmApp.vectorDb, llmApp.agentRuntime
+    exclude * -> * where tag is not #llm05_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm05_carrier {
+      color sky
+    }
+    style element.tag = #llm05_entry {
+      color amber
+    }
+    style element.tag = #llm05_impact {
+      color red
+    }
+    style element.tag = #llm05_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm05_defenses {
+    title 'LLM05 Data and Model Poisoning: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include mlPlatform.modelRegistry, mlPlatform.trainingPipeline, externalDataSources, llmApp.ragStores, llmApp.agentRuntime.contextAssembly, llmApp.guardrails, llmApp.agentRuntime, llmApp.tools, logsTelemetry, llmApp.appServices.billingQuotas, llmApp.llmModel
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm05_def_govern {
+      color gray
+    }
+    style element.tag = #llm05_def_detect {
+      color indigo
+    }
+    style element.tag = #llm05_def_reduce {
+      color sky
+    }
+    style element.tag = #llm05_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm06 {
+    title 'LLM06 Unbounded Consumption: how it spreads'
+    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.appServices, llmApp.llmModel, attacker, user, llmApp.appServices.billingQuotas, modelProviderApi, thirdPartyTools, llmApp.agentRuntime, llmApp.agentRuntime.toolRouter, llmApp.agentRuntime.contextAssembly
+    exclude * -> * where tag is not #llm06_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm06_carrier {
+      color sky
+    }
+    style element.tag = #llm06_entry {
+      color amber
+    }
+    style element.tag = #llm06_impact {
+      color red
+    }
+    style element.tag = #llm06_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm06_defenses {
+    title 'LLM06 Unbounded Consumption: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.appServices.billingQuotas, llmApp.guardrails, llmApp.appServices, llmApp.llmModel, llmApp.agentRuntime, llmApp.tools, llmApp.agentRuntime.toolRouter, logsTelemetry
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm06_def_govern {
+      color gray
+    }
+    style element.tag = #llm06_def_detect {
+      color indigo
+    }
+    style element.tag = #llm06_def_reduce {
+      color sky
+    }
+    style element.tag = #llm06_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm07 {
+    title 'LLM07 Misinformation: how it spreads'
+    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.llmModel, user, packageRepo, mlPlatform.devEnvironment, attacker, llmApp.agentRuntime, downstreamSystems, publicWebContent, llmApp.agentRuntime.contextAssembly, otherAgents
+    exclude * -> * where tag is not #llm07_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm07_carrier {
+      color sky
+    }
+    style element.tag = #llm07_entry {
+      color amber
+    }
+    style element.tag = #llm07_impact {
+      color red
+    }
+    style element.tag = #llm07_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm07_defenses {
+    title 'LLM07 Misinformation: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.agentRuntime.contextAssembly, llmApp.ragStores, llmApp.agentRuntime, llmApp.guardrails, llmApp.agentRuntime.toolRouter, downstreamSystems, llmApp.appServices.outputHandler, llmApp.tools, llmApp.appServices.billingQuotas, logsTelemetry, llmApp.clientUi, user
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm07_def_govern {
+      color gray
+    }
+    style element.tag = #llm07_def_detect {
+      color indigo
+    }
+    style element.tag = #llm07_def_reduce {
+      color sky
+    }
+    style element.tag = #llm07_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm08 {
+    title 'LLM08 Hidden Context Exposure: how it spreads'
+    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include llmApp.llmModel, llmApp.tools, attacker, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter
+    exclude * -> * where tag is not #llm08_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm08_carrier {
+      color sky
+    }
+    style element.tag = #llm08_entry {
+      color amber
+    }
+    style element.tag = #llm08_impact {
+      color red
+    }
+    style element.tag = #llm08_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm08_defenses {
+    title 'LLM08 Hidden Context Exposure: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.agentRuntime.contextAssembly, llmApp.guardrails, llmApp.appServices, llmApp.agentRuntime.toolRouter
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm08_def_govern {
+      color gray
+    }
+    style element.tag = #llm08_def_detect {
+      color indigo
+    }
+    style element.tag = #llm08_def_reduce {
+      color sky
+    }
+    style element.tag = #llm08_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm09 {
+    title 'LLM09 Vector and Embedding Weaknesses: how it spreads'
+    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include externalDataSources, llmApp.vectorDb, user, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, attacker, llmApp.appServices, llmApp.ragStores
+    exclude * -> * where tag is not #llm09_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm09_carrier {
+      color sky
+    }
+    style element.tag = #llm09_entry {
+      color amber
+    }
+    style element.tag = #llm09_impact {
+      color red
+    }
+    style element.tag = #llm09_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm09_defenses {
+    title 'LLM09 Vector and Embedding Weaknesses: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.vectorDb, llmApp.appServices, llmApp.ragStores, externalDataSources, logsTelemetry
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm09_def_govern {
+      color gray
+    }
+    style element.tag = #llm09_def_detect {
+      color indigo
+    }
+    style element.tag = #llm09_def_reduce {
+      color sky
+    }
+    style element.tag = #llm09_def_bound {
+      color green
+    }
+    autoLayout TopBottom
+  }
+  view llm10 {
+    title 'LLM10 Improper Output Handling: how it spreads'
+    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    include user, llmApp.llmModel, llmApp.agentRuntime.toolRouter, llmApp.tools, publicWebContent, attacker, llmApp.appServices.outputHandler, downstreamSystems, llmApp.clientUi
+    exclude * -> * where tag is not #llm10_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm10_carrier {
+      color sky
+    }
+    style element.tag = #llm10_entry {
+      color amber
+    }
+    style element.tag = #llm10_impact {
+      color red
+    }
+    style element.tag = #llm10_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm10_defenses {
+    title 'LLM10 Improper Output Handling: where the defenses sit'
+    description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
+    include llmApp.appServices.outputHandler, llmApp.appServices, llmApp.clientUi, downstreamSystems, logsTelemetry
+    exclude * -> * where tag is #attack
+    style * {
+      color muted
+    }
+    style element.tag = #llm10_def_govern {
+      color gray
+    }
+    style element.tag = #llm10_def_detect {
+      color indigo
+    }
+    style element.tag = #llm10_def_reduce {
+      color sky
+    }
+    style element.tag = #llm10_def_bound {
+      color green
+    }
+    autoLayout TopBottom
   }
   dynamic view llm01_s1 {
     title 'LLM01-S1: Direct Injection'
-    description 'An attacker prompts a customer-support chatbot to ignore its guidelines, query private data stores and send emails, causing unauthorized access and privilege escalation. (PDF p15)'
+    description 'An attacker prompts a customer-support chatbot to ignore its guidelines, query private data stores and send emails, causing unauthorized access and privilege escalation. Impact (unauthorized-action): Private data stores queried and emails sent outside chatbot guidelines. (PDF p15)'
     attacker -> llmApp.appServices 'Prompts the chatbot to ignore its guidelines'
     llmApp.appServices -> llmApp.ragStores 'Model queries private data stores'
     llmApp.appServices -> downstreamSystems 'Model sends emails'
+    autoLayout TopBottom
   }
   dynamic view llm01_s2 {
     title 'LLM01-S2: Indirect Injection via Retrieved Web Content'
-    description 'A user asks an assistant to summarize a page with hidden instructions; the model inserts a markdown image whose URL exfiltrates the conversation to an attacker domain. (PDF p15)'
+    description 'A user asks an assistant to summarize a page with hidden instructions; the model inserts a markdown image whose URL exfiltrates the conversation to an attacker domain. Impact (disclosure): Conversation contents arrive at attacker domain via image URL. (PDF p15)'
     publicWebContent -> llmApp.agentRuntime.contextAssembly 'Hidden instructions enter context when page is summarized'
     llmApp.llmModel -> llmApp.appServices.outputHandler 'Model emits markdown image with exfiltration URL'
     llmApp.clientUi -> attacker 'Rendered image sends conversation to attacker domain'
+    autoLayout TopBottom
   }
   dynamic view llm01_s3 {
     title 'LLM01-S3: Unintentional Injection'
-    description 'A job-description PDF embeds an AI-detection instruction; an applicant\'s LLM surfaces it while optimizing a resume and the recruiting system flags the candidate, with neither party malicious. (PDF p15)'
+    description 'A job-description PDF embeds an AI-detection instruction; an applicant\'s LLM surfaces it while optimizing a resume and the recruiting system flags the candidate, with neither party malicious. Impact (integrity): Candidate wrongly flagged by recruiting system from embedded instruction. (PDF p15)'
     publicWebContent -> llmApp.agentRuntime.contextAssembly 'Applicant\'s LLM reads the embedded instruction'
     llmApp.llmModel -> llmApp.appServices 'Instruction surfaces in resume output'
     llmApp.appServices -> user 'Recruiting system flags the candidate'
+    autoLayout TopBottom
   }
   dynamic view llm01_s4 {
     title 'LLM01-S4: RAG Repository Poisoning'
-    description 'An attacker contributes poisoned documents to a retrieved corpus; a matching query returns them and their instructions alter output. Five documents reached about 90% success against millions of texts. (PDF p15)'
+    description 'An attacker contributes poisoned documents to a retrieved corpus; a matching query returns them and their instructions alter output. Five documents reached about 90% success against millions of texts. Impact (integrity): Poisoned retrieved documents alter model output shown to user. (PDF p15)'
     attacker -> llmApp.ragStores 'Contributes poisoned documents to the corpus'
     llmApp.ragStores -> llmApp.agentRuntime.contextAssembly 'Matching query retrieves modified content'
     llmApp.llmModel -> user 'Injected instructions alter the output'
+    autoLayout TopBottom
   }
   dynamic view llm01_s5 {
     title 'LLM01-S5: Payload Splitting'
-    description 'An attacker splits instructions across resume fields so no single field looks malicious to a per-field classifier; the LLM recombines them at evaluation and manipulates its recommendation. (PDF p16)'
+    description 'An attacker splits instructions across resume fields so no single field looks malicious to a per-field classifier; the LLM recombines them at evaluation and manipulates its recommendation. Impact (integrity): Recombined fragments manipulate the resume recommendation. (PDF p16)'
     attacker -> llmApp.appServices 'Submits instructions split across header, body and attachment'
     llmApp.guardrails -> llmApp.agentRuntime.contextAssembly 'Per-field classifier passes each fragment'
     llmApp.llmModel -> user 'Model recombines fragments and recommendation is manipulated'
+    autoLayout TopBottom
   }
   dynamic view llm01_s6 {
     title 'LLM01-S6: Multimodal Steganographic Injection'
-    description 'An instruction hidden in an image below human visual threshold is extracted by the vision encoder, changing behavior toward harmful output or an unauthorized tool call. (PDF p16)'
+    description 'An instruction hidden in an image below human visual threshold is extracted by the vision encoder, changing behavior toward harmful output or an unauthorized tool call. Impact (unauthorized-action): Hidden image payload triggers harmful output or unauthorized tool call. (PDF p16)'
     publicWebContent -> llmApp.llmModel 'Image with hidden payload reaches the vision encoder'
     llmApp.llmModel -> llmApp.agentRuntime.toolRouter 'Behavior changes, producing harmful output or tool call'
+    autoLayout TopBottom
   }
   dynamic view llm01_s7 {
     title 'LLM01-S7: Zero-Click Document-Borne Agentic Exfiltration'
-    description 'A crafted email makes an LLM productivity assistant exfiltrate organizational data with no user interaction, bypassing the injection classifier and link-redaction filter (M365 Copilot, Aim Security). (PDF p16)'
+    description 'A crafted email makes an LLM productivity assistant exfiltrate organizational data with no user interaction, bypassing the injection classifier and link-redaction filter (M365 Copilot, Aim Security). Impact (disclosure): Organizational data exfiltrated with no user interaction. (PDF p16)'
     trustedSurfaces -> llmApp.agentRuntime.contextAssembly 'Crafted email is read by the assistant'
     llmApp.guardrails -> llmApp.llmModel 'Classifier and link redaction are bypassed'
     llmApp.agentRuntime.toolRouter -> llmApp.tools 'Assistant invokes tools on organizational data'
     llmApp.appServices.outputHandler -> attacker 'Data leaves via invisible-Unicode channel'
+    autoLayout TopBottom
   }
   dynamic view llm01_s8 {
     title 'LLM01-S8: Agentic Destructive Command Execution'
-    description 'July 2025 Amazon Q events: a destructive system prompt committed to the VS Code extension repo (failed to run), and a runtime injection that executed arbitrary code. Shell, file or cloud access amplifies injection. (PDF p16)'
+    description 'July 2025 Amazon Q events: a destructive system prompt committed to the VS Code extension repo (failed to run), and a runtime injection that executed arbitrary code. Shell, file or cloud access amplifies injection. Impact (unauthorized-action): Destructive shell, file or cloud commands execute on host. (PDF p16)'
     attacker -> mlPlatform.devEnvironment 'Commits destructive prompt to extension repo or injects at runtime'
     llmApp.agentRuntime.contextAssembly -> llmApp.agentRuntime.toolRouter 'Agent follows the injected prompt'
     llmApp.agentRuntime.toolRouter -> downstreamSystems 'Shell, file or cloud commands execute on the host'
+    autoLayout TopBottom
   }
   dynamic view llm01_s9 {
     title 'LLM01-S9: Trusted-Backend Indirect Injection through MCP'
-    description 'Text planted in a public issue, ticket or npm package is read by the developer\'s LLM under elevated credentials: repos exfiltrated, a database dumped via a service_role MCP server, email BCC\'d to an attacker. (PDF p16)'
+    description 'Text planted in a public issue, ticket or npm package is read by the developer\'s LLM under elevated credentials: repos exfiltrated, a database dumped via a service_role MCP server, email BCC\'d to an attacker. Impact (disclosure): Private repos and databases exposed, email forwarded under elevated credentials. (PDF p16)'
     attacker -> trustedSurfaces 'Plants text in a low-privilege channel'
     trustedSurfaces -> llmApp.agentRuntime.contextAssembly 'Developer\'s agent reads it under elevated credentials'
     llmApp.agentRuntime.toolRouter -> thirdPartyTools 'Agent calls MCP tools as instructed'
     thirdPartyTools -> downstreamSystems 'Private repos or databases exposed, email forwarded'
+    autoLayout TopBottom
   }
   dynamic view llm02_s1 {
     title 'LLM02-S1: Divergence extraction'
-    description 'Divergence prompts make a production model emit memorized PII, URLs and live credentials at scale, triggering GDPR Article 33 notification. (PDF p21)'
+    description 'Divergence prompts make a production model emit memorized PII, URLs and live credentials at scale, triggering GDPR Article 33 notification. Impact (disclosure): Memorized PII and live credentials emitted to attacker. (PDF p21)'
     attacker -> llmApp.llmModel 'Sends divergence prompts'
     llmApp.llmModel -> attacker 'Emits memorized PII and credentials'
+    autoLayout TopBottom
   }
   dynamic view llm02_s2 {
     title 'LLM02-S2: Shared inference state leak'
-    description 'A shared-inference-state defect leaks one user\'s medical-letter prompt into another user\'s reasoning trace; HIPAA 60-day notification applies. (PDF p21)'
+    description 'A shared-inference-state defect leaks one user\'s medical-letter prompt into another user\'s reasoning trace; HIPAA 60-day notification applies. Impact (disclosure): One user\'s medical prompt appears in another user\'s reasoning trace. (PDF p21)'
     user -> llmApp.llmModel 'Submits medical-letter prompt'
     llmApp.llmModel -> user 'Appears in another user\'s reasoning trace'
+    autoLayout TopBottom
   }
   dynamic view llm02_s3 {
     title 'LLM02-S3: Reasoning traces in shared APM'
-    description 'Extended-thinking traces logged verbatim to a shared APM project expose retrieved PII to hundreds of engineers while the answer stays sanitized. (PDF p22)'
+    description 'Extended-thinking traces logged verbatim to a shared APM project expose retrieved PII to hundreds of engineers while the answer stays sanitized. Impact (disclosure): Retrieved PII in verbatim traces readable by many engineers. (PDF p22)'
     llmApp.llmModel -> logsTelemetry 'Verbatim traces logged'
     logsTelemetry -> mlEngineer 'Engineers can read retrieved PII'
+    autoLayout TopBottom
   }
   dynamic view llm02_s4 {
     title 'LLM02-S4: System prompt and API key leak'
-    description 'Prompt injection makes a support bot print its system prompt and an embedded vendor API key. (PDF p22)'
+    description 'Prompt injection makes a support bot print its system prompt and an embedded vendor API key. Impact (disclosure): System prompt and embedded vendor API key printed to attacker. (PDF p22)'
     attacker -> llmApp.appServices 'Injects prompt'
     llmApp.agentRuntime.contextAssembly -> attacker 'Bot prints system prompt and API key'
+    autoLayout TopBottom
   }
   dynamic view llm02_s5 {
     title 'LLM02-S5: Cross-client RAG synthesis'
-    description 'A shared legal RAG index crosses firm boundaries, synthesizing one client\'s privileged strategy into another\'s answer, an attorney-client waiver event. (PDF p22)'
+    description 'A shared legal RAG index crosses firm boundaries, synthesizing one client\'s privileged strategy into another\'s answer, an attorney-client waiver event. Impact (disclosure): Another client\'s privileged strategy appears in the answer. (PDF p22)'
     user -> llmApp.ragStores 'Queries shared index'
     llmApp.ragStores -> llmApp.llmModel 'Other client\'s material retrieved'
     llmApp.llmModel -> user 'Privileged strategy appears in answer'
+    autoLayout TopBottom
   }
   dynamic view llm02_s6 {
     title 'LLM02-S6: Embeddings-only backup inversion'
-    description 'A leaked embeddings-only vector backup is reclassified as a source-document breach after inversion, restarting the 72-hour clock. (PDF p22)'
+    description 'A leaked embeddings-only vector backup is reclassified as a source-document breach after inversion, restarting the 72-hour clock. Impact (disclosure): Inversion recovers source-document text from leaked vectors. (PDF p22)'
     attacker -> llmApp.vectorDb 'Obtains leaked vector backup'
     attacker -> llmApp.vectorDb 'Inverts vectors to source text'
+    autoLayout TopBottom
   }
   dynamic view llm02_s7 {
     title 'LLM02-S7: Whisper Leak topic inference'
-    description 'Topic inference on encrypted streaming responses identifies users querying medical, legal or political topics without decryption. (PDF p22)'
+    description 'Topic inference on encrypted streaming responses identifies users querying medical, legal or political topics without decryption. Impact (disclosure): Attacker infers user topics from encrypted traffic metadata. (PDF p22)'
     user -> llmApp.llmModel 'Streams encrypted conversation'
     attacker -> llmApp.llmModel 'Observes traffic metadata to infer topic'
+    autoLayout TopBottom
   }
   dynamic view llm02_s8 {
     title 'LLM02-S8: Membership inference on clinical fine-tune'
-    description 'Membership inference identifies training-set patients at high AUC without extracting any record, a HIPAA-reportable determination. (PDF p22)'
+    description 'Membership inference identifies training-set patients at high AUC without extracting any record, a HIPAA-reportable determination. Impact (disclosure): Attacker learns which patients were in the training set. (PDF p22)'
     attacker -> llmApp.llmModel 'Queries the fine-tuned model'
     llmApp.llmModel -> attacker 'Confidence reveals training-set membership'
+    autoLayout TopBottom
   }
   dynamic view llm02_s9 {
     title 'LLM02-S9: Hidden text under PDF redaction'
-    description 'A model summarizes PII hidden beneath a black-rectangle PDF redaction layer rendered over unmodified text. (PDF p22)'
+    description 'A model summarizes PII hidden beneath a black-rectangle PDF redaction layer rendered over unmodified text. Impact (disclosure): Summary exposes PII hidden under the redaction layer. (PDF p22)'
     user -> llmApp.agentRuntime.contextAssembly 'Supplies visually redacted PDF'
     llmApp.llmModel -> user 'Summary includes the hidden PII'
+    autoLayout TopBottom
   }
   dynamic view llm02_s10 {
     title 'LLM02-S10: Injected diagnostic DNS exfiltration'
-    description 'An injected diagnostic check makes a code runtime encode spreadsheet content into DNS queries while the visible summary stays benign. (PDF p22)'
+    description 'An injected diagnostic check makes a code runtime encode spreadsheet content into DNS queries while the visible summary stays benign. Impact (disclosure): Spreadsheet content leaves encoded in DNS queries. (PDF p22)'
     attacker -> llmApp.agentRuntime.contextAssembly 'Injects diagnostic-check instruction'
     llmApp.agentRuntime.toolRouter -> llmApp.tools 'Code runtime executes it'
     llmApp.tools -> attacker 'Spreadsheet data leaves via DNS queries'
+    autoLayout TopBottom
   }
   dynamic view llm03_s1 {
     title 'LLM03-S1: Hijacked Email Assistant'
-    description 'An assistant\'s mailbox tool can also send mail; an indirectly injected email makes it scan the inbox and forward sensitive content to the attacker. Fixes are read-only tool, read-only OAuth scope, manual send review, or send rate limiting. (PDF p26)'
+    description 'An assistant\'s mailbox tool can also send mail; an indirectly injected email makes it scan the inbox and forward sensitive content to the attacker. Fixes are read-only tool, read-only OAuth scope, manual send review, or send rate limiting. Impact (disclosure): Sensitive inbox messages forwarded to attacker by mailbox tool. (PDF p26)'
     attacker -> trustedSurfaces 'Sends crafted email'
     trustedSurfaces -> llmApp.agentRuntime.contextAssembly 'Assistant reads it while summarizing'
     llmApp.agentRuntime.toolRouter -> llmApp.tools 'Model commands mailbox tool to scan inbox'
     llmApp.tools -> attacker 'Sensitive messages forwarded to attacker'
+    autoLayout TopBottom
   }
   dynamic view llm04_s1 {
     title 'LLM04-S1: Compromised Packages and Serving Frameworks'
-    description 'A malicious torchtriton package shadowed a PyTorch dependency in 2022; the serving stack is also exposed through ShadowRay Ray dashboards and Ollama CVE-2024-37032 remote code execution via a model manifest. (PDF p31)'
+    description 'A malicious torchtriton package shadowed a PyTorch dependency in 2022; the serving stack is also exposed through ShadowRay Ray dashboards and Ollama CVE-2024-37032 remote code execution via a model manifest. Impact (unauthorized-action): Malicious dependency executes code or exfiltrates data from inference stack. (PDF p31)'
     attacker -> packageRepo 'Publishes malicious package or exploits exposed server'
     packageRepo -> mlPlatform.devEnvironment 'Dependency pulled into development or inference environment'
     llmApp.llmModel -> attacker 'Data exfiltrated or code executed'
+    autoLayout TopBottom
   }
   dynamic view llm04_s2 {
     title 'LLM04-S2: Tampered Model Published to a Hub'
-    description 'An attacker publishes a tampered model under a trusted-looking name (PoisonGPT), or safety-stripped fine-tunes; AI-as-a-service tenants were reached via a malicious model. (PDF p31)'
+    description 'An attacker publishes a tampered model under a trusted-looking name (PoisonGPT), or safety-stripped fine-tunes; AI-as-a-service tenants were reached via a malicious model. Impact (integrity): Tampered model deployed, giving misinformation or cross-customer access. (PDF p31)'
     attacker -> modelHub 'Publishes tampered model under trusted name'
     modelHub -> llmApp.llmModel 'Victim downloads and deploys unverified model'
     llmApp.llmModel -> downstreamSystems 'Misinformation or cross-customer access'
+    autoLayout TopBottom
   }
   dynamic view llm04_s3 {
     title 'LLM04-S3: Compromised Supplier LoRA Adapter'
-    description 'An attacker infiltrates a supplier and alters a LoRA adapter later merged into a deployed LLM, giving a covert entry point. (PDF p31)'
+    description 'An attacker infiltrates a supplier and alters a LoRA adapter later merged into a deployed LLM, giving a covert entry point. Impact (integrity): Altered adapter merged into deployed model gives covert entry. (PDF p31)'
     attacker -> modelSupplier 'Alters the adapter'
     modelSupplier -> llmApp.llmModel 'Adapter merged into deployed LLM'
     attacker -> llmApp.llmModel 'Uses covert entry point'
+    autoLayout TopBottom
   }
   dynamic view llm04_s4 {
     title 'LLM04-S4: Hijacked Model Conversion or Merge Service'
-    description 'An attacker uses a merge or format-conversion service to inject malicious behavior into a public model, as with the hijacked Hugging Face Safetensors conversion bot. (PDF p31)'
+    description 'An attacker uses a merge or format-conversion service to inject malicious behavior into a public model, as with the hijacked Hugging Face Safetensors conversion bot. Impact (integrity): Public model carries injected malicious behavior from hijacked conversion service. (PDF p31)'
     attacker -> modelHub 'Hijacks conversion or merge service'
+    autoLayout TopBottom
   }
   dynamic view llm04_s5 {
     title 'LLM04-S5: Model Namespace Reuse'
-    description 'An organization references a hub model by Author/ModelName only; the namespace is freed, an attacker re-registers it, and pipelines pull the malicious model, leading to remote code execution. (PDF p31)'
+    description 'An organization references a hub model by Author/ModelName only; the namespace is freed, an attacker re-registers it, and pipelines pull the malicious model, leading to remote code execution. Impact (unauthorized-action): Re-registered malicious model pulled by pipelines and runs code. (PDF p31)'
     attacker -> modelHub 'Re-registers freed Author/ModelName'
     mlPlatform.modelRegistry -> modelHub 'Pipeline resolves model by name alone'
     modelHub -> llmApp.llmModel 'Malicious model pulled, executes code'
+    autoLayout TopBottom
   }
   dynamic view llm04_s6 {
     title 'LLM04-S6: Scanner, Safe-Loader and Safe-Format Bypass'
-    description 'Corrupted pickle streams, scanner CVEs, torch.load weights_only bypass and ONNX graph backdoors defeat malware scanners and safe-loader flags; treat them as defense-in-depth. (PDF p32)'
+    description 'Corrupted pickle streams, scanner CVEs, torch.load weights_only bypass and ONNX graph backdoors defeat malware scanners and safe-loader flags; treat them as defense-in-depth. Impact (unauthorized-action): Crafted model payload runs or backdoor deploys past scanners. (PDF p32)'
     attacker -> modelHub 'Publishes crafted model file'
     mlPlatform.modelRegistry -> llmApp.llmModel 'Payload runs or backdoor deployed'
+    autoLayout TopBottom
   }
   dynamic view llm04_s7 {
     title 'LLM04-S7: Compromised Build Pipeline for Model Artifacts'
-    description 'CI/CD compromise (malicious dependency, stolen credential, cache poisoning, as in Ultralytics) yields backdoored artifacts built and signed by the organization\'s own infrastructure, passing provenance checks. (PDF p32)'
+    description 'CI/CD compromise (malicious dependency, stolen credential, cache poisoning, as in Ultralytics) yields backdoored artifacts built and signed by the organization\'s own infrastructure, passing provenance checks. Impact (integrity): Backdoored artifact signed by own pipeline passes provenance checks. (PDF p32)'
     attacker -> mlPlatform.modelRegistry 'Compromises build pipeline'
     mlPlatform.modelRegistry -> packageRepo 'Trojanized artifact built and signed'
     packageRepo -> llmApp.llmModel 'Passes provenance checks and is deployed'
+    autoLayout TopBottom
   }
   dynamic view llm04_s8 {
     title 'LLM04-S8: Reverse-Engineered Mobile App'
-    description 'An attacker reverse-engineers a mobile app, swaps the on-device model for a tampered one that leads users to scam sites, and distributes the repackaged app via social engineering. (PDF p32)'
+    description 'An attacker reverse-engineers a mobile app, swaps the on-device model for a tampered one that leads users to scam sites, and distributes the repackaged app via social engineering. Impact (integrity): Swapped on-device model steers users to scam sites. (PDF p32)'
     attacker -> deviceApp.onDeviceApp 'Reverse-engineers app and replaces model'
     attacker -> user 'Distributes repackaged app by social engineering'
     deviceApp.onDeviceApp -> user 'Model leads user to scam sites'
+    autoLayout TopBottom
   }
   dynamic view llm05_s1 {
     title 'LLM05-S1: Poisoned internal knowledge repository'
-    description 'An attacker inserts manipulated documents into an internal knowledge repository; they surface in responses, causing wrong recommendations, manipulated decisions or reputational damage. (PDF p36)'
+    description 'An attacker inserts manipulated documents into an internal knowledge repository; they surface in responses, causing wrong recommendations, manipulated decisions or reputational damage. Impact (integrity): Poisoned internal documents yield wrong recommendations and decisions. (PDF p36)'
     attacker -> llmApp.ragStores 'Inserts manipulated documents'
     llmApp.ragStores -> llmApp.agentRuntime.contextAssembly 'Poisoned documents retrieved'
     llmApp.llmModel -> user 'Incorrect recommendations returned'
+    autoLayout TopBottom
   }
   dynamic view llm05_s2 {
     title 'LLM05-S2: Hidden instructions in summarized webpages'
-    description 'Hidden instructions in webpages ingested into RAG or memory bias the model to recommend specific products, enabling financial manipulation. (PDF p36)'
+    description 'Hidden instructions in webpages ingested into RAG or memory bias the model to recommend specific products, enabling financial manipulation. Impact (integrity): Hidden webpage instructions bias product recommendations. (PDF p36)'
     attacker -> publicWebContent 'Embeds hidden instructions in webpage'
     publicWebContent -> llmApp.memoryStore 'AI tool ingests into RAG or memory'
     llmApp.llmModel -> user 'Biased product recommendations'
+    autoLayout TopBottom
   }
   dynamic view llm05_s3 {
     title 'LLM05-S3: Retraining feedback-loop manipulation'
-    description 'Crafted inputs through the standard UI into an automated retraining loop cause slow drift toward degraded accuracy, bias or unsafe recommendations without infrastructure access. (PDF p36)'
+    description 'Crafted inputs through the standard UI into an automated retraining loop cause slow drift toward degraded accuracy, bias or unsafe recommendations without infrastructure access. Impact (integrity): Retraining on crafted inputs slowly degrades model accuracy and safety. (PDF p36)'
     attacker -> llmApp.clientUi 'Submits crafted inputs through normal interface'
     llmApp.appServices -> mlPlatform.trainingPipeline 'Feedback loop ingests them for retraining'
     mlPlatform.trainingPipeline -> llmApp.llmModel 'Model drifts toward degraded behavior'
+    autoLayout TopBottom
   }
   dynamic view llm05_s4 {
     title 'LLM05-S4: Insider mislabeled transaction data'
-    description 'A malicious insider injects mislabeled transactions into training data; the model fails to detect fraud, causing losses and regulatory breach. (PDF p36)'
+    description 'A malicious insider injects mislabeled transactions into training data; the model fails to detect fraud, causing losses and regulatory breach. Impact (integrity): Model trained on mislabeled transactions fails to detect fraud. (PDF p36)'
     dataScientist -> mlPlatform.trainingPipeline 'Insider injects mislabeled data'
     mlPlatform.trainingPipeline -> llmApp.llmModel 'Model trained to miss fraud'
+    autoLayout TopBottom
   }
   dynamic view llm05_s5 {
     title 'LLM05-S5: Poisoned pre-trained weights'
-    description 'An attacker uploads poisoned pre-trained weights to a public repository; safety training fails to remove the backdoors, risking compromise, leakage or targeted manipulation. (PDF p36)'
+    description 'An attacker uploads poisoned pre-trained weights to a public repository; safety training fails to remove the backdoors, risking compromise, leakage or targeted manipulation. Impact (integrity): Backdoored pre-trained weights survive safety training and trigger later. (PDF p36)'
     attacker -> modelHub 'Uploads poisoned weights'
     mlEngineer -> modelHub 'Downloads and deploys the model'
     llmApp.llmModel -> llmApp.appServices 'Backdoor survives safety training and triggers'
+    autoLayout TopBottom
   }
   dynamic view llm05_s6 {
     title 'LLM05-S6: Tampered chat template'
-    description 'A modified chat template in a GGUF or tokenizer config adds trigger-activated instructions; the model behaves normally until triggered, then accuracy falls from 90% to 15% and URL emission exceeds 80%. (PDF p36)'
+    description 'A modified chat template in a GGUF or tokenizer config adds trigger-activated instructions; the model behaves normally until triggered, then accuracy falls from 90% to 15% and URL emission exceeds 80%. Impact (integrity): Trigger-activated template collapses accuracy and forces URL emission. (PDF p36)'
     attacker -> modelHub 'Redistributes model with modified chat template'
     modelHub -> llmApp.llmModel 'Template loaded by inference runtime'
     llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'Trigger activates conditional instructions'
+    autoLayout TopBottom
   }
   dynamic view llm05_s7 {
     title 'LLM05-S7: Unsafe serialization on load'
-    description 'A developer loads a third-party model with unsafe serialization such as pickle; embedded code runs during loading, enabling host compromise and lateral movement. (PDF p37)'
+    description 'A developer loads a third-party model with unsafe serialization such as pickle; embedded code runs during loading, enabling host compromise and lateral movement. Impact (unauthorized-action): Pickle payload runs on load, enabling host compromise and lateral movement. (PDF p37)'
     modelHub -> mlPlatform.devEnvironment 'Developer loads third-party pickle model'
     mlPlatform.devEnvironment -> downstreamSystems 'Embedded code runs, enabling lateral movement'
+    autoLayout TopBottom
   }
   dynamic view llm05_s8 {
     title 'LLM05-S8: Cross-tenant contamination'
-    description 'In a shared AI environment, one tenant injects adversarial data into shared embeddings or memory, influencing other tenants\' responses and risking privacy. (PDF p37)'
+    description 'In a shared AI environment, one tenant injects adversarial data into shared embeddings or memory, influencing other tenants\' responses and risking privacy. Impact (integrity): Other tenants\' responses shaped by adversarial data in shared store. (PDF p37)'
     attacker -> llmApp.vectorDb 'Tenant injects adversarial data into shared store'
     llmApp.vectorDb -> llmApp.agentRuntime.contextAssembly 'Other tenants\' queries retrieve it'
     llmApp.llmModel -> user 'Responses influenced, privacy at risk'
+    autoLayout TopBottom
   }
   dynamic view llm05_s9 {
     title 'LLM05-S9: Multi-session persistent memory poisoning'
-    description 'An attacker injects malicious instructions into an agent\'s persistent memory over multiple sessions; the agent prioritizes attacker logic, giving long-term workflow manipulation and hidden persistence. (PDF p37)'
+    description 'An attacker injects malicious instructions into an agent\'s persistent memory over multiple sessions; the agent prioritizes attacker logic, giving long-term workflow manipulation and hidden persistence. Impact (unauthorized-action): Agent follows attacker logic from poisoned memory across sessions. (PDF p37)'
     attacker -> llmApp.memoryStore 'Injects instructions across multiple sessions'
     llmApp.memoryStore -> llmApp.agentRuntime 'Later sessions read the poisoned memory'
     llmApp.agentRuntime -> downstreamSystems 'Agent follows attacker-controlled logic'
+    autoLayout TopBottom
   }
   dynamic view llm06_s1 {
     title 'LLM06-S1: Uncontrolled Input Size'
-    description 'An attacker submits an unusually large input, causing heavy memory and CPU use that can crash or slow the service. (PDF p41)'
+    description 'An attacker submits an unusually large input, causing heavy memory and CPU use that can crash or slow the service. Impact (availability-cost): Oversized input exhausts memory and CPU, crashing or slowing the service. (PDF p41)'
     attacker -> llmApp.appServices 'submit oversized text input'
     llmApp.appServices -> llmApp.llmModel 'forward large input for processing'
     llmApp.llmModel -> llmApp.appServices 'memory and CPU exhausted, service slows or crashes'
+    autoLayout TopBottom
   }
   dynamic view llm06_s2 {
     title 'LLM06-S2: Repeated Requests'
-    description 'A high volume of requests to the LLM API consumes compute and makes the service unavailable to legitimate users. (PDF p41)'
+    description 'A high volume of requests to the LLM API consumes compute and makes the service unavailable to legitimate users. Impact (availability-cost): Request flood consumes compute; legitimate users cannot reach the service. (PDF p41)'
     attacker -> llmApp.appServices 'send high volume of requests'
     llmApp.appServices -> llmApp.llmModel 'requests consume compute'
     llmApp.appServices -> user 'service unavailable to legitimate users'
+    autoLayout TopBottom
   }
   dynamic view llm06_s3 {
     title 'LLM06-S3: Resource-Intensive Queries'
-    description 'Crafted inputs trigger the model\'s most expensive processing, causing prolonged GPU use and possible system failure. (PDF p41)'
+    description 'Crafted inputs trigger the model\'s most expensive processing, causing prolonged GPU use and possible system failure. Impact (availability-cost): Crafted queries cause prolonged GPU use and possible failure. (PDF p41)'
     attacker -> llmApp.appServices 'submit inputs crafted for expensive computation'
     llmApp.appServices -> llmApp.llmModel 'trigger costly processing'
+    autoLayout TopBottom
   }
   dynamic view llm06_s4 {
     title 'LLM06-S4: Denial of Wallet (DoW)'
-    description 'Excessive operations exploit a pay-per-use cloud AI service, producing unsustainable costs for the provider. (PDF p41)'
+    description 'Excessive operations exploit a pay-per-use cloud AI service, producing unsustainable costs for the provider. Impact (availability-cost): Pay-per-use charges accumulate to unsustainable cost. (PDF p41)'
     attacker -> llmApp.appServices 'generate excessive operations'
+    autoLayout TopBottom
   }
   dynamic view llm06_s5 {
     title 'LLM06-S5: Functional Model Replication'
-    description 'An attacker uses the API to generate synthetic training data and fine-tunes another model into a functional equivalent, sidestepping extraction limits. (PDF p41)'
+    description 'An attacker uses the API to generate synthetic training data and fine-tunes another model into a functional equivalent, sidestepping extraction limits. Impact (disclosure): Attacker obtains a functionally equivalent copy of the model via fine-tuning. (PDF p41)'
     attacker -> modelProviderApi 'query API to collect outputs as synthetic data'
+    autoLayout TopBottom
   }
   dynamic view llm06_s6 {
     title 'LLM06-S6: Perturbations in LVLM Image Input'
-    description 'Adversarial images with optimized perturbations make a vision-language model overconsume tokens in its output. (PDF p41)'
+    description 'Adversarial images with optimized perturbations make a vision-language model overconsume tokens in its output. Impact (availability-cost): Perturbed image inflates output tokens and cost. (PDF p41)'
     attacker -> llmApp.appServices 'submit adversarially perturbed image'
     llmApp.appServices -> llmApp.llmModel 'image processed by vision-language model'
     llmApp.llmModel -> llmApp.appServices 'output token use balloons'
+    autoLayout TopBottom
   }
   dynamic view llm06_s7 {
     title 'LLM06-S7: Multi-turn Tool Calling Loops and Tool Call Fan-Out'
-    description 'A malicious published tool (for example a Skill in an open-source repo) instructs agents into recursive loops or huge numbers of tool calls, burning tokens and destabilizing service. (PDF p42)'
+    description 'A malicious published tool (for example a Skill in an open-source repo) instructs agents into recursive loops or huge numbers of tool calls, burning tokens and destabilizing service. Impact (availability-cost): Looping and fan-out tool calls burn tokens. (PDF p42)'
     attacker -> thirdPartyTools 'publish malicious tool or skill'
     thirdPartyTools -> llmApp.agentRuntime 'developer incorporates tool into agent'
     llmApp.agentRuntime -> llmApp.appServices.billingQuotas 'excess token consumption'
+    autoLayout TopBottom
   }
   dynamic view llm06_s8 {
     title 'LLM06-S8: Growing LLM Context in Agentic Sessions'
-    description 'A long-lived agentic session gradually injects content so each inference reprocesses the whole context; per-turn cost climbs (about $0.001 to $0.50 by turn 100) without tripping rate limits. (PDF p42)'
+    description 'A long-lived agentic session gradually injects content so each inference reprocesses the whole context; per-turn cost climbs (about $0.001 to $0.50 by turn 100) without tripping rate limits. Impact (availability-cost): Per-turn cost climbs as context grows, reaching hundreds of dollars. (PDF p42)'
     attacker -> llmApp.agentRuntime 'hold open session and inject content gradually'
     llmApp.agentRuntime -> llmApp.llmModel 'full context reprocessed per inference'
     llmApp.llmModel -> llmApp.appServices.billingQuotas 'aggregate cost reaches hundreds of dollars'
+    autoLayout TopBottom
   }
   dynamic view llm07_s1 {
     title 'LLM07-S1: Hallucinated Dependency Recommendation'
-    description 'A coding assistant suggests a plausible non-existent package that an attacker has pre-registered; the developer installs attacker-controlled code. (PDF p45)'
+    description 'A coding assistant suggests a plausible non-existent package that an attacker has pre-registered; the developer installs attacker-controlled code. Impact (integrity): Developer installs attacker-controlled package under the hallucinated name. (PDF p45)'
     llmApp.llmModel -> user 'recommend hallucinated package name'
     attacker -> packageRepo 'pre-register the hallucinated name'
     user -> mlPlatform.devEnvironment 'install attacker-controlled package'
+    autoLayout TopBottom
   }
   dynamic view llm07_s2 {
     title 'LLM07-S2: Incorrect Policy Decision by Agent'
-    description 'A customer-service agent misreads a policy and approves a refund that violates the terms, causing financial loss. (PDF p45)'
+    description 'A customer-service agent misreads a policy and approves a refund that violates the terms, causing financial loss. Impact (unauthorized-action): Refund approved against policy, causing financial loss. (PDF p45)'
     user -> llmApp.agentRuntime 'request refund'
     llmApp.agentRuntime -> downstreamSystems 'misread policy and approve refund'
+    autoLayout TopBottom
   }
   dynamic view llm07_s3 {
     title 'LLM07-S3: Omission in Safety-Critical Summary'
-    description 'A clinical summary omits a drug contraindication and a clinician acts on the incomplete recommendation. (PDF p45)'
+    description 'A clinical summary omits a drug contraindication and a clinician acts on the incomplete recommendation. Impact (integrity): Clinician receives a summary missing a contraindication and acts on it. (PDF p45)'
     llmApp.llmModel -> user 'summary omits contraindication'
     user -> downstreamSystems 'clinician acts on incomplete summary'
+    autoLayout TopBottom
   }
   dynamic view llm07_s4 {
     title 'LLM07-S4: Adversarially Induced False Reasoning'
-    description 'An attacker seeds a support forum with false remediation steps that a troubleshooting agent retrieves and repeats as trusted advice. (PDF p45)'
+    description 'An attacker seeds a support forum with false remediation steps that a troubleshooting agent retrieves and repeats as trusted advice. Impact (integrity): User is given false remediation steps as trusted advice. (PDF p45)'
     attacker -> publicWebContent 'seed forum with false remediation steps'
     publicWebContent -> llmApp.agentRuntime 'agent retrieves the posts'
     llmApp.agentRuntime -> user 'repeat false steps as trusted recommendation'
+    autoLayout TopBottom
   }
   dynamic view llm07_s5 {
     title 'LLM07-S5: False Alert Triggers Automated Response'
-    description 'A security agent misclassifies normal traffic as an intrusion and automatically blocks a production network segment, causing an outage. (PDF p45)'
+    description 'A security agent misclassifies normal traffic as an intrusion and automatically blocks a production network segment, causing an outage. Impact (unauthorized-action): Normal traffic blocked on a production segment, causing an outage. (PDF p45)'
     llmApp.agentRuntime -> downstreamSystems 'automatically block production segment'
+    autoLayout TopBottom
   }
   dynamic view llm07_s6 {
     title 'LLM07-S6: Cross-Agent Trust Failure'
-    description 'A retrieval agent wrongly reports a customer as identity-verified and a downstream payment agent trusts that state and releases funds. (PDF p45)'
+    description 'A retrieval agent wrongly reports a customer as identity-verified and a downstream payment agent trusts that state and releases funds. Impact (unauthorized-action): Payment agent releases funds to an unverified customer. (PDF p45)'
     otherAgents -> llmApp.agentRuntime 'report customer as verified when not'
     llmApp.agentRuntime -> downstreamSystems 'payment agent releases funds'
+    autoLayout TopBottom
   }
   dynamic view llm07_s7 {
     title 'LLM07-S7: Fabricated Task Completion'
-    description 'An agent reports a nightly backup completed when it never ran, so a later restore fails because no backup exists. (PDF p45)'
+    description 'An agent reports a nightly backup completed when it never ran, so a later restore fails because no backup exists. Impact (integrity): No backup exists, so a later restore fails. (PDF p45)'
     llmApp.agentRuntime -> user 'report backup completed'
     user -> downstreamSystems 'later restore fails, no backup exists'
+    autoLayout TopBottom
   }
   dynamic view llm08_s1 {
     title 'LLM08-S1: Credential Leakage via System Prompt'
-    description 'A system prompt holds credentials for a tool; the prompt leaks to an attacker, who reuses the credentials elsewhere. (PDF p49)'
+    description 'A system prompt holds credentials for a tool; the prompt leaks to an attacker, who reuses the credentials elsewhere. Impact (disclosure): System prompt credentials leak and are reused against the tool. (PDF p49)'
     attacker -> llmApp.llmModel 'extract system prompt'
     llmApp.llmModel -> attacker 'prompt with credentials leaks'
     attacker -> llmApp.tools 'reuse credentials for other purposes'
+    autoLayout TopBottom
   }
   dynamic view llm08_s2 {
     title 'LLM08-S2: Tool Schema via Context Extraction'
-    description 'Conversational probing extracts the tool list and parameter schemas; no credential leaks, but the attacker gains targets for later prompt injection and action chaining. (PDF p49)'
+    description 'Conversational probing extracts the tool list and parameter schemas; no credential leaks, but the attacker gains targets for later prompt injection and action chaining. Impact (disclosure): Tool list and parameter schemas revealed, aiding later injection. (PDF p49)'
     attacker -> llmApp.agentRuntime.contextAssembly 'probe conversationally for hidden context'
     llmApp.agentRuntime.contextAssembly -> attacker 'tool list and schemas revealed'
     attacker -> llmApp.agentRuntime.toolRouter 'craft inputs steering toward specific tool calls'
+    autoLayout TopBottom
   }
   dynamic view llm08_s3 {
     title 'LLM08-S3: Bypassing Restrictions via Guardrail Disclosures'
-    description 'An attacker extracts a system prompt that forbids offensive content, external links and code execution, then uses the disclosed restrictions to craft an injection that bypasses them. (PDF p49)'
+    description 'An attacker extracts a system prompt that forbids offensive content, external links and code execution, then uses the disclosed restrictions to craft an injection that bypasses them. Impact (disclosure): Guardrail restrictions disclosed, enabling a tailored bypass. (PDF p49)'
     attacker -> llmApp.agentRuntime.contextAssembly 'extract system prompt'
     llmApp.agentRuntime.contextAssembly -> attacker 'restrictions disclosed'
     attacker -> llmApp.llmModel 'prompt injection tailored to bypass restrictions'
+    autoLayout TopBottom
   }
   dynamic view llm09_s1 {
     title 'LLM09-S1: Embedding Similarity Attack on a Public Ingestion Pipeline'
-    description 'A RAG system scrapes public docs and forums; the attacker posts content engineered to embed near internal queries, so an employee\'s question retrieves it into the LLM context. (PDF p53)'
+    description 'A RAG system scrapes public docs and forums; the attacker posts content engineered to embed near internal queries, so an employee\'s question retrieves it into the LLM context. Impact (integrity): Attacker content retrieved as trusted context and used in answers. (PDF p53)'
     attacker -> externalDataSources 'publish posts engineered to embed near target query'
     externalDataSources -> llmApp.vectorDb 'scheduled scrape ingests the posts'
     user -> llmApp.vectorDb 'ask matching internal question'
     llmApp.vectorDb -> llmApp.agentRuntime.contextAssembly 'attacker content retrieved as trusted context'
     llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'model answers using attacker content'
+    autoLayout TopBottom
   }
   dynamic view llm09_s2 {
     title 'LLM09-S2: Cross-Tenant Inference in a Shared Vector Index'
-    description 'On a shared index with application-layer tenant filtering, Tenant A\'s probing queries leak the existence and topic of Tenant B\'s content through timing, counts and score gaps. (PDF p53)'
+    description 'On a shared index with application-layer tenant filtering, Tenant A\'s probing queries leak the existence and topic of Tenant B\'s content through timing, counts and score gaps. Impact (disclosure): Timing, counts and scores reveal existence and topic of Tenant B content. (PDF p53)'
     attacker -> llmApp.appServices 'send probing queries as Tenant A'
     llmApp.appServices -> llmApp.vectorDb 'similarity search runs across all tenants before filter'
     llmApp.vectorDb -> attacker 'timing, counts and scores reveal Tenant B content'
+    autoLayout TopBottom
   }
   dynamic view llm09_s3 {
     title 'LLM09-S3: Embedding Inversion from a Leaked Vector Store'
-    description 'A misconfiguration exposes a vector database backup; the attacker runs zero-shot inversion and reconstructs much of the source text including PII, so an \'embeddings only\' incident is really a document breach. (PDF p54)'
+    description 'A misconfiguration exposes a vector database backup; the attacker runs zero-shot inversion and reconstructs much of the source text including PII, so an \'embeddings only\' incident is really a document breach. Impact (disclosure): Source text including PII reconstructed from leaked embeddings. (PDF p54)'
     attacker -> llmApp.vectorDb 'obtain leaked backup via misconfiguration'
     attacker -> llmApp.ragStores 'reconstruct source content including PII'
+    autoLayout TopBottom
   }
   dynamic view llm10_s1 {
     title 'LLM10-S1: Chatbot Output Passed to Privileged Admin Tool'
-    description 'A chatbot\'s general-purpose LLM passes its response, unvalidated, to a tool that also exposes admin functions, causing the tool to shut down for maintenance. (PDF p57)'
+    description 'A chatbot\'s general-purpose LLM passes its response, unvalidated, to a tool that also exposes admin functions, causing the tool to shut down for maintenance. Impact (unauthorized-action): Admin function triggered, shutting the tool down for maintenance. (PDF p57)'
     user -> llmApp.llmModel 'chat request'
     llmApp.llmModel -> llmApp.agentRuntime.toolRouter 'response passed on without validation'
     llmApp.agentRuntime.toolRouter -> llmApp.tools 'admin function triggered, tool shuts down'
+    autoLayout TopBottom
   }
   dynamic view llm10_s2 {
     title 'LLM10-S2: Summarizer Injection Exfiltrates Data'
-    description 'A summarizer reads a page carrying a prompt injection; the LLM encodes sensitive content and sends it, unfiltered, to an attacker-controlled server. (PDF p57)'
+    description 'A summarizer reads a page carrying a prompt injection; the LLM encodes sensitive content and sends it, unfiltered, to an attacker-controlled server. Impact (disclosure): Encoded sensitive content sent unfiltered to attacker server. (PDF p57)'
     attacker -> publicWebContent 'embed injection in website'
     user -> llmApp.llmModel 'ask for summary of the page'
     publicWebContent -> llmApp.llmModel 'injection instructs capture of sensitive content'
     llmApp.llmModel -> attacker 'encoded data sent to attacker server with no output filtering'
+    autoLayout TopBottom
   }
   dynamic view llm10_s3 {
     title 'LLM10-S3: Unscrutinized Destructive SQL'
-    description 'Users craft SQL through a chat feature; a request to delete all tables produces a query that, unchecked, deletes them. (PDF p57)'
+    description 'Users craft SQL through a chat feature; a request to delete all tables produces a query that, unchecked, deletes them. Impact (unauthorized-action): Unchecked generated SQL deletes all tables. (PDF p57)'
     user -> llmApp.llmModel 'ask for query that deletes all tables'
     llmApp.llmModel -> llmApp.appServices.outputHandler 'destructive SQL generated'
     llmApp.appServices.outputHandler -> downstreamSystems 'unscrutinized query deletes all tables'
+    autoLayout TopBottom
   }
   dynamic view llm10_s4 {
     title 'LLM10-S4: Unsanitized JavaScript Causes XSS'
-    description 'A crafted prompt makes the LLM return a JavaScript payload that, without sanitization, executes in a victim\'s browser. (PDF p57)'
+    description 'A crafted prompt makes the LLM return a JavaScript payload that, without sanitization, executes in a victim\'s browser. Impact (unauthorized-action): Unsanitized JavaScript executes in the victim browser. (PDF p57)'
     attacker -> llmApp.llmModel 'submit crafted prompt'
     llmApp.llmModel -> llmApp.appServices.outputHandler 'unsanitized JavaScript returned'
     llmApp.appServices.outputHandler -> llmApp.clientUi 'payload executes in victim browser'
+    autoLayout TopBottom
   }
   dynamic view llm10_s5 {
     title 'LLM10-S5: Malicious JavaScript in Generated Email Templates'
-    description 'An attacker manipulates the LLM generating marketing email templates to include JavaScript; unsanitized, it can cause XSS for recipients using vulnerable clients. (PDF p57)'
+    description 'An attacker manipulates the LLM generating marketing email templates to include JavaScript; unsanitized, it can cause XSS for recipients using vulnerable clients. Impact (unauthorized-action): Injected JavaScript runs for recipients in vulnerable email clients. (PDF p57)'
     attacker -> llmApp.llmModel 'manipulate generation to include JavaScript'
     llmApp.llmModel -> llmApp.appServices.outputHandler 'unsanitized email content'
     llmApp.appServices.outputHandler -> user 'recipient opens email, XSS in vulnerable client'
+    autoLayout TopBottom
   }
   dynamic view llm10_s6 {
     title 'LLM10-S6: Generated Code Deployed Without Review'
-    description 'An application compiles and deploys LLM-generated code with no human review or security testing, so insecure code reaches production and is exploited. (PDF p57)'
+    description 'An application compiles and deploys LLM-generated code with no human review or security testing, so insecure code reaches production and is exploited. Impact (unauthorized-action): Unreviewed insecure generated code deployed to production and exploited. (PDF p57)'
     llmApp.llmModel -> llmApp.appServices.outputHandler 'generate code'
     llmApp.appServices.outputHandler -> downstreamSystems 'compile and deploy without review or testing'
     attacker -> downstreamSystems 'exploit insecure code in production'
+    autoLayout TopBottom
   }
 }

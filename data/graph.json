@@ -62,216 +62,249 @@
    "id": "user",
    "name": "User",
    "kind": "person",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Uses the application and acts on what it says"
   },
   {
    "id": "attacker",
    "name": "Malicious actor",
    "kind": "person",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Crafts inputs, content or artifacts to subvert the system"
   },
   {
    "id": "ml-engineer",
    "name": "ML Engineer",
    "kind": "person",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Prepares fine-tuning data and trains models"
   },
   {
    "id": "data-scientist",
    "name": "Data Scientist",
    "kind": "person",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Collects, cleans and labels training datasets"
   },
   {
    "id": "external-data-sources",
    "name": "External data sources (training / grounding)",
    "kind": "external",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Third-party datasets used for training, fine-tuning or grounding"
   },
   {
    "id": "model-hub",
    "name": "Model hub (e.g. Hugging Face)",
    "kind": "external",
-   "source": "fig3"
+   "source": "fig3",
+   "description": "Public model registry such as Hugging Face"
   },
   {
    "id": "model-supplier",
    "name": "Model / adapter supplier (LoRA, fine-tunes)",
    "kind": "external",
-   "source": "fig3"
+   "source": "fig3",
+   "description": "Vendor that supplies fine-tunes or LoRA adapters"
   },
   {
    "id": "package-repo",
    "name": "Package repository",
    "kind": "external",
-   "source": "fig3"
+   "source": "fig3",
+   "description": "Public package index (PyPI, npm) for libraries and tools"
   },
   {
    "id": "container-registry",
    "name": "Container image repository",
    "kind": "external",
-   "source": "fig3"
+   "source": "fig3",
+   "description": "Public container image registry"
   },
   {
    "id": "model-provider-api",
    "name": "Hosted model provider API",
    "kind": "external",
-   "source": "added"
+   "source": "added",
+   "description": "Hosted model endpoint the app calls instead of self-hosting"
   },
   {
    "id": "other-agents",
    "name": "Other agents (peer / sub-agents)",
    "kind": "external",
-   "source": "added"
+   "source": "added",
+   "description": "Peer or sub-agents this agent delegates to or receives messages from"
   },
   {
    "id": "client-ui",
    "name": "Client / rendering surface (chat UI, IDE, terminal)",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Chat UI, IDE extension or terminal that renders model output"
   },
   {
    "id": "app-services",
    "name": "Application services",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Core application: sessions, prompts, routing, business logic"
   },
   {
    "id": "agent-runtime",
    "name": "LLM automation (agent runtime / orchestrator)",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Orchestrates the model loop: builds context, picks tools, iterates"
   },
   {
    "id": "context-assembly",
    "name": "Context assembly (system prompt, history, retrieved text, hidden context)",
    "kind": "component",
    "parent": "agent-runtime",
-   "source": "added"
+   "source": "added",
+   "description": "Builds the prompt from system prompt, history, retrieved text and hidden context"
   },
   {
    "id": "tool-router",
    "name": "Tool selection and invocation (incl. MCP clients)",
    "kind": "component",
    "parent": "agent-runtime",
-   "source": "added"
+   "source": "added",
+   "description": "Turns model output into tool and MCP calls"
   },
   {
    "id": "output-handler",
    "name": "Output handling (parsing, encoding, rendering of model output)",
    "kind": "component",
    "parent": "app-services",
-   "source": "added"
+   "source": "added",
+   "description": "Parses, encodes and renders model output for downstream use"
   },
   {
    "id": "guardrails",
    "name": "Guardrail service (input and output filters, guard models)",
    "kind": "container",
    "source": "added",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Screens inputs and outputs with filters and guard models"
   },
   {
    "id": "llm-model",
    "name": "LLM inference service (vLLM, OpenLLM, or a hosted endpoint)",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Runs inference for the app (vLLM, OpenLLM or a hosted endpoint)"
   },
   {
    "id": "memory-store",
    "name": "Persistent agent memory",
    "kind": "container",
    "source": "added",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Keeps agent memory across sessions"
   },
   {
    "id": "vector-db",
    "name": "Vector DB",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Stores embeddings and answers similarity queries"
   },
   {
    "id": "rag-stores",
    "name": "RAG private data stores (embeddings, databases, documents)",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Private documents and databases behind retrieval"
   },
   {
    "id": "tools",
    "name": "Owned tools and server-side functions",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Server-side functions the team writes and owns"
   },
   {
    "id": "downstream-systems",
    "name": "Downstream systems (databases, shell, email, cloud, CI/CD, production)",
    "kind": "external",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Databases, shells, mail, cloud and CI/CD the agent's tools act on"
   },
   {
    "id": "training-pipeline",
    "name": "Training and fine-tuning data and pipeline",
    "kind": "container",
    "source": "fig4",
-   "system": "ml-platform"
+   "system": "ml-platform",
+   "description": "Training and fine-tuning data plus the jobs that use it"
   },
   {
    "id": "model-registry",
    "name": "Internal model / artifact registry and build pipeline",
    "kind": "container",
    "source": "fig3",
-   "system": "ml-platform"
+   "system": "ml-platform",
+   "description": "Internal store of model artifacts and the build that produces them"
   },
   {
    "id": "dev-environment",
    "name": "Developer environment",
    "kind": "container",
    "source": "fig3",
-   "system": "ml-platform"
+   "system": "ml-platform",
+   "description": "Where engineers pull packages, images and models and deploy them"
   },
   {
    "id": "on-device-app",
    "name": "On-device LLM app and model",
    "kind": "container",
    "source": "fig3",
-   "system": "device-app"
+   "system": "device-app",
+   "description": "App that ships and runs its own model on user devices"
   },
   {
    "id": "logs-telemetry",
    "name": "Observability platform (logs, traces, telemetry)",
    "kind": "external",
-   "source": "added"
+   "source": "added",
+   "description": "Shared logging, tracing and telemetry platform"
   },
   {
    "id": "billing-quotas",
    "name": "Rate limits, quotas, billing",
    "kind": "component",
    "parent": "app-services",
-   "source": "added"
+   "source": "added",
+   "description": "Rate limits, quotas and spend caps"
   },
   {
    "id": "public-web-content",
    "name": "Public web content (pages, documents, forums, media)",
    "kind": "external",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Pages, documents, forums and media the app can fetch or be shown"
   },
   {
    "id": "trusted-surfaces",
    "name": "Trusted internal surfaces (tickets, issues, mail, docs)",
    "kind": "external",
-   "source": "added"
+   "source": "added",
+   "description": "Internal tickets, issues, mail and docs the agent reads with the user's access"
   },
   {
    "id": "third-party-tools",
    "name": "Third-party MCP servers, plugins and APIs",
    "kind": "external",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "MCP servers, plugins and APIs run by someone else"
   }
  ],
  "relations": [
@@ -696,7 +729,16 @@
        "to": "downstream-systems",
        "action": "Model sends emails"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "rag-stores",
+       "downstream-systems"
+      ],
+      "what": "Private data stores queried and emails sent outside chatbot guidelines"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM01-S2",
@@ -729,7 +771,15 @@
        "to": "attacker",
        "action": "Rendered image sends conversation to attacker domain"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Conversation contents arrive at attacker domain via image URL"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM01-S3",
@@ -760,7 +810,15 @@
        "to": "user",
        "action": "Recruiting system flags the candidate"
       }
-     ]
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "user"
+      ],
+      "what": "Candidate wrongly flagged by recruiting system from embedded instruction"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM01-S4",
@@ -793,6 +851,17 @@
        "to": "user",
        "action": "Injected instructions alter the output"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "llm-model",
+       "user"
+      ],
+      "what": "Poisoned retrieved documents alter model output shown to user"
+     },
+     "persists_in": [
+      "rag-stores"
      ]
     },
     {
@@ -825,7 +894,15 @@
        "to": "user",
        "action": "Model recombines fragments and recommendation is manipulated"
       }
-     ]
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "user"
+      ],
+      "what": "Recombined fragments manipulate the resume recommendation"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM01-S6",
@@ -852,7 +929,15 @@
        "to": "tool-router",
        "action": "Behavior changes, producing harmful output or tool call"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "tool-router"
+      ],
+      "what": "Hidden image payload triggers harmful output or unauthorized tool call"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM01-S7",
@@ -890,7 +975,15 @@
        "to": "attacker",
        "action": "Data leaves via invisible-Unicode channel"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Organizational data exfiltrated with no user interaction"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM01-S8",
@@ -923,7 +1016,15 @@
        "to": "downstream-systems",
        "action": "Shell, file or cloud commands execute on the host"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "downstream-systems"
+      ],
+      "what": "Destructive shell, file or cloud commands execute on host"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM01-S9",
@@ -961,6 +1062,16 @@
        "to": "downstream-systems",
        "action": "Private repos or databases exposed, email forwarded"
       }
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "downstream-systems"
+      ],
+      "what": "Private repos and databases exposed, email forwarded under elevated credentials"
+     },
+     "persists_in": [
+      "trusted-surfaces"
      ]
     }
    ],
@@ -1299,7 +1410,15 @@
        "to": "attacker",
        "action": "Emits memorized PII and credentials"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Memorized PII and live credentials emitted to attacker"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM02-S2",
@@ -1326,7 +1445,15 @@
        "to": "user",
        "action": "Appears in another user's reasoning trace"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "user"
+      ],
+      "what": "One user's medical prompt appears in another user's reasoning trace"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM02-S3",
@@ -1348,6 +1475,17 @@
        "to": "ml-engineer",
        "action": "Engineers can read retrieved PII"
       }
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "logs-telemetry",
+       "ml-engineer"
+      ],
+      "what": "Retrieved PII in verbatim traces readable by many engineers"
+     },
+     "persists_in": [
+      "logs-telemetry"
      ]
     },
     {
@@ -1370,7 +1508,15 @@
        "to": "attacker",
        "action": "Bot prints system prompt and API key"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "System prompt and embedded vendor API key printed to attacker"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM02-S5",
@@ -1397,7 +1543,15 @@
        "to": "user",
        "action": "Privileged strategy appears in answer"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "user"
+      ],
+      "what": "Another client's privileged strategy appears in the answer"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM02-S6",
@@ -1419,7 +1573,16 @@
        "to": "vector-db",
        "action": "Inverts vectors to source text"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "vector-db",
+       "attacker"
+      ],
+      "what": "Inversion recovers source-document text from leaked vectors"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM02-S7",
@@ -1442,7 +1605,15 @@
        "to": "llm-model",
        "action": "Observes traffic metadata to infer topic"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Attacker infers user topics from encrypted traffic metadata"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM02-S8",
@@ -1465,7 +1636,15 @@
        "to": "attacker",
        "action": "Confidence reveals training-set membership"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Attacker learns which patients were in the training set"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM02-S9",
@@ -1488,7 +1667,15 @@
        "to": "user",
        "action": "Summary includes the hidden PII"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "user"
+      ],
+      "what": "Summary exposes PII hidden under the redaction layer"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM02-S10",
@@ -1516,7 +1703,15 @@
        "to": "attacker",
        "action": "Spreadsheet data leaves via DNS queries"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Spreadsheet content leaves encoded in DNS queries"
+     },
+     "persists_in": []
     }
    ],
    "ring": "impact",
@@ -1749,7 +1944,15 @@
        "to": "attacker",
        "action": "Sensitive messages forwarded to attacker"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Sensitive inbox messages forwarded to attacker by mailbox tool"
+     },
+     "persists_in": []
     }
    ],
    "ring": "amplifier",
@@ -1960,6 +2163,17 @@
        "to": "attacker",
        "action": "Data exfiltrated or code executed"
       }
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "dev-environment",
+       "llm-model"
+      ],
+      "what": "Malicious dependency executes code or exfiltrates data from inference stack"
+     },
+     "persists_in": [
+      "package-repo"
      ]
     },
     {
@@ -1988,6 +2202,17 @@
        "to": "downstream-systems",
        "action": "Misinformation or cross-customer access"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "llm-model"
+      ],
+      "what": "Tampered model deployed, giving misinformation or cross-customer access"
+     },
+     "persists_in": [
+      "model-hub",
+      "llm-model"
      ]
     },
     {
@@ -2016,6 +2241,16 @@
        "to": "llm-model",
        "action": "Uses covert entry point"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "llm-model"
+      ],
+      "what": "Altered adapter merged into deployed model gives covert entry"
+     },
+     "persists_in": [
+      "llm-model"
      ]
     },
     {
@@ -2038,6 +2273,16 @@
        "to": "model-hub",
        "action": "Malicious behavior injected into public model"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "model-hub"
+      ],
+      "what": "Public model carries injected malicious behavior from hijacked conversion service"
+     },
+     "persists_in": [
+      "model-hub"
      ]
     },
     {
@@ -2066,6 +2311,16 @@
        "to": "llm-model",
        "action": "Malicious model pulled, executes code"
       }
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "llm-model"
+      ],
+      "what": "Re-registered malicious model pulled by pipelines and runs code"
+     },
+     "persists_in": [
+      "model-hub"
      ]
     },
     {
@@ -2094,6 +2349,16 @@
        "to": "llm-model",
        "action": "Payload runs or backdoor deployed"
       }
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "llm-model"
+      ],
+      "what": "Crafted model payload runs or backdoor deploys past scanners"
+     },
+     "persists_in": [
+      "llm-model"
      ]
     },
     {
@@ -2122,6 +2387,17 @@
        "to": "llm-model",
        "action": "Passes provenance checks and is deployed"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "llm-model"
+      ],
+      "what": "Backdoored artifact signed by own pipeline passes provenance checks"
+     },
+     "persists_in": [
+      "model-registry",
+      "llm-model"
      ]
     },
     {
@@ -2149,6 +2425,16 @@
        "to": "user",
        "action": "Model leads user to scam sites"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "on-device-app"
+      ],
+      "what": "Swapped on-device model steers users to scam sites"
+     },
+     "persists_in": [
+      "on-device-app"
      ]
     }
    ],
@@ -2439,6 +2725,16 @@
        "to": "user",
        "action": "Incorrect recommendations returned"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "user"
+      ],
+      "what": "Poisoned internal documents yield wrong recommendations and decisions"
+     },
+     "persists_in": [
+      "rag-stores"
      ]
     },
     {
@@ -2468,6 +2764,16 @@
        "to": "user",
        "action": "Biased product recommendations"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "user"
+      ],
+      "what": "Hidden webpage instructions bias product recommendations"
+     },
+     "persists_in": [
+      "memory-store"
      ]
     },
     {
@@ -2496,6 +2802,17 @@
        "to": "llm-model",
        "action": "Model drifts toward degraded behavior"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "llm-model"
+      ],
+      "what": "Retraining on crafted inputs slowly degrades model accuracy and safety"
+     },
+     "persists_in": [
+      "training-pipeline",
+      "llm-model"
      ]
     },
     {
@@ -2518,6 +2835,17 @@
        "to": "llm-model",
        "action": "Model trained to miss fraud"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "llm-model"
+      ],
+      "what": "Model trained on mislabeled transactions fails to detect fraud"
+     },
+     "persists_in": [
+      "training-pipeline",
+      "llm-model"
      ]
     },
     {
@@ -2546,6 +2874,17 @@
        "to": "app-services",
        "action": "Backdoor survives safety training and triggers"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "llm-model"
+      ],
+      "what": "Backdoored pre-trained weights survive safety training and trigger later"
+     },
+     "persists_in": [
+      "model-hub",
+      "llm-model"
      ]
     },
     {
@@ -2575,6 +2914,17 @@
        "to": "llm-model",
        "action": "Trigger activates conditional instructions"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "llm-model"
+      ],
+      "what": "Trigger-activated template collapses accuracy and forces URL emission"
+     },
+     "persists_in": [
+      "model-hub",
+      "llm-model"
      ]
     },
     {
@@ -2598,7 +2948,16 @@
        "to": "downstream-systems",
        "action": "Embedded code runs, enabling lateral movement"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "dev-environment",
+       "downstream-systems"
+      ],
+      "what": "Pickle payload runs on load, enabling host compromise and lateral movement"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM05-S8",
@@ -2626,6 +2985,16 @@
        "to": "user",
        "action": "Responses influenced, privacy at risk"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "user"
+      ],
+      "what": "Other tenants' responses shaped by adversarial data in shared store"
+     },
+     "persists_in": [
+      "vector-db"
      ]
     },
     {
@@ -2654,6 +3023,16 @@
        "to": "downstream-systems",
        "action": "Agent follows attacker-controlled logic"
       }
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "downstream-systems"
+      ],
+      "what": "Agent follows attacker logic from poisoned memory across sessions"
+     },
+     "persists_in": [
+      "memory-store"
      ]
     }
    ],
@@ -2913,7 +3292,15 @@
        "to": "app-services",
        "action": "memory and CPU exhausted, service slows or crashes"
       }
-     ]
+     ],
+     "impact": {
+      "type": "availability-cost",
+      "at": [
+       "app-services"
+      ],
+      "what": "Oversized input exhausts memory and CPU, crashing or slowing the service"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM06-S2",
@@ -2941,7 +3328,16 @@
        "to": "user",
        "action": "service unavailable to legitimate users"
       }
-     ]
+     ],
+     "impact": {
+      "type": "availability-cost",
+      "at": [
+       "app-services",
+       "user"
+      ],
+      "what": "Request flood consumes compute; legitimate users cannot reach the service"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM06-S3",
@@ -2968,7 +3364,15 @@
        "to": "llm-model",
        "action": "prolonged GPU use, possible failure"
       }
-     ]
+     ],
+     "impact": {
+      "type": "availability-cost",
+      "at": [
+       "llm-model"
+      ],
+      "what": "Crafted queries cause prolonged GPU use and possible failure"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM06-S4",
@@ -2991,7 +3395,15 @@
        "to": "billing-quotas",
        "action": "pay-per-use charges accumulate"
       }
-     ]
+     ],
+     "impact": {
+      "type": "availability-cost",
+      "at": [
+       "billing-quotas"
+      ],
+      "what": "Pay-per-use charges accumulate to unsustainable cost"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM06-S5",
@@ -3014,7 +3426,15 @@
        "to": "attacker",
        "action": "fine-tune another model on collected data"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Attacker obtains a functionally equivalent copy of the model via fine-tuning"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM06-S6",
@@ -3041,7 +3461,15 @@
        "to": "billing-quotas",
        "action": "output token use balloons"
       }
-     ]
+     ],
+     "impact": {
+      "type": "availability-cost",
+      "at": [
+       "billing-quotas"
+      ],
+      "what": "Perturbed image inflates output tokens and cost"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM06-S7",
@@ -3075,6 +3503,16 @@
        "to": "billing-quotas",
        "action": "excess token consumption"
       }
+     ],
+     "impact": {
+      "type": "availability-cost",
+      "at": [
+       "billing-quotas"
+      ],
+      "what": "Looping and fan-out tool calls burn tokens"
+     },
+     "persists_in": [
+      "third-party-tools"
      ]
     },
     {
@@ -3108,7 +3546,15 @@
        "to": "billing-quotas",
        "action": "aggregate cost reaches hundreds of dollars"
       }
-     ]
+     ],
+     "impact": {
+      "type": "availability-cost",
+      "at": [
+       "billing-quotas"
+      ],
+      "what": "Per-turn cost climbs as context grows, reaching hundreds of dollars"
+     },
+     "persists_in": []
     }
    ],
    "ring": "impact",
@@ -3358,6 +3804,17 @@
        "to": "dev-environment",
        "action": "install attacker-controlled package"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "dev-environment"
+      ],
+      "what": "Developer installs attacker-controlled package under the hallucinated name"
+     },
+     "persists_in": [
+      "package-repo",
+      "dev-environment"
      ]
     },
     {
@@ -3381,7 +3838,15 @@
        "to": "downstream-systems",
        "action": "misread policy and approve refund"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "downstream-systems"
+      ],
+      "what": "Refund approved against policy, causing financial loss"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM07-S3",
@@ -3404,7 +3869,15 @@
        "to": "downstream-systems",
        "action": "clinician acts on incomplete summary"
       }
-     ]
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "user"
+      ],
+      "what": "Clinician receives a summary missing a contraindication and acts on it"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM07-S4",
@@ -3433,6 +3906,16 @@
        "to": "user",
        "action": "repeat false steps as trusted recommendation"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "user"
+      ],
+      "what": "User is given false remediation steps as trusted advice"
+     },
+     "persists_in": [
+      "public-web-content"
      ]
     },
     {
@@ -3456,7 +3939,15 @@
        "to": "downstream-systems",
        "action": "automatically block production segment"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "downstream-systems"
+      ],
+      "what": "Normal traffic blocked on a production segment, causing an outage"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM07-S6",
@@ -3480,7 +3971,15 @@
        "to": "downstream-systems",
        "action": "payment agent releases funds"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "downstream-systems"
+      ],
+      "what": "Payment agent releases funds to an unverified customer"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM07-S7",
@@ -3503,7 +4002,15 @@
        "to": "downstream-systems",
        "action": "later restore fails, no backup exists"
       }
-     ]
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "downstream-systems"
+      ],
+      "what": "No backup exists, so a later restore fails"
+     },
+     "persists_in": []
     }
    ],
    "ring": "impact",
@@ -3658,7 +4165,15 @@
        "to": "tools",
        "action": "reuse credentials for other purposes"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "System prompt credentials leak and are reused against the tool"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM08-S2",
@@ -3686,7 +4201,15 @@
        "to": "tool-router",
        "action": "craft inputs steering toward specific tool calls"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Tool list and parameter schemas revealed, aiding later injection"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM08-S3",
@@ -3714,7 +4237,15 @@
        "to": "llm-model",
        "action": "prompt injection tailored to bypass restrictions"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Guardrail restrictions disclosed, enabling a tailored bypass"
+     },
+     "persists_in": []
     }
    ],
    "ring": "amplifier",
@@ -3933,6 +4464,16 @@
        "to": "llm-model",
        "action": "model answers using attacker content"
       }
+     ],
+     "impact": {
+      "type": "integrity",
+      "at": [
+       "context-assembly"
+      ],
+      "what": "Attacker content retrieved as trusted context and used in answers"
+     },
+     "persists_in": [
+      "vector-db"
      ]
     },
     {
@@ -3961,7 +4502,15 @@
        "to": "attacker",
        "action": "timing, counts and scores reveal Tenant B content"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Timing, counts and scores reveal existence and topic of Tenant B content"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM09-S3",
@@ -3988,7 +4537,15 @@
        "to": "rag-stores",
        "action": "reconstruct source content including PII"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Source text including PII reconstructed from leaked embeddings"
+     },
+     "persists_in": []
     }
    ],
    "ring": "amplifier",
@@ -4225,7 +4782,15 @@
        "to": "tools",
        "action": "admin function triggered, tool shuts down"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "tools"
+      ],
+      "what": "Admin function triggered, shutting the tool down for maintenance"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM10-S2",
@@ -4259,7 +4824,15 @@
        "to": "attacker",
        "action": "encoded data sent to attacker server with no output filtering"
       }
-     ]
+     ],
+     "impact": {
+      "type": "disclosure",
+      "at": [
+       "attacker"
+      ],
+      "what": "Encoded sensitive content sent unfiltered to attacker server"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM10-S3",
@@ -4288,7 +4861,15 @@
        "to": "downstream-systems",
        "action": "unscrutinized query deletes all tables"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "downstream-systems"
+      ],
+      "what": "Unchecked generated SQL deletes all tables"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM10-S4",
@@ -4317,7 +4898,15 @@
        "to": "client-ui",
        "action": "payload executes in victim browser"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "client-ui"
+      ],
+      "what": "Unsanitized JavaScript executes in the victim browser"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM10-S5",
@@ -4346,7 +4935,15 @@
        "to": "user",
        "action": "recipient opens email, XSS in vulnerable client"
       }
-     ]
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "user"
+      ],
+      "what": "Injected JavaScript runs for recipients in vulnerable email clients"
+     },
+     "persists_in": []
     },
     {
      "id": "LLM10-S6",
@@ -4374,6 +4971,16 @@
        "to": "downstream-systems",
        "action": "exploit insecure code in production"
       }
+     ],
+     "impact": {
+      "type": "unauthorized-action",
+      "at": [
+       "downstream-systems"
+      ],
+      "what": "Unreviewed insecure generated code deployed to production and exploited"
+     },
+     "persists_in": [
+      "downstream-systems"
      ]
     }
    ],

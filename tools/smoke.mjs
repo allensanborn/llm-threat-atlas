@@ -8,11 +8,11 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
 const errors = []
 page.on('console', m => m.type() === 'error' && errors.push(m.text()))
 page.on('pageerror', e => errors.push(String(e)))
-await page.goto(URL + '#LLM01/diagram', { waitUntil: 'networkidle' })
+await page.goto(URL + '#LLM01/spread', { waitUntil: 'networkidle' })
 await page.waitForTimeout(2500)
-if (SHOTS) await page.screenshot({ path: `${SHOTS}/llm01-diagram.png` })
+if (SHOTS) await page.screenshot({ path: `${SHOTS}/llm01-spread.png` })
 const fails = []
-for (const tab of ['Attack scenarios', 'Mitigations', 'Examples', 'Frameworks']) {
+for (const tab of ['Attack scenarios', 'Defenses', 'Examples', 'Frameworks']) {
   await page.getByRole('tab', { name: tab }).click()
   const cards = await page.locator('.tabbody .card, .tabbody .fw').count()
   if (!cards) fails.push(`LLM01 ${tab}: empty`)

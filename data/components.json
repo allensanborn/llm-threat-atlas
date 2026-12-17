@@ -5,216 +5,249 @@
    "id": "user",
    "name": "User",
    "kind": "person",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Uses the application and acts on what it says"
   },
   {
    "id": "attacker",
    "name": "Malicious actor",
    "kind": "person",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Crafts inputs, content or artifacts to subvert the system"
   },
   {
    "id": "ml-engineer",
    "name": "ML Engineer",
    "kind": "person",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Prepares fine-tuning data and trains models"
   },
   {
    "id": "data-scientist",
    "name": "Data Scientist",
    "kind": "person",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Collects, cleans and labels training datasets"
   },
   {
    "id": "external-data-sources",
    "name": "External data sources (training / grounding)",
    "kind": "external",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Third-party datasets used for training, fine-tuning or grounding"
   },
   {
    "id": "model-hub",
    "name": "Model hub (e.g. Hugging Face)",
    "kind": "external",
-   "source": "fig3"
+   "source": "fig3",
+   "description": "Public model registry such as Hugging Face"
   },
   {
    "id": "model-supplier",
    "name": "Model / adapter supplier (LoRA, fine-tunes)",
    "kind": "external",
-   "source": "fig3"
+   "source": "fig3",
+   "description": "Vendor that supplies fine-tunes or LoRA adapters"
   },
   {
    "id": "package-repo",
    "name": "Package repository",
    "kind": "external",
-   "source": "fig3"
+   "source": "fig3",
+   "description": "Public package index (PyPI, npm) for libraries and tools"
   },
   {
    "id": "container-registry",
    "name": "Container image repository",
    "kind": "external",
-   "source": "fig3"
+   "source": "fig3",
+   "description": "Public container image registry"
   },
   {
    "id": "model-provider-api",
    "name": "Hosted model provider API",
    "kind": "external",
-   "source": "added"
+   "source": "added",
+   "description": "Hosted model endpoint the app calls instead of self-hosting"
   },
   {
    "id": "other-agents",
    "name": "Other agents (peer / sub-agents)",
    "kind": "external",
-   "source": "added"
+   "source": "added",
+   "description": "Peer or sub-agents this agent delegates to or receives messages from"
   },
   {
    "id": "client-ui",
    "name": "Client / rendering surface (chat UI, IDE, terminal)",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Chat UI, IDE extension or terminal that renders model output"
   },
   {
    "id": "app-services",
    "name": "Application services",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Core application: sessions, prompts, routing, business logic"
   },
   {
    "id": "agent-runtime",
    "name": "LLM automation (agent runtime / orchestrator)",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Orchestrates the model loop: builds context, picks tools, iterates"
   },
   {
    "id": "context-assembly",
    "name": "Context assembly (system prompt, history, retrieved text, hidden context)",
    "kind": "component",
    "parent": "agent-runtime",
-   "source": "added"
+   "source": "added",
+   "description": "Builds the prompt from system prompt, history, retrieved text and hidden context"
   },
   {
    "id": "tool-router",
    "name": "Tool selection and invocation (incl. MCP clients)",
    "kind": "component",
    "parent": "agent-runtime",
-   "source": "added"
+   "source": "added",
+   "description": "Turns model output into tool and MCP calls"
   },
   {
    "id": "output-handler",
    "name": "Output handling (parsing, encoding, rendering of model output)",
    "kind": "component",
    "parent": "app-services",
-   "source": "added"
+   "source": "added",
+   "description": "Parses, encodes and renders model output for downstream use"
   },
   {
    "id": "guardrails",
    "name": "Guardrail service (input and output filters, guard models)",
    "kind": "container",
    "source": "added",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Screens inputs and outputs with filters and guard models"
   },
   {
    "id": "llm-model",
    "name": "LLM inference service (vLLM, OpenLLM, or a hosted endpoint)",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Runs inference for the app (vLLM, OpenLLM or a hosted endpoint)"
   },
   {
    "id": "memory-store",
    "name": "Persistent agent memory",
    "kind": "container",
    "source": "added",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Keeps agent memory across sessions"
   },
   {
    "id": "vector-db",
    "name": "Vector DB",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Stores embeddings and answers similarity queries"
   },
   {
    "id": "rag-stores",
    "name": "RAG private data stores (embeddings, databases, documents)",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Private documents and databases behind retrieval"
   },
   {
    "id": "tools",
    "name": "Owned tools and server-side functions",
    "kind": "container",
    "source": "fig4",
-   "system": "llm-app"
+   "system": "llm-app",
+   "description": "Server-side functions the team writes and owns"
   },
   {
    "id": "downstream-systems",
    "name": "Downstream systems (databases, shell, email, cloud, CI/CD, production)",
    "kind": "external",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Databases, shells, mail, cloud and CI/CD the agent's tools act on"
   },
   {
    "id": "training-pipeline",
    "name": "Training and fine-tuning data and pipeline",
    "kind": "container",
    "source": "fig4",
-   "system": "ml-platform"
+   "system": "ml-platform",
+   "description": "Training and fine-tuning data plus the jobs that use it"
   },
   {
    "id": "model-registry",
    "name": "Internal model / artifact registry and build pipeline",
    "kind": "container",
    "source": "fig3",
-   "system": "ml-platform"
+   "system": "ml-platform",
+   "description": "Internal store of model artifacts and the build that produces them"
   },
   {
    "id": "dev-environment",
    "name": "Developer environment",
    "kind": "container",
    "source": "fig3",
-   "system": "ml-platform"
+   "system": "ml-platform",
+   "description": "Where engineers pull packages, images and models and deploy them"
   },
   {
    "id": "on-device-app",
    "name": "On-device LLM app and model",
    "kind": "container",
    "source": "fig3",
-   "system": "device-app"
+   "system": "device-app",
+   "description": "App that ships and runs its own model on user devices"
   },
   {
    "id": "logs-telemetry",
    "name": "Observability platform (logs, traces, telemetry)",
    "kind": "external",
-   "source": "added"
+   "source": "added",
+   "description": "Shared logging, tracing and telemetry platform"
   },
   {
    "id": "billing-quotas",
    "name": "Rate limits, quotas, billing",
    "kind": "component",
    "parent": "app-services",
-   "source": "added"
+   "source": "added",
+   "description": "Rate limits, quotas and spend caps"
   },
   {
    "id": "public-web-content",
    "name": "Public web content (pages, documents, forums, media)",
    "kind": "external",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "Pages, documents, forums and media the app can fetch or be shown"
   },
   {
    "id": "trusted-surfaces",
    "name": "Trusted internal surfaces (tickets, issues, mail, docs)",
    "kind": "external",
-   "source": "added"
+   "source": "added",
+   "description": "Internal tickets, issues, mail and docs the agent reads with the user's access"
   },
   {
    "id": "third-party-tools",
    "name": "Third-party MCP servers, plugins and APIs",
    "kind": "external",
-   "source": "fig4"
+   "source": "fig4",
+   "description": "MCP servers, plugins and APIs run by someone else"
   }
  ],
  "relations": [

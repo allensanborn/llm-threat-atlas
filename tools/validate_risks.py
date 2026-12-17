@@ -12,6 +12,7 @@ PAGES = {"LLM01": (10, 17), "LLM02": (18, 22), "LLM03": (23, 26), "LLM04": (27, 
          "LLM06": (38, 42), "LLM07": (43, 45), "LLM08": (46, 49), "LLM09": (50, 54), "LLM10": (55, 57)}
 EFFECTS = {"reduce-likelihood", "bound-impact", "detect", "govern"}
 BASIS = {"stated", "inferred"}
+IMPACTS = {"disclosure", "integrity", "unauthorized-action", "availability-cost"}
 LIMITS = {"description": 50, "summary": 45, "note": 30, "action": 15}
 
 
@@ -82,6 +83,25 @@ def check(vocab, risks):
                             if st.get(end) not in vocab:
                                 errs.append(f"{path}.path[{j}]: unknown {end} {st.get(end)!r}")
                         words(f"{path}.path[{j}]", st.get("action"), "action")
+                    # impact must land on the scenario's own path: no affected element without a path to it
+                    on_path = {e for st in path_steps for e in (st.get("from"), st.get("to"))}
+                    imp = it.get("impact")
+                    if not isinstance(imp, dict):
+                        errs.append(f"{path}: missing impact {{type, at, what}}")
+                    else:
+                        if imp.get("type") not in IMPACTS:
+                            errs.append(f"{path}: impact.type {imp.get('type')!r} not in {sorted(IMPACTS)}")
+                        at = imp.get("at")
+                        if not isinstance(at, list) or not at:
+                            errs.append(f"{path}: impact.at must be a non-empty list")
+                        else:
+                            errs += [f"{path}: impact.at {e!r} is not on the scenario path" for e in at if e not in on_path]
+                        words(f"{path}.impact", imp.get("what"), "action")
+                    pers = it.get("persists_in")
+                    if not isinstance(pers, list):
+                        errs.append(f"{path}: persists_in must be a list (empty if nothing keeps poisoned state)")
+                    else:
+                        errs += [f"{path}: persists_in {e!r} is not on the scenario path" for e in pers if e not in on_path]
                     a = it.get("anatomy")
                     if a is not None and not (isinstance(a, dict) and set(a) <= {"surface", "propagation", "encoding"}):
                         errs.append(f"{path}: anatomy must be null or {{surface, propagation, encoding}}")

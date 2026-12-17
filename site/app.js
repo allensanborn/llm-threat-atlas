@@ -55,14 +55,42 @@ function moveText(r) {
 }
 
 const tabs = [
-  ['diagram', 'Where it lands'],
+  ['spread', 'How it spreads'],
   ['scenarios', 'Attack scenarios'],
-  ['mitigations', 'Mitigations'],
+  ['defenses', 'Defenses'],
   ['examples', 'Examples'],
   ['frameworks', 'Frameworks'],
 ]
+const IMPACT = { disclosure: 'Data leaks', integrity: 'Wrong or poisoned', 'unauthorized-action': 'Unauthorized action', 'availability-cost': 'Outage or cost' }
+const ROLE = { entry: 'Entry', carrier: 'Carrier', impact: 'Impact', persists: 'Stays infected' }
 
-function select(id, tab = 'diagram') {
+const walk = (r, n) => h('a', { class: 'pg', href: `c4/#/view/${r.risk.toLowerCase()}_${n.toLowerCase()}/`, title: `Step through scenario ${n}` }, n)
+
+// Per element: which roles it plays in this risk's scenarios, and what happens to it there.
+function spreadTable(r) {
+  const rows = {}
+  const row = id => (rows[id] ??= { roles: new Set(), ids: new Set(), what: [] })
+  for (const s of r.scenarios) {
+    const p = s.path.filter(st => st.from !== st.to)
+    if (!p.length) continue
+    const n = s.id.split('-')[1]
+    const entry = p[0].from === 'attacker' ? p[0].to : p[0].from
+    row(entry).roles.add('entry'); row(entry).ids.add(n)
+    for (const st of p) {
+      if (st.to === 'attacker') continue
+      const x = row(st.to); x.ids.add(n); x.what.push([n, st.action])
+      if (st.from !== 'attacker') row(st.from).ids.add(n)
+    }
+    for (const id of s.impact.at) { const x = row(id); x.roles.add('impact'); x.ids.add(n); x.what.push([n, `harm: ${s.impact.what}`]) }
+    for (const id of s.persists_in) row(id).roles.add('persists')
+  }
+  delete rows.attacker
+  for (const x of Object.values(rows)) if (!x.roles.size || ![...x.roles].some(k => k !== 'persists')) x.roles.add('carrier')
+  const rank = x => (x.roles.has('entry') ? 0 : x.roles.has('impact') ? 2 : 1)
+  return Object.entries(rows).sort((a, b) => rank(a[1]) - rank(b[1]))
+}
+
+function select(id, tab = 'spread') {
   for (const b of document.querySelectorAll('.chip')) b.setAttribute('aria-pressed', String(b.dataset.risk === id))
   history.replaceState(null, '', `#${id}/${tab}`)
   const r = risk[id]
@@ -82,24 +110,39 @@ function select(id, tab = 'diagram') {
 }
 
 const render = {
-  diagram: r => [
-    h('p', { class: 'hint' }, 'Figure 4 places this risk at ', r.placed_at.map(elName).join(', '),
-      ' (red). Grey boxes are the other elements its examples, mitigations and scenarios name. Click a box for detail.'),
+  spread: r => [
+    h('ul', { class: 'legend' },
+      h('li', { class: 'role entry' }, 'Entry: where attacker input gets in'),
+      h('li', { class: 'role carrier' }, 'Carrier: passes it on'),
+      h('li', { class: 'role impact' }, 'Impact: where harm lands'),
+      h('li', { class: 'role persists' }, 'Stays infected: keeps poisoned state for later sessions')),
+    h('p', { class: 'hint' }, 'Only elements on an attack path are drawn. Red dashed arrows are attack steps, labelled with scenario numbers. Figure 4 places this risk at ', r.placed_at.map(elName).join(', '), '.'),
     h('likec4-view', { 'view-id': r.risk.toLowerCase(), browser: 'true' }),
     h('p', {}, h('a', { href: `c4/#/view/${r.risk.toLowerCase()}/` }, 'Open in the diagram app →')),
+    h('table', { class: 'spread' },
+      h('thead', {}, h('tr', {}, h('th', {}, 'Element'), h('th', {}, 'Role'), h('th', {}, 'What happens there (scenario: step)'))),
+      h('tbody', {}, spreadTable(r).map(([id, x]) => h('tr', {},
+        h('td', {}, elName(id)),
+        h('td', {}, [...x.roles].map(k => h('span', { class: `role ${k}` }, ROLE[k]))),
+        h('td', {}, x.what.length
+          ? h('ul', {}, x.what.map(([n, t]) => h('li', {}, walk(r, n), ' ', t)))
+          : [...x.ids].map(n => walk(r, n)).concat(x.roles.has('entry') ? ' attacker input enters here' : ' starts a step from here')))))),
   ],
   scenarios: r => r.scenarios.map(s => h('article', { class: 'card' },
     h('h3', {}, `${s.id.split('-')[1]} · ${s.title} `, page(s.page)),
+    h('p', {}, h('span', { class: `impact ${s.impact.type}` }, IMPACT[s.impact.type]), ' at ', s.impact.at.map(elName).join(', '), ': ', s.impact.what),
+    s.persists_in.length ? h('p', { class: 'where' }, 'Stays infected in: ', s.persists_in.map(elName).join(', ')) : null,
     h('p', {}, s.summary),
     s.anatomy ? h('dl', { class: 'anatomy' },
       ['surface', 'propagation', 'encoding'].flatMap(k => [h('dt', {}, k), h('dd', {}, s.anatomy[k])])) : null,
     h('ol', { class: 'path' }, s.path.map(st => h('li', {}, h('b', {}, elName(st.from)), ' → ', h('b', {}, elName(st.to)), ': ', st.action))),
     h('p', {}, h('a', { href: `c4/#/view/${r.risk.toLowerCase()}_${s.id.split('-')[1].toLowerCase()}/` }, 'Walk through this path →')))),
-  mitigations: r => {
+  defenses: r => {
     const order = ['bound-impact', 'reduce-likelihood', 'detect', 'govern']
     const label = { 'bound-impact': 'Bounds the damage', 'reduce-likelihood': 'Lowers the odds', detect: 'Detects', govern: 'Governs' }
     return [
-      h('p', { class: 'hint' }, 'Grouped by what each control does. "stated" means the document says so; "inferred" is this site\'s reading.'),
+      h('p', { class: 'hint' }, 'Where this risk\'s mitigations are enforced. Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Below, grouped the same way; "stated" means the document says so, "inferred" is this site\'s reading.'),
+      h('likec4-view', { 'view-id': `${r.risk.toLowerCase()}_defenses`, browser: 'true' }),
       ...order.filter(k => r.mitigations.some(m => m.effect === k)).map(k => h('section', {},
         h('h3', {}, label[k]),
         r.mitigations.filter(m => m.effect === k).map(m => h('article', { class: 'card' },
@@ -139,4 +182,4 @@ document.getElementById('lookup-q').addEventListener('input', e => {
 
 rings()
 const [id, tab] = location.hash.slice(1).split('/')
-if (risk[id]) select(id, render[tab] ? tab : 'diagram')
+if (risk[id]) select(id, render[tab] ? tab : 'spread')
