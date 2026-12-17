@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Threat Atlas: OWASP Top 10 for LLM Applications 2026</title>
+  <link rel="icon" href="c4/favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="c4/likec4-views.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>LLM Threat Atlas</h1>
+      <p class="sub">An unofficial explorer for the <a href="source/owasp-top-10-llm-applications-2026.pdf">OWASP Top 10 for LLM Applications 2026</a>. Pick a risk to see where it lands in a typical LLM application, how it is attacked, and what limits it.</p>
+    </div>
+    <nav aria-label="Architecture views">
+      <a href="c4/#/view/index/">System context</a>
+      <a href="c4/#/view/containers/">Containers</a>
+      <a href="c4/#/view/agentRuntime/">Agent components</a>
+      <a href="c4/#/view/supplyChain/">Supply chain</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="bullseye" aria-labelledby="bullseye-h">
+      <h2 id="bullseye-h">Attack flows inward. Defense pushes outward.</h2>
+      <div id="rings"></div>
+      <p class="caption">After Figure 2 of the document (<a href="source/owasp-top-10-llm-applications-2026.pdf#page=9">p9</a>). Dashed chips sit in more than one layer.</p>
+      <form class="lookup" id="lookup" role="search">
+        <label for="lookup-q">Framework lookup</label>
+        <input id="lookup-q" type="search" placeholder="AML.TA0004, ASI02, CWE-1427, GOVERN 6…" autocomplete="off">
+      </form>
+      <div id="lookup-out" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="panel" aria-live="polite">
+      <p class="empty">Choose a risk on the left.</p>
+    </section>
+  </main>
+
+  <footer>
+    Content derived from the OWASP Top 10 for LLM Applications 2026 by the OWASP GenAI Security Project, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. This site is not affiliated with or endorsed by OWASP. Summaries are paraphrases; the PDF is the authority.
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

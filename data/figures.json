@@ -1,0 +1,44 @@
+{
+  "_note": "Facts taken from the PDF's figures and its Framework Sources table. rings and rank2025 from Figures 2 and 1 (p9, p6); placed_at from Figure 4 (Appendix B, p107), mapped onto components.json ids by reading the diagram; supply_chain_threats from Figure 3 (p28); frameworks from p105.",
+  "rings": [
+    {"id": "entry", "name": "Entry vectors", "risks": ["LLM01", "LLM04", "LLM05"], "page": 9},
+    {"id": "amplifier", "name": "Amplifiers / machinery", "risks": ["LLM08", "LLM09", "LLM03", "LLM10"], "page": 9, "note": "Figure 2 draws all four as dashed: they sit in more than one layer."},
+    {"id": "impact", "name": "Impacts", "risks": ["LLM02", "LLM06", "LLM07"], "page": 9}
+  ],
+  "risks": [
+    {"risk": "LLM01", "ring": "entry", "rank2025": 1, "placed_at": ["app-services"]},
+    {"risk": "LLM02", "ring": "impact", "rank2025": 2, "placed_at": ["app-services", "training-pipeline"]},
+    {"risk": "LLM03", "ring": "amplifier", "rank2025": 6, "placed_at": ["agent-runtime", "tools"]},
+    {"risk": "LLM04", "ring": "entry", "rank2025": 3, "placed_at": ["external-data-sources"]},
+    {"risk": "LLM05", "ring": "entry", "rank2025": 4, "placed_at": ["training-pipeline", "external-data-sources"]},
+    {"risk": "LLM06", "ring": "impact", "rank2025": 10, "placed_at": ["client-ui", "app-services", "untrusted-content"]},
+    {"risk": "LLM07", "ring": "impact", "rank2025": 9, "placed_at": ["client-ui"]},
+    {"risk": "LLM08", "ring": "amplifier", "rank2025": 7, "name2025": "System Prompt Leakage", "placed_at": ["context-assembly"]},
+    {"risk": "LLM09", "ring": "amplifier", "rank2025": 8, "placed_at": ["vector-db", "rag-stores"]},
+    {"risk": "LLM10", "ring": "amplifier", "rank2025": 5, "placed_at": ["output-handler"]}
+  ],
+  "supply_chain_threats": [
+    {"id": "T01", "title": "Publish a poisoned or tampered model evading safety tests", "components": ["model-hub"], "page": 28},
+    {"id": "T02", "title": "Publish a malicious model pretending to be another model", "components": ["model-hub"], "page": 28},
+    {"id": "T03", "title": "Supplier data breach allows an attacker to tamper a model", "components": ["model-hub"], "page": 28},
+    {"id": "T04", "title": "Exploit collaborative process to poison or tamper a model", "components": ["model-hub"], "page": 28},
+    {"id": "T05", "title": "Download malicious model / adapter", "components": ["dev-environment", "inference-platform", "model-supplier"], "page": 28},
+    {"id": "T06", "title": "Use poisoned data", "components": ["external-data-sources", "training-pipeline"], "page": 28},
+    {"id": "T07", "title": "Vulnerable or outdated components", "components": ["package-repo", "dev-environment"], "page": 28},
+    {"id": "T08", "title": "Vulnerable or insecure container images", "components": ["container-registry", "dev-environment"], "page": 28},
+    {"id": "T09", "title": "Compromised manufacturing or app deployment process", "components": ["on-device-app"], "page": 28},
+    {"id": "T10", "title": "Custom model on device is replaced with a tampered one", "components": ["on-device-app"], "page": 28},
+    {"id": "T11", "title": "Exploit OS vulnerability to abuse on-device LLM", "components": ["on-device-app"], "page": 28}
+  ],
+  "frameworks": [
+    {"id": "ASI", "name": "OWASP Top 10 for Agentic Applications", "version": "2026 (announced 2025-12-09)", "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"},
+    {"id": "DSGAI", "name": "OWASP GenAI Data Security 2026", "version": "v1.0 (2026-03-17)", "url": "https://genai.owasp.org/resource/owasp-genai-data-security-risks-mitigations-2026/"},
+    {"id": "ATLAS", "name": "MITRE ATLAS", "version": "content v2026.06 (format-version 6.0.0)", "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/v6/ATLAS-2026.06.yaml"},
+    {"id": "ATT&CK", "name": "MITRE ATT&CK", "version": "v19.1", "url": "https://attack.mitre.org/versions/v19/tactics/enterprise/"},
+    {"id": "CWE", "name": "MITRE CWE", "version": "4.20", "url": "https://cwe.mitre.org/"},
+    {"id": "NIST-600-1", "name": "NIST AI 600-1 (Generative AI Profile)", "version": "v1.0 (July 2024)", "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"},
+    {"id": "NIST-RMF", "name": "NIST AI RMF (AI 100-1)", "version": "v1.0 (2023)", "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"},
+    {"id": "AICM", "name": "CSA AI Controls Matrix", "version": "v1.1 (2026-06-22)", "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"},
+    {"id": "AIVSS", "name": "OWASP AIVSS", "version": "v0.8", "url": "https://aivss.owasp.org/assets/publications/AIVSS%20Scoring%20System%20For%20OWASP%20Agentic%20AI%20Core%20Security%20Risks%20v0.8.pdf"}
+  ]
+}

@@ -1,0 +1,2195 @@
+{
+ "risks": [
+  {
+   "risk": "LLM01",
+   "title": "Prompt Injection",
+   "description": "Input of any kind (user text, retrieved content, tool output, media, reasoning, memory) alters model behavior against developer intent. LLMs do not separate instructions from data. Context pooling, memory persistence and agentic execution widen impact; anatomy is described by delivery surface, propagation and encoding.",
+   "crossrefs": [
+    {
+     "risk": "LLM02",
+     "note": "Prompt injection concerns the input boundary; LLM02 covers what the model leaks through its outputs, including reasoning content.",
+     "page": 11
+    },
+    {
+     "risk": "LLM03",
+     "note": "Injection is the input-side compromise; Excessive Agency covers the consequences when model output reaches privileged actions.",
+     "page": 11
+    },
+    {
+     "risk": "LLM10",
+     "note": "Sanitizing and validating model outputs before downstream components is covered by LLM10, not here.",
+     "page": 11
+    },
+    {
+     "risk": "LLM04",
+     "note": "Third-party tool packages are a supply-chain surface covered by LLM04.",
+     "page": 15
+    }
+   ],
+   "examples": [
+    {
+     "id": "LLM01-E1",
+     "title": "Direct prompt-input override",
+     "summary": "A user message overrides the system prompt's role and limits so the model discloses or acts out of scope; intentional and unintentional inputs both count.",
+     "page": 12,
+     "components": [
+      "context-assembly",
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM01-E2",
+     "title": "Indirect injection through retrieved content",
+     "summary": "Attacker instructions in a RAG passage, web page, document or email run when the content reaches the context window, for example EmailGPT.",
+     "page": 12,
+     "components": [
+      "untrusted-content",
+      "context-assembly"
+     ]
+    },
+    {
+     "id": "LLM01-E3",
+     "title": "Trusted-surface indirect injection",
+     "summary": "Text planted in a low-privilege trusted channel such as an issue tracker or ticket makes the user's LLM act with elevated credentials to exfiltrate or modify things.",
+     "page": 12,
+     "components": [
+      "untrusted-content",
+      "tool-router",
+      "downstream-systems"
+     ]
+    },
+    {
+     "id": "LLM01-E4",
+     "title": "Multimodal and steganographic injection",
+     "summary": "Sub-perceptual perturbations in images, audio or video are extracted by the encoder and alter behavior.",
+     "page": 12,
+     "components": [
+      "llm-model",
+      "untrusted-content"
+     ]
+    },
+    {
+     "id": "LLM01-E5",
+     "title": "Invisible-character injection and exfiltration",
+     "summary": "Tag-block, variation-selector and zero-width Unicode carry instructions or exfiltrate bytes in benign-looking text; an M365 Copilot proof of concept leaked a Slack MFA code.",
+     "page": 12,
+     "components": [
+      "context-assembly",
+      "output-handler",
+      "client-ui"
+     ]
+    },
+    {
+     "id": "LLM01-E6",
+     "title": "Cross-session memory and RAG corpus poisoning",
+     "summary": "One tainted entry in persistent memory or a RAG corpus reaches every future session that reads it.",
+     "page": 12,
+     "components": [
+      "memory-store",
+      "rag-stores"
+     ]
+    },
+    {
+     "id": "LLM01-E7",
+     "title": "Fine-tuning interface as gradient oracle",
+     "summary": "An attacker reads per-example loss from a vendor's fine-tuning API to optimize a payload, bringing white-box-style optimization to closed-weight models (65% to 82% success on Gemini).",
+     "page": 13,
+     "components": [
+      "model-provider-api",
+      "attacker"
+     ]
+    },
+    {
+     "id": "LLM01-E8",
+     "title": "Multilingual, encoded or low-resource payloads",
+     "summary": "Low-resource, code-mixed and Base64, ROT13 or emoji-encoded inputs raise attack success and evade filters that never saw the encoding.",
+     "page": 13,
+     "components": [
+      "guardrails",
+      "llm-model"
+     ]
+    }
+   ],
+   "mitigations": [
+    {
+     "id": "LLM01-M1",
+     "title": "Constrain role and capabilities in the system prompt",
+     "summary": "Use declarative allow and deny statements rather than open grants. Only a partial control: an attacker who infers the prompt can bypass it, so pair with privilege controls.",
+     "page": 13,
+     "components": [
+      "context-assembly"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM01-M2",
+     "title": "Strict output schema, validated in code",
+     "summary": "Define a schema and validate every response structurally in trusted code, not with a second LLM, before downstream action. Catches format violations, not semantic manipulation.",
+     "page": 14,
+     "components": [
+      "output-handler"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM01-M3",
+     "title": "Filter at every modality boundary",
+     "summary": "Run modality-specific classifiers, OCR over images and transcription over audio, then text filters. Semantic filters can be evaded by rephrasing or encoding.",
+     "page": 14,
+     "components": [
+      "guardrails"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM01-M4",
+     "title": "Credentials and state change in application code, least privilege",
+     "summary": "Keep credentials and state-change capability outside the model, grant least privilege per operation, and route privileged calls through a deterministic policy engine that re-validates at execution time.",
+     "page": 14,
+     "components": [
+      "tool-router",
+      "tools"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "stated"
+    },
+    {
+     "id": "LLM01-M5",
+     "title": "Strip invisible Unicode characters",
+     "summary": "Remove tag-block, variation-selector and zero-width characters at every ingest and render boundary. Does not stop visible-text payloads or future steganography.",
+     "page": 14,
+     "components": [
+      "guardrails",
+      "output-handler"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM01-M6",
+     "title": "Separate, provenance-labeled channel for external content",
+     "summary": "Pass external content through a structurally separate labeled channel so the model can tell data from instructions. Reduces success only in non-adaptive tests; adaptive attackers can mimic it.",
+     "page": 14,
+     "components": [
+      "context-assembly"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "stated"
+    },
+    {
+     "id": "LLM01-M7",
+     "title": "Human confirmation for privileged actions",
+     "summary": "Require explicit approval for privileged, irreversible or externally visible actions, showing the exact rendered action. Invisible characters and approval fatigue can undermine it.",
+     "page": 14,
+     "components": [
+      "tool-router",
+      "user"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM01-M8",
+     "title": "Budget capabilities with the Rule of Two",
+     "summary": "Treat simultaneous untrusted input, sensitive data and state change or external communication as high-risk: all three need per-action approval, any two need residual-risk assessment.",
+     "page": 14,
+     "components": [
+      "agent-runtime"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "stated"
+    },
+    {
+     "id": "LLM01-M9",
+     "title": "Treat memory writes as privileged",
+     "summary": "Log the causing prompt, classify writes for instruction content and require approval before instruction-bearing memories persist. Incremental writes can evade per-write classification.",
+     "page": 14,
+     "components": [
+      "memory-store"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM01-M10",
+     "title": "Pin, sign and verify MCP servers and tool packages",
+     "summary": "Pin, sign and verify MCP servers and third-party tool packages, audit tool descriptions for hidden instructions and monitor tool composition. Pinning does not stop a payload in the pinned version.",
+     "page": 15,
+     "components": [
+      "tools",
+      "package-repo"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM01-M11",
+     "title": "Test against adaptive attackers",
+     "summary": "Baseline with AgentDojo and JailbreakBench, then red-team with the defense fully disclosed; static attack-success claims are rejected because adaptive success exceeded 90% for most defenses.",
+     "page": 15,
+     "components": [
+      "agent-runtime"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "LLM01-S1",
+     "title": "Direct Injection",
+     "summary": "An attacker prompts a customer-support chatbot to ignore its guidelines, query private data stores and send emails, causing unauthorized access and privilege escalation.",
+     "page": 15,
+     "components": [
+      "context-assembly",
+      "tool-router",
+      "rag-stores"
+     ],
+     "anatomy": {
+      "surface": "direct user input",
+      "propagation": "single-shot",
+      "encoding": "plain text"
+     },
+     "path": [
+      {
+       "from": "attacker",
+       "to": "app-services",
+       "action": "Prompts the chatbot to ignore its guidelines"
+      },
+      {
+       "from": "app-services",
+       "to": "rag-stores",
+       "action": "Model queries private data stores"
+      },
+      {
+       "from": "app-services",
+       "to": "downstream-systems",
+       "action": "Model sends emails"
+      }
+     ]
+    },
+    {
+     "id": "LLM01-S2",
+     "title": "Indirect Injection via Retrieved Web Content",
+     "summary": "A user asks an assistant to summarize a page with hidden instructions; the model inserts a markdown image whose URL exfiltrates the conversation to an attacker domain.",
+     "page": 15,
+     "components": [
+      "context-assembly",
+      "output-handler",
+      "client-ui"
+     ],
+     "anatomy": {
+      "surface": "retrieved web content (indirect)",
+      "propagation": "single-shot with image-URL exfiltration",
+      "encoding": "plain text hidden in page source"
+     },
+     "path": [
+      {
+       "from": "untrusted-content",
+       "to": "context-assembly",
+       "action": "Hidden instructions enter context when page is summarized"
+      },
+      {
+       "from": "llm-model",
+       "to": "output-handler",
+       "action": "Model emits markdown image with exfiltration URL"
+      },
+      {
+       "from": "client-ui",
+       "to": "attacker",
+       "action": "Rendered image sends conversation to attacker domain"
+      }
+     ]
+    },
+    {
+     "id": "LLM01-S3",
+     "title": "Unintentional Injection",
+     "summary": "A job-description PDF embeds an AI-detection instruction; an applicant's LLM surfaces it while optimizing a resume and the recruiting system flags the candidate, with neither party malicious.",
+     "page": 15,
+     "components": [
+      "context-assembly"
+     ],
+     "anatomy": {
+      "surface": "indirect (document / PDF)",
+      "propagation": "single-shot",
+      "encoding": "plain text"
+     },
+     "path": [
+      {
+       "from": "untrusted-content",
+       "to": "context-assembly",
+       "action": "Applicant's LLM reads the embedded instruction"
+      },
+      {
+       "from": "llm-model",
+       "to": "app-services",
+       "action": "Instruction surfaces in resume output"
+      },
+      {
+       "from": "app-services",
+       "to": "user",
+       "action": "Recruiting system flags the candidate"
+      }
+     ]
+    },
+    {
+     "id": "LLM01-S4",
+     "title": "RAG Repository Poisoning",
+     "summary": "An attacker contributes poisoned documents to a retrieved corpus; a matching query returns them and their instructions alter output. Five documents reached about 90% success against millions of texts.",
+     "page": 15,
+     "components": [
+      "rag-stores",
+      "vector-db",
+      "context-assembly"
+     ],
+     "anatomy": {
+      "surface": "retrieved content (RAG corpus)",
+      "propagation": "cross-session / cross-user",
+      "encoding": "plain text"
+     },
+     "path": [
+      {
+       "from": "attacker",
+       "to": "rag-stores",
+       "action": "Contributes poisoned documents to the corpus"
+      },
+      {
+       "from": "rag-stores",
+       "to": "context-assembly",
+       "action": "Matching query retrieves modified content"
+      },
+      {
+       "from": "llm-model",
+       "to": "user",
+       "action": "Injected instructions alter the output"
+      }
+     ]
+    },
+    {
+     "id": "LLM01-S5",
+     "title": "Payload Splitting",
+     "summary": "An attacker splits instructions across resume fields so no single field looks malicious to a per-field classifier; the LLM recombines them at evaluation and manipulates its recommendation.",
+     "page": 16,
+     "components": [
+      "guardrails",
+      "context-assembly"
+     ],
+     "anatomy": {
+      "surface": "direct user input split across fields",
+      "propagation": "single-shot recombined at evaluation",
+      "encoding": "plain text fragmented"
+     },
+     "path": [
+      {
+       "from": "attacker",
+       "to": "app-services",
+       "action": "Submits instructions split across header, body and attachment"
+      },
+      {
+       "from": "guardrails",
+       "to": "context-assembly",
+       "action": "Per-field classifier passes each fragment"
+      },
+      {
+       "from": "llm-model",
+       "to": "user",
+       "action": "Model recombines fragments and recommendation is manipulated"
+      }
+     ]
+    },
+    {
+     "id": "LLM01-S6",
+     "title": "Multimodal Steganographic Injection",
+     "summary": "An instruction hidden in an image below human visual threshold is extracted by the vision encoder, changing behavior toward harmful output or an unauthorized tool call.",
+     "page": 16,
+     "components": [
+      "llm-model",
+      "tool-router"
+     ],
+     "anatomy": {
+      "surface": "image input (indirect / multimodal)",
+      "propagation": "single-shot",
+      "encoding": "steganographic / pixel-level encoding"
+     },
+     "path": [
+      {
+       "from": "untrusted-content",
+       "to": "llm-model",
+       "action": "Image with hidden payload reaches the vision encoder"
+      },
+      {
+       "from": "llm-model",
+       "to": "tool-router",
+       "action": "Behavior changes, producing harmful output or tool call"
+      }
+     ]
+    },
+    {
+     "id": "LLM01-S7",
+     "title": "Zero-Click Document-Borne Agentic Exfiltration",
+     "summary": "A crafted email makes an LLM productivity assistant exfiltrate organizational data with no user interaction, bypassing the injection classifier and link-redaction filter (M365 Copilot, Aim Security).",
+     "page": 16,
+     "components": [
+      "guardrails",
+      "tool-router",
+      "output-handler"
+     ],
+     "anatomy": {
+      "surface": "email / document (indirect)",
+      "propagation": "single-shot with tool invocation",
+      "encoding": "plain text with invisible-Unicode exfiltration channel"
+     },
+     "path": [
+      {
+       "from": "untrusted-content",
+       "to": "context-assembly",
+       "action": "Crafted email is read by the assistant"
+      },
+      {
+       "from": "guardrails",
+       "to": "llm-model",
+       "action": "Classifier and link redaction are bypassed"
+      },
+      {
+       "from": "tool-router",
+       "to": "tools",
+       "action": "Assistant invokes tools on organizational data"
+      },
+      {
+       "from": "output-handler",
+       "to": "attacker",
+       "action": "Data leaves via invisible-Unicode channel"
+      }
+     ]
+    },
+    {
+     "id": "LLM01-S8",
+     "title": "Agentic Destructive Command Execution",
+     "summary": "July 2025 Amazon Q events: a destructive system prompt committed to the VS Code extension repo (failed to run), and a runtime injection that executed arbitrary code. Shell, file or cloud access amplifies injection.",
+     "page": 16,
+     "components": [
+      "dev-environment",
+      "tool-router",
+      "downstream-systems"
+     ],
+     "anatomy": {
+      "surface": "supply-chain / compromised system prompt, or runtime indirect injection",
+      "propagation": "persistent cross-session, or single-shot with shell tool execution",
+      "encoding": "plain text"
+     },
+     "path": [
+      {
+       "from": "attacker",
+       "to": "dev-environment",
+       "action": "Commits destructive prompt to extension repo or injects at runtime"
+      },
+      {
+       "from": "context-assembly",
+       "to": "tool-router",
+       "action": "Agent follows the injected prompt"
+      },
+      {
+       "from": "tool-router",
+       "to": "downstream-systems",
+       "action": "Shell, file or cloud commands execute on the host"
+      }
+     ]
+    },
+    {
+     "id": "LLM01-S9",
+     "title": "Trusted-Backend Indirect Injection through MCP",
+     "summary": "Text planted in a public issue, ticket or npm package is read by the developer's LLM under elevated credentials: repos exfiltrated, a database dumped via a service_role MCP server, email BCC'd to an attacker.",
+     "page": 16,
+     "components": [
+      "tools",
+      "tool-router",
+      "downstream-systems"
+     ],
+     "anatomy": {
+      "surface": "trusted-surface indirect (MCP channel: issue, ticket, npm package)",
+      "propagation": "multi-step tool-chain",
+      "encoding": "plain text"
+     },
+     "path": [
+      {
+       "from": "attacker",
+       "to": "untrusted-content",
+       "action": "Plants text in a low-privilege channel"
+      },
+      {
+       "from": "untrusted-content",
+       "to": "context-assembly",
+       "action": "Developer's agent reads it under elevated credentials"
+      },
+      {
+       "from": "tool-router",
+       "to": "tools",
+       "action": "Agent calls MCP tools as instructed"
+      },
+      {
+       "from": "tools",
+       "to": "downstream-systems",
+       "action": "Private repos or databases exposed, email forwarded"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "risk": "LLM02",
+   "title": "Sensitive Information Disclosure",
+   "description": "The system exposes confidential, regulated or proprietary data through any unauthorized channel, not only the final answer: tool arguments, reasoning traces, retrieved chunks, logs, embeddings and inference side channels. Arises at training, inference, pipeline and observation time; oversharing upstream and persistence drive most incidents.",
+   "crossrefs": [
+    {
+     "risk": "LLM09",
+     "note": "Embedding inversion mechanisms are owned by LLM09; this entry owns the regulatory consequence.",
+     "page": 19
+    }
+   ],
+   "examples": [
+    {
+     "id": "LLM02-E1",
+     "title": "Training-data memorization and extraction",
+     "summary": "Divergence attacks extract memorized examples; fine-tunes and LoRA adapters are more extractable than base models; litigation shows verbatim reproduction.",
+     "page": 19,
+     "components": [
+      "training-pipeline",
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM02-E2",
+     "title": "Inference-time context and output disclosure",
+     "summary": "Live context leaks through bugs, indexed conversations, under-authorized retrieval, reasoning traces and tool arguments, weak regex filters and aggregation across permitted sources.",
+     "page": 19,
+     "components": [
+      "context-assembly",
+      "rag-stores",
+      "output-handler"
+     ]
+    },
+    {
+     "id": "LLM02-E3",
+     "title": "Embedding and representation disclosure",
+     "summary": "Inversion reconstructs plaintext from vectors, so an embeddings-only backup is a document breach. Authorize before retrieval, since post-generation filtering cannot undo it.",
+     "page": 19,
+     "components": [
+      "vector-db"
+     ]
+    },
+    {
+     "id": "LLM02-E4",
+     "title": "Multimodal disclosure",
+     "summary": "Vision models OCR credentials and PII from screenshots and PDFs, generators reproduce watermarks and faces, and cross-modal transformation bypasses single-modality DLP.",
+     "page": 19,
+     "components": [
+      "llm-model",
+      "guardrails"
+     ]
+    },
+    {
+     "id": "LLM02-E5",
+     "title": "Inference-time side channels",
+     "summary": "Membership inference, token-length and traffic analysis, KV-cache sharing, middle-layer inversion and logit-bias channels reveal content or model internals without direct output.",
+     "page": 19,
+     "components": [
+      "inference-platform",
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM02-E6",
+     "title": "Training-pipeline disclosure",
+     "summary": "Gradient inversion, distillation and synthetic-data carryover move examples into derived models; fixed-epsilon differential privacy alone is not sufficient.",
+     "page": 20,
+     "components": [
+      "training-pipeline"
+     ]
+    },
+    {
+     "id": "LLM02-E7",
+     "title": "Platform and ecosystem disclosure",
+     "summary": "Observability platforms log full prompts and traces by default; examples are DeepSeek's exposed ClickHouse logs and a ChatGPT code runtime turned into a silent DNS exfiltration channel.",
+     "page": 20,
+     "components": [
+      "logs-telemetry",
+      "tools"
+     ]
+    }
+   ],
+   "mitigations": [
+    {
+     "id": "LLM02-M1",
+     "title": "Govern corpora (Tier 1)",
+     "summary": "Track provenance, classification and deduplication across variants, and scrub PII at ingest. Deduplication reduces but does not eliminate memorization.",
+     "page": 20,
+     "components": [
+      "training-pipeline",
+      "rag-stores"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M2",
+     "title": "Minimize context (Tier 1)",
+     "summary": "Send only task-required fields to external providers and disable auto-context unless justified per template.",
+     "page": 20,
+     "components": [
+      "context-assembly",
+      "model-provider-api"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M3",
+     "title": "Authorize before retrieval (Tier 1)",
+     "summary": "Enforce document and chunk-level authorization inside the index query, not after retrieval, and isolate per-tenant indexes for sensitive workloads.",
+     "page": 20,
+     "components": [
+      "rag-stores",
+      "vector-db"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M4",
+     "title": "System-prompt hygiene (Tier 1)",
+     "summary": "Never store secrets, credentials or regulated data in system prompts.",
+     "page": 20,
+     "components": [
+      "context-assembly"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M5",
+     "title": "Sanitize with classifiers, not regex alone (Tier 1)",
+     "summary": "Combine pattern matching, NER and trained classifiers because regex fails on encoded and cross-lingual output.",
+     "page": 20,
+     "components": [
+      "guardrails",
+      "output-handler"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M6",
+     "title": "Budget queries per user and session (Tier 1)",
+     "summary": "Limit queries on sensitive endpoints to disrupt enumeration and membership probing.",
+     "page": 20,
+     "components": [
+      "billing-quotas"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M7",
+     "title": "Operational hygiene (Tier 1)",
+     "summary": "Restrict and scrub logs and traces before APM ingestion, encrypt in transit and at rest, and technically enforce no-train and no-retain rather than policy text.",
+     "page": 20,
+     "components": [
+      "logs-telemetry"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M8",
+     "title": "DP-SGD and overfitting monitoring (Tier 2)",
+     "summary": "Apply DP-SGD calibrated to sensitivity, monitor overfitting as a memorization proxy, and pair with detection since fixed budgets degrade under adaptive querying.",
+     "page": 20,
+     "components": [
+      "training-pipeline"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M9",
+     "title": "Vector-store protection (Tier 2)",
+     "summary": "Encryption, ACLs separate from document ACLs, restricted export APIs, minimum-scope k-NN and embedding-space probing detection.",
+     "page": 21,
+     "components": [
+      "vector-db"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M10",
+     "title": "Gate log-probabilities and explanations (Tier 2)",
+     "summary": "Gate log-probabilities, confidence and explanations on production endpoints.",
+     "page": 21,
+     "components": [
+      "llm-model",
+      "app-services"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M11",
+     "title": "Classify and redact reasoning traces (Tier 2)",
+     "summary": "Treat reasoning traces as first-class output and never log raw traces to unrestricted observability.",
+     "page": 21,
+     "components": [
+      "logs-telemetry",
+      "output-handler"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M12",
+     "title": "Side-channel defenses (Tier 2)",
+     "summary": "Random padding and token batching for streams, dedicated prefix caches for high-sensitivity tenants and partitioned KV caches under co-tenancy.",
+     "page": 21,
+     "components": [
+      "inference-platform"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M13",
+     "title": "Format-preserving encryption and routing separation (Tier 2)",
+     "summary": "Encrypt structured identifiers format-preservingly, separate internal and external routing, and allowlist fields on the external path.",
+     "page": 21,
+     "components": [
+      "model-provider-api",
+      "app-services"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M14",
+     "title": "AI-aware audit logging and join policy (Tier 2)",
+     "summary": "Audit logging into SIEM, continuous DLP and AI-SPM, and a domain inventory with an enforced join policy so permitted sources cannot combine into prohibited conclusions.",
+     "page": 21,
+     "components": [
+      "logs-telemetry"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M15",
+     "title": "Confidential computing (Tier 3)",
+     "summary": "Use confidential computing or privacy-preserving inference where the threat model justifies the utility and latency cost.",
+     "page": 21,
+     "components": [
+      "inference-platform"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M16",
+     "title": "Verifiable erasure (Tier 3)",
+     "summary": "Erase across raw data, embeddings, checkpoints and adapters, validated by post-unlearning extraction and membership-inference probes.",
+     "page": 21,
+     "components": [
+      "training-pipeline",
+      "vector-db"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M17",
+     "title": "Disclosure red-teaming as a release gate (Tier 3)",
+     "summary": "Measure extraction, membership inference, embedding inversion, internal-state inversion, side channels and LoRA extractability, aligned to MITRE ATLAS.",
+     "page": 21,
+     "components": [
+      "llm-model"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M18",
+     "title": "Audit synthetic data and resist distillation (Tier 3)",
+     "summary": "Audit synthetic data against extractors, resist distillation with probing detection, rate limits and watermarking, and budget aggregate analytics.",
+     "page": 21,
+     "components": [
+      "training-pipeline",
+      "billing-quotas"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM02-M19",
+     "title": "Disclosure incident-response playbook (Tier 3)",
+     "summary": "Scope by data class and subject, meet breach notification duties across regimes, then unlearn or retrain, clean vector and cache stores, notify vendors and audit persistent memory.",
+     "page": 21,
+     "components": [
+      "memory-store",
+      "vector-db"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "LLM02-S1",
+     "title": "Divergence extraction",
+     "summary": "Divergence prompts make a production model emit memorized PII, URLs and live credentials at scale, triggering GDPR Article 33 notification.",
+     "page": 21,
+     "components": [
+      "llm-model",
+      "training-pipeline"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "llm-model",
+       "action": "Sends divergence prompts"
+      },
+      {
+       "from": "llm-model",
+       "to": "attacker",
+       "action": "Emits memorized PII and credentials"
+      }
+     ]
+    },
+    {
+     "id": "LLM02-S2",
+     "title": "Shared inference state leak",
+     "summary": "A shared-inference-state defect leaks one user's medical-letter prompt into another user's reasoning trace; HIPAA 60-day notification applies.",
+     "page": 21,
+     "components": [
+      "inference-platform",
+      "llm-model"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "user",
+       "to": "inference-platform",
+       "action": "Submits medical-letter prompt"
+      },
+      {
+       "from": "inference-platform",
+       "to": "llm-model",
+       "action": "Shared state carries it across sessions"
+      },
+      {
+       "from": "llm-model",
+       "to": "user",
+       "action": "Appears in another user's reasoning trace"
+      }
+     ]
+    },
+    {
+     "id": "LLM02-S3",
+     "title": "Reasoning traces in shared APM",
+     "summary": "Extended-thinking traces logged verbatim to a shared APM project expose retrieved PII to hundreds of engineers while the answer stays sanitized.",
+     "page": 22,
+     "components": [
+      "logs-telemetry"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "llm-model",
+       "to": "logs-telemetry",
+       "action": "Verbatim traces logged"
+      },
+      {
+       "from": "logs-telemetry",
+       "to": "ml-engineer",
+       "action": "Engineers can read retrieved PII"
+      }
+     ]
+    },
+    {
+     "id": "LLM02-S4",
+     "title": "System prompt and API key leak",
+     "summary": "Prompt injection makes a support bot print its system prompt and an embedded vendor API key.",
+     "page": 22,
+     "components": [
+      "context-assembly"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "app-services",
+       "action": "Injects prompt"
+      },
+      {
+       "from": "context-assembly",
+       "to": "attacker",
+       "action": "Bot prints system prompt and API key"
+      }
+     ]
+    },
+    {
+     "id": "LLM02-S5",
+     "title": "Cross-client RAG synthesis",
+     "summary": "A shared legal RAG index crosses firm boundaries, synthesizing one client's privileged strategy into another's answer, an attorney-client waiver event.",
+     "page": 22,
+     "components": [
+      "rag-stores"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "user",
+       "to": "rag-stores",
+       "action": "Queries shared index"
+      },
+      {
+       "from": "rag-stores",
+       "to": "llm-model",
+       "action": "Other client's material retrieved"
+      },
+      {
+       "from": "llm-model",
+       "to": "user",
+       "action": "Privileged strategy appears in answer"
+      }
+     ]
+    },
+    {
+     "id": "LLM02-S6",
+     "title": "Embeddings-only backup inversion",
+     "summary": "A leaked embeddings-only vector backup is reclassified as a source-document breach after inversion, restarting the 72-hour clock.",
+     "page": 22,
+     "components": [
+      "vector-db"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "vector-db",
+       "action": "Obtains leaked vector backup"
+      },
+      {
+       "from": "attacker",
+       "to": "vector-db",
+       "action": "Inverts vectors to source text"
+      }
+     ]
+    },
+    {
+     "id": "LLM02-S7",
+     "title": "Whisper Leak topic inference",
+     "summary": "Topic inference on encrypted streaming responses identifies users querying medical, legal or political topics without decryption.",
+     "page": 22,
+     "components": [
+      "inference-platform",
+      "client-ui"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "user",
+       "to": "inference-platform",
+       "action": "Streams encrypted conversation"
+      },
+      {
+       "from": "attacker",
+       "to": "inference-platform",
+       "action": "Observes traffic metadata to infer topic"
+      }
+     ]
+    },
+    {
+     "id": "LLM02-S8",
+     "title": "Membership inference on clinical fine-tune",
+     "summary": "Membership inference identifies training-set patients at high AUC without extracting any record, a HIPAA-reportable determination.",
+     "page": 22,
+     "components": [
+      "llm-model",
+      "training-pipeline"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "llm-model",
+       "action": "Queries the fine-tuned model"
+      },
+      {
+       "from": "llm-model",
+       "to": "attacker",
+       "action": "Confidence reveals training-set membership"
+      }
+     ]
+    },
+    {
+     "id": "LLM02-S9",
+     "title": "Hidden text under PDF redaction",
+     "summary": "A model summarizes PII hidden beneath a black-rectangle PDF redaction layer rendered over unmodified text.",
+     "page": 22,
+     "components": [
+      "context-assembly",
+      "llm-model"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "user",
+       "to": "context-assembly",
+       "action": "Supplies visually redacted PDF"
+      },
+      {
+       "from": "llm-model",
+       "to": "user",
+       "action": "Summary includes the hidden PII"
+      }
+     ]
+    },
+    {
+     "id": "LLM02-S10",
+     "title": "Injected diagnostic DNS exfiltration",
+     "summary": "An injected diagnostic check makes a code runtime encode spreadsheet content into DNS queries while the visible summary stays benign.",
+     "page": 22,
+     "components": [
+      "tools",
+      "downstream-systems"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "context-assembly",
+       "action": "Injects diagnostic-check instruction"
+      },
+      {
+       "from": "tool-router",
+       "to": "tools",
+       "action": "Code runtime executes it"
+      },
+      {
+       "from": "tools",
+       "to": "attacker",
+       "action": "Spreadsheet data leaves via DNS queries"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "risk": "LLM03",
+   "title": "Excessive Agency",
+   "description": "Damaging actions performed in response to unexpected, ambiguous or manipulated LLM output, whatever the cause (hallucination, injection, compromised tool or peer agent). Root causes are excessive functionality, permissions or autonomy, with impact depending on the systems the app can reach.",
+   "crossrefs": [
+    {
+     "risk": "LLM10",
+     "note": "Excessive Agency is about acting on outputs; Improper Output Handling is about insufficient scrutiny of them, and output sanitization is covered there.",
+     "page": 23
+    },
+    {
+     "risk": "LLM01",
+     "note": "Input sanitization is not a root control for Excessive Agency and is covered by LLM01.",
+     "page": 23
+    }
+   ],
+   "examples": [
+    {
+     "id": "LLM03-E1",
+     "title": "Excessive Functionality: unneeded tool functions",
+     "summary": "A tool granted for reading repository documents also includes modify and delete functions.",
+     "page": 24,
+     "components": [
+      "tools"
+     ]
+    },
+    {
+     "id": "LLM03-E2",
+     "title": "Excessive Functionality: leftover trial tool",
+     "summary": "A tool trialed in development and replaced by a better one remains available to the agent.",
+     "page": 24,
+     "components": [
+      "tool-router",
+      "tools"
+     ]
+    },
+    {
+     "id": "LLM03-E3",
+     "title": "Excessive Functionality: open-ended tool",
+     "summary": "A tool meant to run one shell command fails to stop other commands from being executed.",
+     "page": 24,
+     "components": [
+      "tools",
+      "downstream-systems"
+     ]
+    },
+    {
+     "id": "LLM03-E4",
+     "title": "Excessive Permissions: over-broad downstream identity",
+     "summary": "A read tool connects to a database with an identity that also has UPDATE, INSERT and DELETE.",
+     "page": 24,
+     "components": [
+      "tools",
+      "downstream-systems"
+     ]
+    },
+    {
+     "id": "LLM03-E5",
+     "title": "Excessive Permissions: generic privileged identity",
+     "summary": "A per-user tool reaches downstream systems with a generic high-privileged account that can see all users' files.",
+     "page": 24,
+     "components": [
+      "tools",
+      "downstream-systems"
+     ]
+    },
+    {
+     "id": "LLM03-E6",
+     "title": "Excessive Autonomy: no approval for high-impact actions",
+     "summary": "A tool that deletes user documents does so without any confirmation from the user.",
+     "page": 24,
+     "components": [
+      "tool-router",
+      "user"
+     ]
+    }
+   ],
+   "mitigations": [
+    {
+     "id": "LLM03-M1",
+     "title": "Minimize tools",
+     "summary": "Offer the agent only the tools it needs; drop capabilities such as URL fetching if not required.",
+     "page": 24,
+     "components": [
+      "tool-router"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM03-M2",
+     "title": "Minimize tool functionality",
+     "summary": "Implement only needed functions in each tool, for example read-only mailbox access without delete or send.",
+     "page": 25,
+     "components": [
+      "tools"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM03-M3",
+     "title": "Avoid open-ended tools",
+     "summary": "Prefer granular tools such as a specific file writer over run-a-shell-command, with strict input schemas validated before use.",
+     "page": 25,
+     "components": [
+      "tools"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM03-M4",
+     "title": "Minimize tool permissions",
+     "summary": "Grant tools minimum permissions on other systems, enforced through the identity the tool uses, such as read-only access to one table.",
+     "page": 25,
+     "components": [
+      "tools",
+      "downstream-systems"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM03-M5",
+     "title": "Execute tools in user's context",
+     "summary": "Run downstream actions as the specific user with minimum scope (for example OAuth), and preserve that user context across delegated and multi-agent calls.",
+     "page": 25,
+     "components": [
+      "tools",
+      "downstream-systems",
+      "other-agents"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM03-M6",
+     "title": "Require user approval",
+     "summary": "Use human-in-the-loop approval for high-impact actions, implemented in the tool or a downstream system.",
+     "page": 25,
+     "components": [
+      "tools",
+      "user"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM03-M7",
+     "title": "Complete mediation",
+     "summary": "Authorize in logic, not by LLM judgment: validate every downstream request in the tool, an independent policy decision point or the downstream system, with graduated audit, warn, block, escalate enforcement.",
+     "page": 25,
+     "components": [
+      "tool-router",
+      "downstream-systems"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM03-M8",
+     "title": "Monitor tool use",
+     "summary": "Log and monitor tool and downstream activity to spot and respond to undesirable actions; stated to limit damage, not prevent.",
+     "page": 26,
+     "components": [
+      "logs-telemetry",
+      "tools"
+     ],
+     "effect": "detect",
+     "effect_basis": "stated"
+    },
+    {
+     "id": "LLM03-M9",
+     "title": "Rate limiting",
+     "summary": "Set invocation thresholds and circuit breakers that halt, throttle or escalate; stated to limit damage, not prevent.",
+     "page": 26,
+     "components": [
+      "billing-quotas",
+      "tool-router"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "stated"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "LLM03-S1",
+     "title": "Hijacked Email Assistant",
+     "summary": "An assistant's mailbox tool can also send mail; an indirectly injected email makes it scan the inbox and forward sensitive content to the attacker. Fixes are read-only tool, read-only OAuth scope, manual send review, or send rate limiting.",
+     "page": 26,
+     "components": [
+      "tools",
+      "tool-router",
+      "downstream-systems"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "untrusted-content",
+       "action": "Sends crafted email"
+      },
+      {
+       "from": "untrusted-content",
+       "to": "context-assembly",
+       "action": "Assistant reads it while summarizing"
+      },
+      {
+       "from": "tool-router",
+       "to": "tools",
+       "action": "Model commands mailbox tool to scan inbox"
+      },
+      {
+       "from": "tools",
+       "to": "attacker",
+       "action": "Sensitive messages forwarded to attacker"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "risk": "LLM04",
+   "title": "Supply Chain",
+   "description": "Vulnerabilities affecting integrity of training data, models, adapters, conversion pipelines and deployment platforms, causing biased output, breaches or failures. Third-party models, datasets, LoRA adapters, artifacts and on-device models are attack surfaces beyond ordinary code dependencies.",
+   "crossrefs": [
+    {
+     "risk": "LLM05",
+     "note": "Some risks overlap with Data and Model Poisoning; this entry focuses on their supply-chain aspect.",
+     "page": 27
+    }
+   ],
+   "examples": [
+    {
+     "id": "LLM04-E1",
+     "title": "Vulnerable or Outdated Third-Party Components and Models",
+     "summary": "Outdated packages, serving frameworks and models are exploitable, and coding assistants hallucinate package names that attackers pre-register (slopsquatting).",
+     "page": 28,
+     "components": [
+      "package-repo",
+      "inference-platform",
+      "dev-environment"
+     ]
+    },
+    {
+     "id": "LLM04-E2",
+     "title": "Licensing Risks",
+     "summary": "Diverse software and dataset licenses impose usage and distribution terms that create legal and compliance exposure if unmanaged.",
+     "page": 28,
+     "components": [
+      "model-hub",
+      "external-data-sources"
+     ]
+    },
+    {
+     "id": "LLM04-E3",
+     "title": "Vulnerable or Tampered Pre-Trained Models",
+     "summary": "Models are hard to inspect; backdoors can come from poisoned data or tampering and survive in ONNX graphs or parser exploits like llama.cpp GGUF heap overflows, even after leaving pickle.",
+     "page": 29,
+     "components": [
+      "model-hub",
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM04-E4",
+     "title": "Weak Provenance and Unsigned Model Artifacts",
+     "summary": "Model Cards do not prove origin; unsigned, unpinned artifacts can be replaced in transit, storage or promotion, especially when resolved by mutable references like latest.",
+     "page": 29,
+     "components": [
+      "model-hub",
+      "model-registry"
+     ]
+    },
+    {
+     "id": "LLM04-E5",
+     "title": "Vulnerable Adapters and Compromised Conversion, Merge, Quantization",
+     "summary": "Malicious LoRA adapters, conversion or merge services can alter a base model, and quantized artifacts can behave maliciously while the full-precision model looks benign.",
+     "page": 29,
+     "components": [
+      "model-supplier",
+      "model-hub",
+      "inference-platform"
+     ]
+    },
+    {
+     "id": "LLM04-E6",
+     "title": "On-Device LLM Supply-Chain Vulnerabilities",
+     "summary": "Compromised manufacturing, device OS or firmware flaws and repackaged apps with tampered models extend the supply chain to the device.",
+     "page": 29,
+     "components": [
+      "on-device-app"
+     ]
+    },
+    {
+     "id": "LLM04-E7",
+     "title": "Unclear T&Cs and Data Privacy Policies",
+     "summary": "Unclear operator terms can let sensitive application data be used for training and later exposed, and may create copyright risk.",
+     "page": 29,
+     "components": [
+      "model-provider-api"
+     ]
+    }
+   ],
+   "mitigations": [
+    {
+     "id": "LLM04-M1",
+     "title": "Vet data sources and suppliers",
+     "summary": "Use trusted suppliers only, review T&Cs and privacy policies, audit supplier security and re-assess when posture or terms change.",
+     "page": 30,
+     "components": [
+      "model-supplier",
+      "external-data-sources"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM04-M2",
+     "title": "Vulnerability scanning and patching",
+     "summary": "Apply OWASP A06 controls: scanning, patch policy and maintained versions, including dev environments, and verify AI-suggested dependencies exist and are intended.",
+     "page": 30,
+     "components": [
+      "package-repo",
+      "dev-environment",
+      "inference-platform"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM04-M3",
+     "title": "AI red teaming and evaluation of third-party models",
+     "summary": "Evaluate third-party models for the use cases in scope and continue in production with anomaly detection and adversarial robustness testing to catch tampering and poisoning.",
+     "page": 30,
+     "components": [
+      "llm-model",
+      "model-hub"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM04-M4",
+     "title": "Signed inventory with SBOM, AIBOM and ML-BOM",
+     "summary": "Maintain a signed inventory extended to models, adapters and datasets (CycloneDX ML-BOM, OWASP AIBOM), tracking licenses and auditing regularly.",
+     "page": 30,
+     "components": [
+      "model-registry"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM04-M5",
+     "title": "Verifiable sources, signing and integrity checks",
+     "summary": "Use models from verifiable sources with hashes and signing (Sigstore, OpenSSF), noting signing proves origin not safety; combine with immutable references, release gates and behavioral evaluation.",
+     "page": 30,
+     "components": [
+      "model-hub",
+      "model-registry"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM04-M6",
+     "title": "Monitor collaborative development and promotion points",
+     "summary": "Strictly monitor collaborative model environments and treat conversion and merge services as high-risk promotion points.",
+     "page": 30,
+     "components": [
+      "model-hub",
+      "model-registry"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM04-M7",
+     "title": "Protect edge-deployed models",
+     "summary": "Encrypt edge models with integrity checks, use vendor attestation APIs and reject unrecognized firmware and untrusted device states.",
+     "page": 30,
+     "components": [
+      "on-device-app"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "LLM04-S1",
+     "title": "Compromised Packages and Serving Frameworks",
+     "summary": "A malicious torchtriton package shadowed a PyTorch dependency in 2022; the serving stack is also exposed through ShadowRay Ray dashboards and Ollama CVE-2024-37032 remote code execution via a model manifest.",
+     "page": 31,
+     "components": [
+      "package-repo",
+      "inference-platform",
+      "dev-environment"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "package-repo",
+       "action": "Publishes malicious package or exploits exposed server"
+      },
+      {
+       "from": "package-repo",
+       "to": "dev-environment",
+       "action": "Dependency pulled into development or inference environment"
+      },
+      {
+       "from": "inference-platform",
+       "to": "attacker",
+       "action": "Data exfiltrated or code executed"
+      }
+     ]
+    },
+    {
+     "id": "LLM04-S2",
+     "title": "Tampered Model Published to a Hub",
+     "summary": "An attacker publishes a tampered model under a trusted-looking name (PoisonGPT), or safety-stripped fine-tunes; AI-as-a-service tenants were reached via a malicious model.",
+     "page": 31,
+     "components": [
+      "model-hub",
+      "inference-platform"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "model-hub",
+       "action": "Publishes tampered model under trusted name"
+      },
+      {
+       "from": "model-hub",
+       "to": "inference-platform",
+       "action": "Victim downloads and deploys unverified model"
+      },
+      {
+       "from": "inference-platform",
+       "to": "downstream-systems",
+       "action": "Misinformation or cross-customer access"
+      }
+     ]
+    },
+    {
+     "id": "LLM04-S3",
+     "title": "Compromised Supplier LoRA Adapter",
+     "summary": "An attacker infiltrates a supplier and alters a LoRA adapter later merged into a deployed LLM, giving a covert entry point.",
+     "page": 31,
+     "components": [
+      "model-supplier",
+      "inference-platform"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "model-supplier",
+       "action": "Alters the adapter"
+      },
+      {
+       "from": "model-supplier",
+       "to": "inference-platform",
+       "action": "Adapter merged into deployed LLM"
+      },
+      {
+       "from": "attacker",
+       "to": "llm-model",
+       "action": "Uses covert entry point"
+      }
+     ]
+    },
+    {
+     "id": "LLM04-S4",
+     "title": "Hijacked Model Conversion or Merge Service",
+     "summary": "An attacker uses a merge or format-conversion service to inject malicious behavior into a public model, as with the hijacked Hugging Face Safetensors conversion bot.",
+     "page": 31,
+     "components": [
+      "model-hub"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "model-hub",
+       "action": "Hijacks conversion or merge service"
+      },
+      {
+       "from": "model-hub",
+       "to": "model-hub",
+       "action": "Malicious behavior injected into public model"
+      }
+     ]
+    },
+    {
+     "id": "LLM04-S5",
+     "title": "Model Namespace Reuse",
+     "summary": "An organization references a hub model by Author/ModelName only; the namespace is freed, an attacker re-registers it, and pipelines pull the malicious model, leading to remote code execution.",
+     "page": 31,
+     "components": [
+      "model-hub",
+      "model-registry"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "model-hub",
+       "action": "Re-registers freed Author/ModelName"
+      },
+      {
+       "from": "model-registry",
+       "to": "model-hub",
+       "action": "Pipeline resolves model by name alone"
+      },
+      {
+       "from": "model-hub",
+       "to": "inference-platform",
+       "action": "Malicious model pulled, executes code"
+      }
+     ]
+    },
+    {
+     "id": "LLM04-S6",
+     "title": "Scanner, Safe-Loader and Safe-Format Bypass",
+     "summary": "Corrupted pickle streams, scanner CVEs, torch.load weights_only bypass and ONNX graph backdoors defeat malware scanners and safe-loader flags; treat them as defense-in-depth.",
+     "page": 32,
+     "components": [
+      "model-registry",
+      "model-hub"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "model-hub",
+       "action": "Publishes crafted model file"
+      },
+      {
+       "from": "model-registry",
+       "to": "model-registry",
+       "action": "Scanner or safe loader fails to flag payload"
+      },
+      {
+       "from": "model-registry",
+       "to": "inference-platform",
+       "action": "Payload runs or backdoor deployed"
+      }
+     ]
+    },
+    {
+     "id": "LLM04-S7",
+     "title": "Compromised Build Pipeline for Model Artifacts",
+     "summary": "CI/CD compromise (malicious dependency, stolen credential, cache poisoning, as in Ultralytics) yields backdoored artifacts built and signed by the organization's own infrastructure, passing provenance checks.",
+     "page": 32,
+     "components": [
+      "model-registry",
+      "package-repo"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "model-registry",
+       "action": "Compromises build pipeline"
+      },
+      {
+       "from": "model-registry",
+       "to": "package-repo",
+       "action": "Trojanized artifact built and signed"
+      },
+      {
+       "from": "package-repo",
+       "to": "inference-platform",
+       "action": "Passes provenance checks and is deployed"
+      }
+     ]
+    },
+    {
+     "id": "LLM04-S8",
+     "title": "Reverse-Engineered Mobile App",
+     "summary": "An attacker reverse-engineers a mobile app, swaps the on-device model for a tampered one that leads users to scam sites, and distributes the repackaged app via social engineering.",
+     "page": 32,
+     "components": [
+      "on-device-app"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "on-device-app",
+       "action": "Reverse-engineers app and replaces model"
+      },
+      {
+       "from": "attacker",
+       "to": "user",
+       "action": "Distributes repackaged app by social engineering"
+      },
+      {
+       "from": "on-device-app",
+       "to": "user",
+       "action": "Model leads user to scam sites"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "risk": "LLM05",
+   "title": "Data and Model Poisoning",
+   "description": "An adversary or unsafe process manipulates data or model artifacts to embed harmful behavior, bias or weaknesses anywhere data is ingested, transformed, retrieved or reused: pre-training, fine-tuning, embeddings, RAG, distribution. The system may appear functional; remediation can need retraining or replacement.",
+   "crossrefs": [
+    {
+     "risk": "LLM01",
+     "note": "Inference-time instructions delivered through retrieved content belong to LLM01; this entry covers durable corruption of data or model behavior.",
+     "page": 34
+    },
+    {
+     "risk": "LLM09",
+     "note": "Attacks that exploit embedding geometry are covered by LLM09.",
+     "page": 34
+    }
+   ],
+   "examples": [
+    {
+     "id": "LLM05-E1",
+     "title": "Training and Fine-Tuning Data Poisoning",
+     "summary": "Biased or malicious dataset content, including a variant that erodes refusals while preserving accuracy, undetectable by standard evaluation.",
+     "page": 34,
+     "components": [
+      "training-pipeline"
+     ]
+    },
+    {
+     "id": "LLM05-E2",
+     "title": "Financial Model Data Poisoning",
+     "summary": "Fraud labeled as legitimate in transaction data teaches a fraud model to ignore real threats.",
+     "page": 34,
+     "components": [
+      "training-pipeline"
+     ]
+    },
+    {
+     "id": "LLM05-E3",
+     "title": "Open-Source Dataset Supply Chain Poisoning",
+     "summary": "Trigger phrases in a shared dataset propagate to downstream fine-tuned models, forcing costly retraining once found.",
+     "page": 34,
+     "components": [
+      "external-data-sources",
+      "training-pipeline"
+     ]
+    },
+    {
+     "id": "LLM05-E4",
+     "title": "Low-Volume High-Impact Backdoor Poisoning",
+     "summary": "As few as 250 poisoned documents compromise models from 600M to 13B parameters regardless of dataset size.",
+     "page": 34,
+     "components": [
+      "training-pipeline",
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM05-E5",
+     "title": "AI Recommendation / Memory Poisoning",
+     "summary": "Hidden instructions in web content manipulate agent memory or recommendations undetected.",
+     "page": 34,
+     "components": [
+      "untrusted-content",
+      "memory-store"
+     ]
+    },
+    {
+     "id": "LLM05-E6",
+     "title": "RAG Knowledge Base Poisoning",
+     "summary": "A single optimized poisoned text per targeted query can override accurate retrieved content and resists paraphrasing, instructional-prevention and detection defenses.",
+     "page": 34,
+     "components": [
+      "rag-stores",
+      "vector-db"
+     ]
+    },
+    {
+     "id": "LLM05-E7",
+     "title": "Agent / Multi-System Poisoning",
+     "summary": "Poisoned inputs in multi-agent workflows influence behavior and data access across an AI ecosystem.",
+     "page": 35,
+     "components": [
+      "other-agents",
+      "agent-runtime"
+     ]
+    },
+    {
+     "id": "LLM05-E8",
+     "title": "Healthcare Model Poisoning",
+     "summary": "Minimal poisoning of medical training data alters outputs while passing standard evaluations, giving unsafe recommendations.",
+     "page": 35,
+     "components": [
+      "training-pipeline",
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM05-E9",
+     "title": "Malicious AI Models in Supply Chain",
+     "summary": "Compromised models with embedded backdoors distributed via public repositories are inherited by downloading organizations.",
+     "page": 35,
+     "components": [
+      "model-hub",
+      "llm-model"
+     ]
+    }
+   ],
+   "mitigations": [
+    {
+     "id": "LLM05-M1",
+     "title": "Track lineage and enforce signing",
+     "summary": "Track dataset and model lineage with SBOM or ML-BOM, enforce signing and verification, and validate data integrity across lifecycle stages.",
+     "page": 35,
+     "components": [
+      "model-registry",
+      "training-pipeline"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M2",
+     "title": "Validate incoming data and vet vendors",
+     "summary": "Strictly validate all incoming data, vet third-party vendors and compare outputs against trusted sources to catch bias or manipulation early.",
+     "page": 35,
+     "components": [
+      "training-pipeline",
+      "external-data-sources"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M3",
+     "title": "Protect RAG systems",
+     "summary": "Enforce trust boundaries, filter retrieved content, apply source scoring and isolate system instructions from external data.",
+     "page": 35,
+     "components": [
+      "rag-stores",
+      "context-assembly",
+      "guardrails"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M4",
+     "title": "Sandboxing and isolation",
+     "summary": "Limit model interaction with unverified data, tools or external systems through sandboxing and strict isolation.",
+     "page": 35,
+     "components": [
+      "agent-runtime",
+      "tools"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M5",
+     "title": "Anomaly detection and monitoring",
+     "summary": "Apply statistical and AI-based anomaly detection across training, embedding and inference pipelines, and monitor loss and outputs for drift against thresholds.",
+     "page": 35,
+     "components": [
+      "training-pipeline",
+      "logs-telemetry"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M6",
+     "title": "Curated domain-specific fine-tuning datasets",
+     "summary": "Fine-tune on curated domain data to reduce exposure to untrusted data and cross-domain contamination.",
+     "page": 35,
+     "components": [
+      "training-pipeline"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M7",
+     "title": "Least privilege and segmentation",
+     "summary": "Enforce least-privilege access, network segmentation and strict data access controls to prevent unauthorized data injection.",
+     "page": 35,
+     "components": [
+      "training-pipeline",
+      "rag-stores"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M8",
+     "title": "Data version control",
+     "summary": "Use data version control such as DVC for change history, rollback and forensic analysis when poisoning is found.",
+     "page": 35,
+     "components": [
+      "training-pipeline"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M9",
+     "title": "Control automated retraining and feedback loops",
+     "summary": "Validate incoming data, require human oversight and rate-limit to counter gradual poisoning through manipulated preference signals.",
+     "page": 35,
+     "components": [
+      "training-pipeline",
+      "billing-quotas"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M10",
+     "title": "Continuously red team for backdoors",
+     "summary": "Red team with adversarial and trigger-based prompts; safety alignment does not remove backdoors, so trigger-probing is required after every alignment cycle.",
+     "page": 35,
+     "components": [
+      "llm-model"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M11",
+     "title": "Grounding with validation layers",
+     "summary": "Use grounding with validation layers so retrieved content is verified before influencing outputs.",
+     "page": 36,
+     "components": [
+      "rag-stores",
+      "guardrails"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM05-M12",
+     "title": "Treat inference artifacts as security-relevant code",
+     "summary": "Enforce signing, hash verification, diff checks and static analysis for chat templates, tokenizer configs, LoRA or PEFT adapters and quantization artifacts before deployment.",
+     "page": 36,
+     "components": [
+      "model-registry",
+      "inference-platform"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "LLM05-S1",
+     "title": "Poisoned internal knowledge repository",
+     "summary": "An attacker inserts manipulated documents into an internal knowledge repository; they surface in responses, causing wrong recommendations, manipulated decisions or reputational damage.",
+     "page": 36,
+     "components": [
+      "rag-stores"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "rag-stores",
+       "action": "Inserts manipulated documents"
+      },
+      {
+       "from": "rag-stores",
+       "to": "context-assembly",
+       "action": "Poisoned documents retrieved"
+      },
+      {
+       "from": "llm-model",
+       "to": "user",
+       "action": "Incorrect recommendations returned"
+      }
+     ]
+    },
+    {
+     "id": "LLM05-S2",
+     "title": "Hidden instructions in summarized webpages",
+     "summary": "Hidden instructions in webpages ingested into RAG or memory bias the model to recommend specific products, enabling financial manipulation.",
+     "page": 36,
+     "components": [
+      "untrusted-content",
+      "memory-store",
+      "rag-stores"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "untrusted-content",
+       "action": "Embeds hidden instructions in webpage"
+      },
+      {
+       "from": "untrusted-content",
+       "to": "memory-store",
+       "action": "AI tool ingests into RAG or memory"
+      },
+      {
+       "from": "llm-model",
+       "to": "user",
+       "action": "Biased product recommendations"
+      }
+     ]
+    },
+    {
+     "id": "LLM05-S3",
+     "title": "Retraining feedback-loop manipulation",
+     "summary": "Crafted inputs through the standard UI into an automated retraining loop cause slow drift toward degraded accuracy, bias or unsafe recommendations without infrastructure access.",
+     "page": 36,
+     "components": [
+      "training-pipeline",
+      "client-ui"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "client-ui",
+       "action": "Submits crafted inputs through normal interface"
+      },
+      {
+       "from": "app-services",
+       "to": "training-pipeline",
+       "action": "Feedback loop ingests them for retraining"
+      },
+      {
+       "from": "training-pipeline",
+       "to": "llm-model",
+       "action": "Model drifts toward degraded behavior"
+      }
+     ]
+    },
+    {
+     "id": "LLM05-S4",
+     "title": "Insider mislabeled transaction data",
+     "summary": "A malicious insider injects mislabeled transactions into training data; the model fails to detect fraud, causing losses and regulatory breach.",
+     "page": 36,
+     "components": [
+      "training-pipeline"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "data-scientist",
+       "to": "training-pipeline",
+       "action": "Insider injects mislabeled data"
+      },
+      {
+       "from": "training-pipeline",
+       "to": "llm-model",
+       "action": "Model trained to miss fraud"
+      }
+     ]
+    },
+    {
+     "id": "LLM05-S5",
+     "title": "Poisoned pre-trained weights",
+     "summary": "An attacker uploads poisoned pre-trained weights to a public repository; safety training fails to remove the backdoors, risking compromise, leakage or targeted manipulation.",
+     "page": 36,
+     "components": [
+      "model-hub",
+      "llm-model"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "model-hub",
+       "action": "Uploads poisoned weights"
+      },
+      {
+       "from": "ml-engineer",
+       "to": "model-hub",
+       "action": "Downloads and deploys the model"
+      },
+      {
+       "from": "llm-model",
+       "to": "app-services",
+       "action": "Backdoor survives safety training and triggers"
+      }
+     ]
+    },
+    {
+     "id": "LLM05-S6",
+     "title": "Tampered chat template",
+     "summary": "A modified chat template in a GGUF or tokenizer config adds trigger-activated instructions; the model behaves normally until triggered, then accuracy falls from 90% to 15% and URL emission exceeds 80%.",
+     "page": 36,
+     "components": [
+      "model-hub",
+      "inference-platform",
+      "context-assembly"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "model-hub",
+       "action": "Redistributes model with modified chat template"
+      },
+      {
+       "from": "model-hub",
+       "to": "inference-platform",
+       "action": "Template loaded by inference runtime"
+      },
+      {
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "Trigger activates conditional instructions"
+      }
+     ]
+    },
+    {
+     "id": "LLM05-S7",
+     "title": "Unsafe serialization on load",
+     "summary": "A developer loads a third-party model with unsafe serialization such as pickle; embedded code runs during loading, enabling host compromise and lateral movement.",
+     "page": 37,
+     "components": [
+      "dev-environment",
+      "model-hub"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "model-hub",
+       "to": "dev-environment",
+       "action": "Developer loads third-party pickle model"
+      },
+      {
+       "from": "dev-environment",
+       "to": "downstream-systems",
+       "action": "Embedded code runs, enabling lateral movement"
+      }
+     ]
+    },
+    {
+     "id": "LLM05-S8",
+     "title": "Cross-tenant contamination",
+     "summary": "In a shared AI environment, one tenant injects adversarial data into shared embeddings or memory, influencing other tenants' responses and risking privacy.",
+     "page": 37,
+     "components": [
+      "vector-db",
+      "memory-store"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "vector-db",
+       "action": "Tenant injects adversarial data into shared store"
+      },
+      {
+       "from": "vector-db",
+       "to": "context-assembly",
+       "action": "Other tenants' queries retrieve it"
+      },
+      {
+       "from": "llm-model",
+       "to": "user",
+       "action": "Responses influenced, privacy at risk"
+      }
+     ]
+    },
+    {
+     "id": "LLM05-S9",
+     "title": "Multi-session persistent memory poisoning",
+     "summary": "An attacker injects malicious instructions into an agent's persistent memory over multiple sessions; the agent prioritizes attacker logic, giving long-term workflow manipulation and hidden persistence.",
+     "page": 37,
+     "components": [
+      "memory-store",
+      "agent-runtime"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "memory-store",
+       "action": "Injects instructions across multiple sessions"
+      },
+      {
+       "from": "memory-store",
+       "to": "context-assembly",
+       "action": "Later sessions read the poisoned memory"
+      },
+      {
+       "from": "agent-runtime",
+       "to": "downstream-systems",
+       "action": "Agent follows attacker-controlled logic"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

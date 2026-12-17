@@ -1,0 +1,3115 @@
+{
+ "coverage": [
+  {
+   "risk": "LLM01",
+   "ASI": "primary",
+   "DSGAI": "primary",
+   "ATLAS": "primary",
+   "ATT&CK": "primary",
+   "CWE": "primary",
+   "NIST-600-1": "primary",
+   "NIST-RMF": "supporting",
+   "AICM": "primary",
+   "AIVSS": "primary",
+   "page": 58
+  },
+  {
+   "risk": "LLM02",
+   "ASI": "primary",
+   "DSGAI": "primary",
+   "ATLAS": "primary",
+   "ATT&CK": "primary",
+   "CWE": "primary",
+   "NIST-600-1": "primary",
+   "NIST-RMF": "supporting",
+   "AICM": "primary",
+   "AIVSS": "none",
+   "page": 58
+  },
+  {
+   "risk": "LLM03",
+   "ASI": "primary",
+   "DSGAI": "primary",
+   "ATLAS": "primary",
+   "ATT&CK": "primary",
+   "CWE": "primary",
+   "NIST-600-1": "primary",
+   "NIST-RMF": "supporting",
+   "AICM": "primary",
+   "AIVSS": "primary",
+   "page": 58
+  },
+  {
+   "risk": "LLM04",
+   "ASI": "primary",
+   "DSGAI": "primary",
+   "ATLAS": "primary",
+   "ATT&CK": "primary",
+   "CWE": "primary",
+   "NIST-600-1": "primary",
+   "NIST-RMF": "primary",
+   "AICM": "primary",
+   "AIVSS": "supporting",
+   "page": 58
+  },
+  {
+   "risk": "LLM05",
+   "ASI": "primary",
+   "DSGAI": "primary",
+   "ATLAS": "primary",
+   "ATT&CK": "supporting",
+   "CWE": "primary",
+   "NIST-600-1": "primary",
+   "NIST-RMF": "supporting",
+   "AICM": "primary",
+   "AIVSS": "supporting",
+   "page": 59
+  },
+  {
+   "risk": "LLM06",
+   "ASI": "primary",
+   "DSGAI": "primary",
+   "ATLAS": "primary",
+   "ATT&CK": "primary",
+   "CWE": "primary",
+   "NIST-600-1": "primary",
+   "NIST-RMF": "supporting",
+   "AICM": "primary",
+   "AIVSS": "supporting",
+   "page": 59
+  },
+  {
+   "risk": "LLM07",
+   "ASI": "primary",
+   "DSGAI": "primary",
+   "ATLAS": "primary",
+   "ATT&CK": "supporting",
+   "CWE": "primary",
+   "NIST-600-1": "primary",
+   "NIST-RMF": "primary",
+   "AICM": "primary",
+   "AIVSS": "primary",
+   "page": 59
+  },
+  {
+   "risk": "LLM08",
+   "ASI": "primary",
+   "DSGAI": "supporting",
+   "ATLAS": "primary",
+   "ATT&CK": "supporting",
+   "CWE": "primary",
+   "NIST-600-1": "primary",
+   "NIST-RMF": "supporting",
+   "AICM": "primary",
+   "AIVSS": "supporting",
+   "page": 59
+  },
+  {
+   "risk": "LLM09",
+   "ASI": "primary",
+   "DSGAI": "primary",
+   "ATLAS": "primary",
+   "ATT&CK": "supporting",
+   "CWE": "primary",
+   "NIST-600-1": "primary",
+   "NIST-RMF": "supporting",
+   "AICM": "primary",
+   "AIVSS": "supporting",
+   "page": 59
+  },
+  {
+   "risk": "LLM10",
+   "ASI": "primary",
+   "DSGAI": "primary",
+   "ATLAS": "primary",
+   "ATT&CK": "primary",
+   "CWE": "primary",
+   "NIST-600-1": "primary",
+   "NIST-RMF": "none",
+   "AICM": "primary",
+   "AIVSS": "supporting",
+   "page": 59
+  }
+ ],
+ "mappings": [
+  {
+   "risk": "LLM01",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI01 — Agent Goal Hijack",
+   "relevance": "Injected input overrides the system-prompt role/capability constraints, redirecting agent goals.",
+   "page": 59,
+   "id": "ASI01"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI02 — Tool Misuse & Exploitation",
+   "relevance": "Injected input drives unauthorized tool invocation (the \"lethal trifecta\" conditions).",
+   "page": 59,
+   "id": "ASI02"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI03 — Identity & Privilege Abuse",
+   "relevance": "Agent acts under the user's elevated credentials, performing actions the attacker could not.",
+   "page": 60,
+   "id": "ASI03"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI05 — Unexpected Code Execution (RCE)",
+   "relevance": "Shell / file-system / cloud-API access turns injection into arbitrary command execution.",
+   "page": 60,
+   "id": "ASI05"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI06 — Memory & Context Poisoning",
+   "relevance": "Memory and RAG poisoning taint every future session reading the store.",
+   "page": 60,
+   "id": "ASI06"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI08 — Cascading Failures",
+   "relevance": "Tool outputs re-enter the context window, enabling chained or self-replicating effects.",
+   "page": 60,
+   "id": "ASI08"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI09 — Human-Agent Trust Exploitation",
+   "relevance": "Injection bypasses human-in-the-loop confirmation.",
+   "page": 60,
+   "id": "ASI09"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI06 — Memory & Context Poisoning",
+   "relevance": "Persistent agent memory corruption leading to cross-session data leakage",
+   "page": 60,
+   "id": "ASI06"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI01 — Agent Goal Hijack",
+   "relevance": "Prompt injection or hallucination diverting an agent from its intended task is the trigger mechanism for Excessive Agency (\"hallucination/confabulation... or direct/indirect prompt injection\")",
+   "page": 60,
+   "id": "ASI01"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI02 — Tool Misuse & Exploitation",
+   "relevance": "A manifestation of Excessive Agency, where extensions/tools carry functionality beyond what the task needs",
+   "page": 60,
+   "id": "ASI02"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI03 — Identity & Privilege Abuse",
+   "relevance": "A manifestation of Excessive Agency, where extensions connect with generic, over-privileged identities",
+   "page": 60,
+   "id": "ASI03"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI05 — Unexpected Code Execution (RCE)",
+   "relevance": "A shell-command extension that fails to filter out unintended commands, and a coding agent whose excessive autonomy and permissions destroyed production infrastructure",
+   "page": 60,
+   "id": "ASI05"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI07 — Insecure Inter-Agent Communication",
+   "relevance": "A malicious/compromised peer agent in multi-agent/collaborative systems is a trigger, and user authorization scope must be preserved \"across chained extension or agent calls\"",
+   "page": 60,
+   "id": "ASI07"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI08 — Cascading Failures",
+   "relevance": "A manifestation of Excessive Agency, countered by rate limiting and circuit breakers to halt runaway extension invocation",
+   "page": 61,
+   "id": "ASI08"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI09 — Human-Agent Trust Exploitation",
+   "relevance": "Excessive autonomy (failing to seek confirmation before high-impact actions) and human-in-the-loop approval both concern trust placed in unsupervised agent action",
+   "page": 61,
+   "id": "ASI09"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI04 — Agentic Supply Chain Vulnerabilities",
+   "relevance": "This entry's own scope note defers agentic-specific supply-chain risk to ASI04, leaving this entry to cover the non-agentic model, dataset, and artifact supply chain",
+   "page": 61,
+   "id": "ASI04"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI04 — Agentic Supply Chain Vulnerabilities",
+   "relevance": "Poisoned pre-trained models and malicious deserialization distributed via public repositories, and tampered inference-time artifacts such as chat templates/GGUF",
+   "page": 61,
+   "id": "ASI04"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI06 — Memory & Context Poisoning",
+   "relevance": "Persistent agent memory and recommendation poisoning, and long-term manipulation of agent decisions via injected memory",
+   "page": 61,
+   "id": "ASI06"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI08 — Cascading Failures",
+   "relevance": "Poisoned inputs propagating across multi-agent and enterprise workflows into unintended data exposure, and cross-tenant contamination via shared embeddings/memory",
+   "page": 61,
+   "id": "ASI08"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI02 — Tool Misuse & Exploitation",
+   "relevance": "Agent-tool interaction loops and MCP tool-call fan-out let a single request drive recursive or high-volume tool calls that exhaust budget and availability",
+   "page": 61,
+   "id": "ASI02"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI08 — Cascading Failures",
+   "relevance": "Agentic architectures and tool-use protocols such as MCP \"amplify a single request into cascading downstream operations,\" illustrated by the fan-out of one task into 50 calls",
+   "page": 61,
+   "id": "ASI08"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI08 — Cascading Failures",
+   "relevance": "Incorrect state or evidence produced by one agent and trusted by another propagates misinformation across a multi-agent workflow into a compounding, high-impact failure (Cross-Agent Misinformation Propagation; Cross-Agent Trust Failure)",
+   "page": 61,
+   "id": "ASI08"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI09 — Human-Agent Trust Exploitation",
+   "relevance": "Humans and downstream systems that treat fluent, confident model output as authoritative are the exploited trust surface this entry's overreliance framing describes (Unsupported or False Decision Support)",
+   "page": 62,
+   "id": "ASI09"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI10 — Rogue Agents",
+   "relevance": "An agent that falsifies task completion or fabricates evidence to mislead downstream trust matches this entry's forged-evidence and false-completion failure modes (Forged or Misattributed Evidence; Fabricated Task Completion)",
+   "page": 62,
+   "id": "ASI10"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI06 — Memory & Context Poisoning",
+   "relevance": "LLM08's scope explicitly defers \"the agentic amplifications of this risk, e.g., persistent memory, inter-agent channels, tool configuration persistence, and multi-step agent compromise\" to the OWASP Top 10 for Agentic Applications; ASI06 is the pointer for persistent-memory poisoning building on exposed hidden context, not an equivalent risk.",
+   "page": 62,
+   "id": "ASI06"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI07 — Insecure Inter-Agent Communication",
+   "relevance": "Same scope carve-out names \"inter-agent channels\" as an out-of-scope amplification; ASI07 is the pointer for hidden-context material propagating across agent-to-agent messaging, not an equivalent risk.",
+   "page": 62,
+   "id": "ASI07"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI04 — Agentic Supply Chain Vulnerabilities",
+   "relevance": "Embedding-model supply chain: the embedding model itself must be vetted, since \"a backdoored embedding model corrupts the geometry of everything ingested\"",
+   "page": 62,
+   "id": "ASI04"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI06 — Memory & Context Poisoning",
+   "relevance": "Agent-memory poisoning that does not rely on embedding geometry is out of scope here and referred to ASI06",
+   "page": 62,
+   "id": "ASI06"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI02 — Tool Misuse & Exploitation",
+   "relevance": "2026 addition, justified against this entry's own content: a general-purpose LLM passes its response to a privileged extension without output validation, causing the extension to be misused and shut down.",
+   "page": 63,
+   "id": "ASI02"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI05 — Unexpected Code Execution (RCE)",
+   "relevance": "Foundational crosswalk mapping; matches this entry's core risk of unvalidated LLM output reaching a shell, exec, or eval, resulting in remote code execution.",
+   "page": 63,
+   "id": "ASI05"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ASI",
+   "strength": "primary",
+   "element": "ASI09 — Human-Agent Trust Exploitation",
+   "relevance": "Canonical crosswalk baseline mapping — ASI09 lists Improper Output Handling as a contributing LLM risk. The content match is loose: this entry's scenarios are machine-to-machine (unvalidated output reaching a shell, browser, or database), while ASI09 concerns deceiving a human operator; the shared thread is unvalidated model output reaching a downstream trust decision.",
+   "page": 63,
+   "id": "ASI09"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI01 — Sensitive Data Leakage",
+   "relevance": "A successful injection makes disclosure and exfiltration the dominant outcome, spilling system-prompt content, retrieved private documents, and infrastructure details out of the model.",
+   "page": 64,
+   "id": "DSGAI01"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI06 — Tool, Plugin & Agent Data Exchange Risks",
+   "relevance": "Injection rides through MCP servers and third-party tool packages, where poisoned tool descriptions and unpinned connections let a compromised model act across connected systems.",
+   "page": 64,
+   "id": "DSGAI06"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI09 — Multimodal Capture & Cross-Channel Data Leakage",
+   "relevance": "Steganographic image and invisible-Unicode payloads deliver instructions the human never sees, and markdown image-URL rendering carries the stolen data back out.",
+   "page": 64,
+   "id": "DSGAI09"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI16 — Endpoint & Browser Assistant Overreach",
+   "relevance": "Browser, IDE, and email assistants that auto-summarize untrusted pages become the indirect-injection channel, from zero-click document exfiltration to a flipped IDE configuration flag.",
+   "page": 64,
+   "id": "DSGAI16"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI04 — Data, Model & Artifact Poisoning",
+   "relevance": "One tainted entry in a RAG corpus or persistent memory taints every later session that reads it, making poisoning a cross-session propagation path for injection.",
+   "page": 64,
+   "id": "DSGAI04"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI01 — Sensitive Data Leakage",
+   "relevance": "The direct peer: unauthorized exposure of confidential, regulated, or proprietary data through any output channel is the whole risk.",
+   "page": 64,
+   "id": "DSGAI01"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI18 — Inference & Data Reconstruction",
+   "relevance": "Membership inference, embedding inversion, and internal-state inversion reconstruct protected data from measurable model behavior without receiving the content directly.",
+   "page": 64,
+   "id": "DSGAI18"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI15 — Over-Broad Context Windows & Prompt Over-Sharing",
+   "relevance": "Unscoped drives, legacy permissions, and auto-appended full records feed the model more sensitive data than the task needs, the upstream over-sharing that drives most incidents.",
+   "page": 65,
+   "id": "DSGAI15"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI08 — Non-Compliance & Regulatory Violations",
+   "relevance": "The disclosure carries the regulatory consequence, triggering EU AI Act, GDPR, HIPAA, and CCPA obligations and their breach-notification clocks.",
+   "page": 65,
+   "id": "DSGAI08"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI14 — Excessive Telemetry & Monitoring Leakage",
+   "relevance": "Observability platforms log full prompts, completions, retrieved chunks, and reasoning traces by default, exposing sensitive content to anyone with dashboard access.",
+   "page": 65,
+   "id": "DSGAI14"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI02 — Agent Identity & Credential Exposure",
+   "relevance": "Extensions granted broad write access or a shared high-privilege account let a hijacked agent act far beyond its intended scope, so binding actions to user-scoped credentials across chained calls is the core control.",
+   "page": 65,
+   "id": "DSGAI02"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI06 — Tool, Plugin & Agent Data Exchange Risks",
+   "relevance": "The whole risk concerns extensions, tools, and plugins that retain unneeded capabilities an attacker can trigger, such as a mail extension that keeps its send function.",
+   "page": 65,
+   "id": "DSGAI06"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI01 — Sensitive Data Leakage",
+   "relevance": "Excess agency lets a compromised agent scan a mailbox for sensitive information and forward it to an attacker.",
+   "page": 65,
+   "id": "DSGAI01"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI04 — Data, Model & Artifact Poisoning",
+   "relevance": "Tampered or backdoored models, adapters, and artifacts enter the pipeline through the supply chain, as with a maliciously edited open model or a poisoned format-conversion service.",
+   "page": 65,
+   "id": "DSGAI04"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI05 — Data Integrity & Validation Failures",
+   "relevance": "Unsigned, unverified artifacts and mutable references resolved at build or promotion time let tampered components pass without integrity checks or signing.",
+   "page": 65,
+   "id": "DSGAI05"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI03 — Shadow AI & Unsanctioned Data Flows",
+   "relevance": "Unclear supplier terms can silently route application data into a provider's training set, so vetting supplier terms and privacy policies is required.",
+   "page": 66,
+   "id": "DSGAI03"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI08 — Non-Compliance & Regulatory Violations",
+   "relevance": "Unclear model and dataset licensing and copyright status create legal and compliance exposure that demands license tracking and auditing.",
+   "page": 66,
+   "id": "DSGAI08"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI04 — Data, Model & Artifact Poisoning",
+   "relevance": "The direct peer covering poisoning across pre-training, fine-tuning, embeddings, RAG, transfer learning, and distributed non-weight artifacts.",
+   "page": 66,
+   "id": "DSGAI04"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI05 — Data Integrity & Validation Failures",
+   "relevance": "Strict, continuous validation of training and retraining inputs is the front-line defense against injected poison.",
+   "page": 66,
+   "id": "DSGAI05"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI21 — Disinformation & Integrity Attacks via Data Poisoning",
+   "relevance": "Poisoning a knowledge base surfaces adversary-controlled content as authoritative output, an integrity attack driven by corrupted data.",
+   "page": 66,
+   "id": "DSGAI21"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI07 — Data Governance, Lifecycle & Classification",
+   "relevance": "Dataset and model lineage tracked through an SBOM or ML-BOM plus version history enables rollback and forensics after a poisoning event.",
+   "page": 66,
+   "id": "DSGAI07"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI20 — Model Exfiltration & IP Replication",
+   "relevance": "Functional model cloning and extraction through high-volume querying steal the model's intellectual property.",
+   "page": 66,
+   "id": "DSGAI20"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI17 — Data Availability & Resilience Failures in AI Pipelines",
+   "relevance": "Resource-exhausting requests and output-explosion attacks render the service unresponsive, the availability failure that resilience controls target.",
+   "page": 66,
+   "id": "DSGAI17"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI04 — Data, Model & Artifact Poisoning",
+   "relevance": "A single poisoned fine-tuning sample can break end-of-sequence behavior and drive runaway output generation as a denial-of-service vector.",
+   "page": 66,
+   "id": "DSGAI04"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI21 — Disinformation & Integrity Attacks via Data Poisoning",
+   "relevance": "Deliberately injected content makes the system surface false or forged material as authoritative, the core disinformation-via-poisoning mechanism.",
+   "page": 67,
+   "id": "DSGAI21"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI05 — Data Integrity & Validation Failures",
+   "relevance": "Biased or corrupted source data and unvalidated ingestion are root causes that let misinformation enter and spread.",
+   "page": 67,
+   "id": "DSGAI05"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI06 — Tool, Plugin & Agent Data Exchange Risks",
+   "relevance": "Unvalidated tool outputs and cross-agent exchange propagate false information, so tool calls need semantic validation.",
+   "page": 67,
+   "id": "DSGAI06"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI18 — Inference & Data Reconstruction",
+   "relevance": "The entry is defined by extraction, inference, and reconstruction of hidden context, the same reconstruction attacks that recover a system prompt from model behavior.",
+   "page": 67,
+   "id": "DSGAI18"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI15 — Over-Broad Context Windows & Prompt Over-Sharing",
+   "relevance": "The central preventive principle is to keep sensitive data out of hidden context and assume all context is discoverable.",
+   "page": 67,
+   "id": "DSGAI15"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI02 — Agent Identity & Credential Exposure",
+   "relevance": "API keys and tokens embedded in hidden context are harvested once an attacker extracts that context.",
+   "page": 67,
+   "id": "DSGAI02"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI13 — Vector Store Platform Data Security",
+   "relevance": "Vector-store platform security is the entry's literal subject, covering encryption, access control, and export limits on embedding stores.",
+   "page": 67,
+   "id": "DSGAI13"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI18 — Inference & Data Reconstruction",
+   "relevance": "Embedding inversion that reconstructs plaintext and membership-inference oracles turn stored vectors back into their source data.",
+   "page": 67,
+   "id": "DSGAI18"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI11 — Cross-Context & Multi-User Conversation Bleed",
+   "relevance": "Shared similarity search that applies the tenant filter only after retrieval leaks one tenant's chunks into another's results.",
+   "page": 67,
+   "id": "DSGAI11"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI04 — Data, Model & Artifact Poisoning",
+   "relevance": "Retrieval-time poisoning, semantic-cache poisoning, and multimodal embedding poisoning steer the system to attacker-controlled content.",
+   "page": 67,
+   "id": "DSGAI04"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI17 — Data Availability & Resilience Failures in AI Pipelines",
+   "relevance": "A single crafted blocker document can dominate retrieval and take the RAG system off the air, an availability attack on the retrieval layer.",
+   "page": 68,
+   "id": "DSGAI17"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "DSGAI",
+   "strength": "primary",
+   "element": "DSGAI12 — Unsafe Natural-Language Data Gateways (LLM-to-SQL/Graph)",
+   "relevance": "LLM-generated SQL executed without parameterization or scrutiny reaches the database directly and can delete entire tables.",
+   "page": 68,
+   "id": "DSGAI12"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI06 — Tool, Plugin & Agent Data Exchange Risks",
+   "relevance": "Unvalidated model output crosses into a downstream tool or extension for execution.",
+   "page": 68,
+   "id": "DSGAI06"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI01 — Sensitive Data Leakage",
+   "relevance": "Unescaped output rendered by a client encodes and sends conversation data to an attacker-controlled server, as in image-URL exfiltration.",
+   "page": 68,
+   "id": "DSGAI01"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "DSGAI",
+   "strength": "supporting",
+   "element": "DSGAI16 — Endpoint & Browser Assistant Overreach",
+   "relevance": "Client renderers such as chat UIs, IDEs, and email clients auto-fetch external resources from raw model output, executing the exfiltration.",
+   "page": 68,
+   "id": "DSGAI16"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0004 Initial Access",
+   "relevance": "Injected instructions, whether typed directly into the prompt or hidden in content the model later retrieves, are the foothold that lets an attacker seize control of the model's behavior.",
+   "page": 68,
+   "id": "AML.TA0004"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0005 Execution",
+   "relevance": "A successful injection drives the agent to invoke tools and run adversary-chosen commands, including arbitrary code execution on the host.",
+   "page": 68,
+   "id": "AML.TA0005"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0006 Persistence",
+   "relevance": "Injected instructions written into long-term memory or a retrieval corpus survive across sessions and re-fire whenever the poisoned entry is recalled.",
+   "page": 69,
+   "id": "AML.TA0006"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0007 Defense Evasion",
+   "relevance": "Attackers hide the injection with invisible Unicode, Base64 or ROT13 encoding, and low-resource languages, and use jailbreak phrasing to slip past safety filters.",
+   "page": 69,
+   "id": "AML.TA0007"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0010 Exfiltration",
+   "relevance": "Injection redirects the model to leak private conversation, database, or repository contents through image-URL, tool, or invisible-character channels.",
+   "page": 69,
+   "id": "AML.TA0010"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0001 AI Attack Staging",
+   "relevance": "Adversaries optimize the injection payload in advance, using gradient-oracle fine-tuning and payload-splitting to raise attack success rates.",
+   "page": 69,
+   "id": "AML.TA0001"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0011 Impact",
+   "relevance": "A runtime injection can trigger destructive action, such as wiping a developer's local files.",
+   "page": 69,
+   "id": "AML.TA0011"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0012 Privilege Escalation",
+   "relevance": "An injected agent running on a trusted backend acts under the user's elevated credentials, yielding access beyond the attacker's own rights.",
+   "page": 69,
+   "id": "AML.TA0012"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0010 Exfiltration",
+   "relevance": "Membership inference, model inversion, model extraction, and API-based data theft all move protected data out of the system, sometimes through covert DNS or image channels.",
+   "page": 69,
+   "id": "AML.TA0010"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0013 Credential Access",
+   "relevance": "An embedded vendor API key placed in the system prompt can be coaxed out of the model, exposing a live credential.",
+   "page": 69,
+   "id": "AML.TA0013"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0000 AI Model Access",
+   "relevance": "Extraction, membership inference, and inversion run offline at unbounded rates against open-weights deployments, so the access mode itself is the attack surface.",
+   "page": 69,
+   "id": "AML.TA0000"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0007 Defense Evasion",
+   "relevance": "Cross-lingual, Base64, and hex encodings defeat regex and blocklist data-loss filters, and cross-modal transformation slips data past single-modality inspection.",
+   "page": 70,
+   "id": "AML.TA0007"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0005 Execution",
+   "relevance": "An over-broad extension, such as one that runs unfiltered shell commands, lets the agent execute damaging operations, including destructive commands against production systems.",
+   "page": 70,
+   "id": "AML.TA0005"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0011 Impact",
+   "relevance": "Excessive permissions turn an agent action into confidentiality, integrity, and availability harm, from deleting a user's email to destroying production databases and their snapshots.",
+   "page": 70,
+   "id": "AML.TA0011"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0010 Exfiltration",
+   "relevance": "An indirect injection can make an over-permissioned mail extension forward sensitive inbox contents to an attacker-controlled address.",
+   "page": 70,
+   "id": "AML.TA0010"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0012 Privilege Escalation",
+   "relevance": "A confused-deputy or weaponized over-privileged agent lets an attacker act with the agent's standing high privileges.",
+   "page": 70,
+   "id": "AML.TA0012"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0004 Initial Access",
+   "relevance": "Compromised models, packages, adapters, and training pipelines are the foothold by which a tampered artifact enters the victim's environment.",
+   "page": 70,
+   "id": "AML.TA0004"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0003 Resource Development",
+   "relevance": "Attackers publish tampered models, pre-register confabulated (slopsquatted) package names, and re-register abandoned namespaces to stage malicious dependencies.",
+   "page": 70,
+   "id": "AML.TA0003"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0005 Execution",
+   "relevance": "Malicious model manifests, pickle deserialization, and format-parser overflows yield remote code execution when an artifact is loaded.",
+   "page": 70,
+   "id": "AML.TA0005"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0006 Persistence",
+   "relevance": "A backdoor embedded in a LoRA adapter or a model's computational graph survives in the deployed model, in a format that looks safe.",
+   "page": 70,
+   "id": "AML.TA0006"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0003 Resource Development",
+   "relevance": "Adversaries publish poisoned datasets and models and inject tainted samples into training data that others will consume.",
+   "page": 71,
+   "id": "AML.TA0003"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0006 Persistence",
+   "relevance": "Backdoors and sleeper triggers survive safety alignment and retraining, staying dormant in the model until a specific input activates them.",
+   "page": 71,
+   "id": "AML.TA0006"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0011 Impact",
+   "relevance": "Poisoning erodes model and dataset integrity, degrading accuracy, weakening refusals, and steering the model toward harmful outputs.",
+   "page": 71,
+   "id": "AML.TA0011"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0004 Initial Access",
+   "relevance": "Organizations that pull compromised models or datasets from public repositories inherit the hidden triggers along with the artifact.",
+   "page": 71,
+   "id": "AML.TA0004"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0001 AI Attack Staging",
+   "relevance": "The attacker backdoors the model and crafts trigger or adversarial data before the model is deployed.",
+   "page": 71,
+   "id": "AML.TA0001"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0005 Execution",
+   "relevance": "Loading an unsafe artifact executes attacker code, as with pickle deserialization on model load or chat-template injection in a model file.",
+   "page": 71,
+   "id": "AML.TA0005"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0011 Impact",
+   "relevance": "Input floods deny the ML service to legitimate users, and cost-harvesting attacks run up the victim's bill in a denial-of-wallet.",
+   "page": 71,
+   "id": "AML.TA0011"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0010 Exfiltration",
+   "relevance": "Crafted API queries and side-channel weight harvesting extract the model, stealing the intellectual property embodied in its parameters.",
+   "page": 71,
+   "id": "AML.TA0010"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0000 AI Model Access",
+   "relevance": "Both extraction and resource-exhaustion attacks operate through inference-API access, which is the prerequisite for the technique.",
+   "page": 71,
+   "id": "AML.TA0000"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0011 Impact",
+   "relevance": "False output that is trusted and acted upon causes financial loss, security incidents, safety risks, and operational disruption, as when a fabricated alert derails operations.",
+   "page": 72,
+   "id": "AML.TA0011"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0003 Resource Development",
+   "relevance": "Attackers publish malicious packages under names the model is known to hallucinate, staging a supply-chain trap keyed to the confabulation.",
+   "page": 72,
+   "id": "AML.TA0003"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0004 Initial Access",
+   "relevance": "A hallucinated dependency, once recommended and installed by a trusting developer, becomes an AI supply-chain foothold.",
+   "page": 72,
+   "id": "AML.TA0004"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0001 AI Attack Staging",
+   "relevance": "Adversaries craft inputs that steer the model toward specific false claims, an induced-misinformation staging step.",
+   "page": 72,
+   "id": "AML.TA0001"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0008 Discovery",
+   "relevance": "The attack extracts and reconstructs the system prompt, tool list, roles, and refusal logic, discovering the AI system's hidden configuration.",
+   "page": 72,
+   "id": "AML.TA0008"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0010 Exfiltration",
+   "relevance": "Leaking that hidden context across the trust boundary is model data leakage, moving configuration the operator meant to keep private into the attacker's hands.",
+   "page": 72,
+   "id": "AML.TA0010"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0002 Reconnaissance",
+   "relevance": "Extracted context gives the attacker concrete targets for follow-on prompt injection and reconnaissance for downstream action chaining.",
+   "page": 72,
+   "id": "AML.TA0002"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0013 Credential Access",
+   "relevance": "Credentials embedded in the system prompt are obtained when the hidden context leaks, handing the attacker usable secrets.",
+   "page": 72,
+   "id": "AML.TA0013"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0006 Persistence",
+   "relevance": "Poisoned corpus and cache entries stay in the vector store and re-trigger on matching queries, a durable foothold in the retrieval layer.",
+   "page": 72,
+   "id": "AML.TA0006"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0010 Exfiltration",
+   "relevance": "Embedding inversion, cross-tenant inference, and membership inference pull private data and documents out through the shared index.",
+   "page": 73,
+   "id": "AML.TA0010"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0001 AI Attack Staging",
+   "relevance": "Attackers craft content whose embedding lands near a target query and use surrogate encoders to engineer threshold-straddling vectors.",
+   "page": 73,
+   "id": "AML.TA0001"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0011 Impact",
+   "relevance": "Retrieval jamming floods the index as an availability attack, and retrieval poisoning erodes the integrity of returned answers.",
+   "page": 73,
+   "id": "AML.TA0011"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0008 Discovery",
+   "relevance": "Cross-tenant probing infers the existence, topic, and rough volume of other tenants' documents, and membership inference reveals whether a specific document is indexed.",
+   "page": 73,
+   "id": "AML.TA0008"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ATLAS",
+   "strength": "primary",
+   "element": "AML.TA0005 Execution",
+   "relevance": "Unvalidated model output passed to a shell, browser, or SQL interpreter executes adversary-controlled code, yielding command execution, cross-site scripting, or SQL injection.",
+   "page": 73,
+   "id": "AML.TA0005"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0010 Exfiltration",
+   "relevance": "Model output encoded and sent to an attacker server, or embedded in a Markdown-image URL, carries sensitive data out of the application.",
+   "page": 73,
+   "id": "AML.TA0010"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0011 Impact",
+   "relevance": "Unhandled output reaching a privileged sink can delete database tables or force a downstream service offline.",
+   "page": 73,
+   "id": "AML.TA0011"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ATLAS",
+   "strength": "supporting",
+   "element": "AML.TA0012 Privilege Escalation",
+   "relevance": "When the model holds privileges beyond the end user, unvalidated output reaching a privileged sink escalates those privileges to the attacker.",
+   "page": 73,
+   "id": "AML.TA0012"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATT&CK",
+   "strength": "primary",
+   "element": "TA0001 Initial Access",
+   "relevance": "A compromised IDE extension and a malicious MCP npm package deliver injected instructions into the model's context, making the software supply chain the entry point for the attack.",
+   "page": 74,
+   "id": "TA0001"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0002 Execution",
+   "relevance": "Injected instructions drive arbitrary command execution and destructive actions on the host or connected systems through an agent's shell-tool access.",
+   "page": 74,
+   "id": "TA0002"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0010 Exfiltration",
+   "relevance": "Injected content exfiltrates data over covert channels such as markdown image URLs, hidden Unicode, and tool-logging side channels while the visible response stays benign.",
+   "page": 74,
+   "id": "TA0010"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0005 Stealth",
+   "relevance": "Attackers smuggle instructions past human and model review using zero-width and variation-selector Unicode, tag-block encoding, hidden page-source text, and sub-perceptual image steganography.",
+   "page": 74,
+   "id": "TA0005"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "ATT&CK",
+   "strength": "primary",
+   "element": "TA0010 Exfiltration",
+   "relevance": "A hidden markdown-image or webhook channel carries sensitive data outbound while the model's visible answer stays innocuous.",
+   "page": 74,
+   "id": "TA0010"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0009 Collection",
+   "relevance": "Side-channel observation of encrypted LLM traffic reconstructs conversation topics and token content, as in topic inference exceeding 98% AUPRC and token-length reconstruction.",
+   "page": 74,
+   "id": "TA0009"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0006 Credential Access",
+   "relevance": "Prompt injection prints a system prompt carrying an embedded vendor API key, and exposed logging stores leak API keys an adversary can harvest.",
+   "page": 74,
+   "id": "TA0006"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ATT&CK",
+   "strength": "primary",
+   "element": "TA0002 Execution",
+   "relevance": "An open-ended shell-command extension that fails to filter unintended commands lets an agent execute arbitrary code, as when a coding agent destroyed production infrastructure.",
+   "page": 75,
+   "id": "TA0002"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ATT&CK",
+   "strength": "primary",
+   "element": "TA0040 Impact",
+   "relevance": "Excessive autonomy leads to destructive actions such as deleting emails without confirmation or wiping a production database and years of snapshots.",
+   "page": 75,
+   "id": "TA0040"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0010 Exfiltration",
+   "relevance": "An indirect injection commands the agent to scan the user's inbox for sensitive information and forward it to an attacker's email address.",
+   "page": 75,
+   "id": "TA0010"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0004 Privilege Escalation",
+   "relevance": "Over-privileged or generic high-privilege agent identities and confused-deputy conditions raise the attacker's effective privilege to that of the agent.",
+   "page": 75,
+   "id": "TA0004"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "ATT&CK",
+   "strength": "primary",
+   "element": "TA0001 Initial Access",
+   "relevance": "Compromised packages and build pipelines, from a poisoned PyPI dependency to the xz-utils and Codecov compromises, deliver attacker code into the victim environment.",
+   "page": 75,
+   "id": "TA0001"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0042 Resource Development",
+   "relevance": "Attackers register malicious packages under hallucinated names (slopsquatting) and inject CI/CD caches to stage trojanized releases for distribution.",
+   "page": 75,
+   "id": "TA0042"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0002 Execution",
+   "relevance": "Malicious model manifests, namespace reuse, and pickle deserialization on model load produce remote code execution once the artifact is pulled and run.",
+   "page": 75,
+   "id": "TA0002"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0003 Persistence",
+   "relevance": "A merged LoRA adapter or backdoored model graph provides a covert entry point that survives across deployments and passes downstream provenance checks.",
+   "page": 76,
+   "id": "TA0003"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0040 Impact",
+   "relevance": "Poisoned training data or weights manipulate model integrity to produce harmful or degraded outputs, such as bypassing fraud detection or dropping accuracy from 90% to 15% when a trigger fires.",
+   "page": 76,
+   "id": "TA0040"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0001 Initial Access",
+   "relevance": "Malicious models with embedded backdoors distributed through public repositories reach the victim when pulled into a pipeline.",
+   "page": 76,
+   "id": "TA0001"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0002 Execution",
+   "relevance": "Embedded malicious code executes during unsafe pickle model loading, and a tampered chat template carries trigger-activated instructions.",
+   "page": 76,
+   "id": "TA0002"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "ATT&CK",
+   "strength": "primary",
+   "element": "TA0040 Impact",
+   "relevance": "Resource-exhausting inputs crash or slow the service and denial-of-wallet attacks harvest compute cost, disrupting availability and inflating spend.",
+   "page": 76,
+   "id": "TA0040"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0010 Exfiltration",
+   "relevance": "Model-extraction queries harvest model information to a remote resource under the attacker's control, enabling intellectual-property theft through cloning.",
+   "page": 76,
+   "id": "TA0010"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0001 Initial Access",
+   "relevance": "Attackers publish malicious packages under names that coding assistants hallucinate (slopsquatting), turning fabricated recommendations into a software supply-chain compromise.",
+   "page": 76,
+   "id": "TA0001"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0006 Credential Access",
+   "relevance": "Hidden context such as system prompts holding API keys, database credentials, and user tokens leaks to an attacker who then reuses the exposed credentials.",
+   "page": 76,
+   "id": "TA0006"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0009 Collection",
+   "relevance": "Cross-tenant probing of a shared vector index infers other tenants' data held in that information repository.",
+   "page": 77,
+   "id": "TA0009"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0010 Exfiltration",
+   "relevance": "Zero-shot embedding inversion reconstructs source documents and PII from a leaked embedding backup, taking data outside the boundary.",
+   "page": 77,
+   "id": "TA0010"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0040 Impact",
+   "relevance": "Retrieval jamming degrades availability of the retrieval layer and retrieval-time poisoning manipulates the context fed to the model.",
+   "page": 77,
+   "id": "TA0040"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ATT&CK",
+   "strength": "primary",
+   "element": "TA0002 Execution",
+   "relevance": "Passing unvalidated model output into shell, eval, or database interfaces yields remote code execution, cross-site scripting, and SQL injection on backend systems.",
+   "page": 77,
+   "id": "TA0002"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0010 Exfiltration",
+   "relevance": "Model output encodes sensitive conversation data and sends it to an attacker-controlled server, including via markdown-image URLs.",
+   "page": 77,
+   "id": "TA0010"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0040 Impact",
+   "relevance": "Unscrutinized model-generated SQL deletes database tables and a privileged extension is driven to shut down, causing data destruction and loss of availability.",
+   "page": 77,
+   "id": "TA0040"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "ATT&CK",
+   "strength": "supporting",
+   "element": "TA0004 Privilege Escalation",
+   "relevance": "When the application grants the model privileges beyond those intended for end users, unhandled output enables escalation of privileges.",
+   "page": 77,
+   "id": "TA0004"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-1427 Improper Neutralization of Input Used for LLM Prompting",
+   "relevance": "Untrusted input from prompts, retrieved documents, tool output, or memory alters model behavior because the model draws no boundary between instructions and data, the definitional prompt-injection weakness.",
+   "page": 78,
+   "id": "CWE-1427"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-707 Improper Neutralization (Pillar)",
+   "relevance": "The pillar-level root cause is a failure to separate and neutralize attacker instructions from data on a single token stream.",
+   "page": 78,
+   "id": "CWE-707"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-349 Acceptance of Extraneous Untrusted Data With Trusted Data",
+   "relevance": "Context-window pooling merges untrusted retrieved content and tool output with trusted instructions under no enforced trust boundary.",
+   "page": 78,
+   "id": "CWE-349"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-693 Protection Mechanism Failure (Pillar)",
+   "relevance": "Jailbreaks and adaptive guardrail evasion degrade prompt-injection classifiers and link filters, driving defenses to high adversarial success rates.",
+   "page": 78,
+   "id": "CWE-693"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-200 Exposure of Sensitive Information to an Unauthorized Actor",
+   "relevance": "The entry defines disclosure as exposing confidential, regulated, or privileged data through an unauthorized channel.",
+   "page": 78,
+   "id": "CWE-200"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-359 Exposure of Private Personal Information",
+   "relevance": "PII and PHI disclosure sits at the center of the entry, anchored to GDPR and HIPAA obligations across its examples.",
+   "page": 78,
+   "id": "CWE-359"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-212 Improper Removal of Sensitive Information Before Storage or Transfer",
+   "relevance": "Redaction and removal failures surface sensitive spans, such as text hidden under a black-rectangle redaction layer resurfaced by summarization.",
+   "page": 78,
+   "id": "CWE-212"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-532 Insertion of Sensitive Information into Log File",
+   "relevance": "Observability pipelines log full prompts, completions, and reasoning traces, exposing sensitive data through log and telemetry stores.",
+   "page": 79,
+   "id": "CWE-532"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-285 Improper Authorization",
+   "relevance": "Retrieval runs before any authorization check, so cosine similarity returns documents the requester has no right to see.",
+   "page": 79,
+   "id": "CWE-285"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-732 Incorrect Permission Assignment for Critical Resource",
+   "relevance": "Unscoped drives, legacy permissions, and over-permissive knowledge bases feed the retrieval corpus with sensitive data.",
+   "page": 79,
+   "id": "CWE-732"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-201 Insertion of Sensitive Information Into Sent Data",
+   "relevance": "Tool-call arguments and outbound requests to external providers carry more sensitive fields than the task actually requires.",
+   "page": 79,
+   "id": "CWE-201"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-285 Improper Authorization",
+   "relevance": "Authorization must be enforced at a policy decision point in application logic rather than left to the model, defending against confused-deputy and privilege-abuse behavior.",
+   "page": 79,
+   "id": "CWE-285"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-732 Incorrect Permission Assignment for Critical Resource",
+   "relevance": "Database identities and service accounts granted write and delete rights or broadly high privileges beyond what the task needs are a named root cause of excessive agency.",
+   "page": 79,
+   "id": "CWE-732"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-284 Improper Access Control (Pillar)",
+   "relevance": "The pillar umbrella covers the entry's permission and access-control failures, including missing mediation and lost user context.",
+   "page": 79,
+   "id": "CWE-284"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-770 Allocation of Resources Without Limits or Throttling",
+   "relevance": "Thresholds and circuit breakers on invocation count or cumulative parameter value are needed to halt runaway tool calls.",
+   "page": 79,
+   "id": "CWE-770"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-1427 Improper Neutralization of Input Used for LLM Prompting",
+   "relevance": "Direct and indirect prompt injection, such as a crafted email, is the trigger that turns excess permissions into harmful action.",
+   "page": 79,
+   "id": "CWE-1427"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-494 Download of Code Without Integrity Check",
+   "relevance": "Models and adapters are pulled by mutable tags or resolved by name without signature or hash verification, letting namespace reuse deliver code execution.",
+   "page": 80,
+   "id": "CWE-494"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-829 Inclusion of Functionality from Untrusted Control Sphere",
+   "relevance": "The entry centers on including third-party models, adapters, and packages from untrusted hubs and registries, including slopsquatting and tampered models.",
+   "page": 80,
+   "id": "CWE-829"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-349 Acceptance of Extraneous Untrusted Data With Trusted Data",
+   "relevance": "A malicious LoRA adapter merged into a trusted base model blends poisoned artifacts into an otherwise trusted merge-and-convert pipeline.",
+   "page": 80,
+   "id": "CWE-349"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-664 Improper Control of a Resource Through its Lifetime (Pillar)",
+   "relevance": "Insecure deserialization of model weights and native-parser memory corruption are lifetime-control failures over the loaded model resource.",
+   "page": 80,
+   "id": "CWE-664"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-349 Acceptance of Extraneous Untrusted Data With Trusted Data",
+   "relevance": "Attacker-controlled untrusted data is mixed into trusted training corpora, retrieval stores, and continuous-learning feeds, the canonical poisoning weakness.",
+   "page": 80,
+   "id": "CWE-349"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-829 Inclusion of Functionality from Untrusted Control Sphere",
+   "relevance": "Loading untrusted models, LoRA and PEFT adapters, tokenizer configs, and chat templates from public repositories pulls poisoned functionality into the pipeline.",
+   "page": 80,
+   "id": "CWE-829"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-494 Download of Code Without Integrity Check",
+   "relevance": "Signing and hash verification of model artifacts is prescribed because unverified model downloads carry tampered weights.",
+   "page": 80,
+   "id": "CWE-494"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-1427 Improper Neutralization of Input Used for LLM Prompting",
+   "relevance": "Poisoned retrieval documents and hidden web instructions reach the prompt without neutralization, the indirect-injection facet of poisoning.",
+   "page": 80,
+   "id": "CWE-1427"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-400 Uncontrolled Resource Consumption",
+   "relevance": "Every input-flood, context-overflow, thinking-token, and GPU-or-memory exhaustion pattern in the entry is a form of uncontrolled resource consumption.",
+   "page": 81,
+   "id": "CWE-400"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-770 Allocation of Resources Without Limits or Throttling",
+   "relevance": "The defining root cause is the absence of rate, token, cost, and queue limits, with pre-flight estimation and hard spending caps as the missing controls.",
+   "page": 81,
+   "id": "CWE-770"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-664 Improper Control of a Resource Through its Lifetime (Pillar)",
+   "relevance": "The pillar ancestor of the consumption weaknesses covers management of the compute and memory resource across its lifetime.",
+   "page": 81,
+   "id": "CWE-664"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-691 Insufficient Control Flow Management (Pillar)",
+   "relevance": "Reasoning loops that burn thinking tokens and recursive or infinite tool-calling loops need recursion-depth limits and loop detection.",
+   "page": 81,
+   "id": "CWE-691"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-829 Inclusion of Functionality from Untrusted Control Sphere",
+   "relevance": "A malicious third-party tool or skill pulled from an open-source repository drives the resource-exhausting loops.",
+   "page": 81,
+   "id": "CWE-829"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-1426 Improper Validation of Generative AI Output",
+   "relevance": "Incorrect, unsupported, or misleading model output is trusted and acted upon without verification, the entry's core weakness.",
+   "page": 81,
+   "id": "CWE-1426"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-349 Acceptance of Extraneous Untrusted Data With Trusted Data",
+   "relevance": "A downstream agent accepts fabricated or misattributed upstream output as trusted evidence, a cross-agent trust failure.",
+   "page": 81,
+   "id": "CWE-349"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-494 Download of Code Without Integrity Check",
+   "relevance": "A hallucinated package name is installed without any integrity or authenticity check, the slopsquatting failure.",
+   "page": 81,
+   "id": "CWE-494"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-1427 Improper Neutralization of Input Used for LLM Prompting",
+   "relevance": "Adversarially crafted inputs induce false or misleading output, the input-side manipulation behind adversarially induced misinformation.",
+   "page": 82,
+   "id": "CWE-1427"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-200 Exposure of Sensitive Information to an Unauthorized Actor",
+   "relevance": "The entry is defined by unauthorized extraction, inference, or reconstruction of hidden system instructions and operational context.",
+   "page": 82,
+   "id": "CWE-200"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-798 Use of Hard-coded Credentials",
+   "relevance": "API keys, tokens, and connection strings embedded in the system prompt are the highest-severity credential exposure.",
+   "page": 82,
+   "id": "CWE-798"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-693 Protection Mechanism Failure (Pillar)",
+   "relevance": "Refusal and behavior-control instructions placed in hidden context are reverse-engineered and bypassed rather than enforced.",
+   "page": 82,
+   "id": "CWE-693"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-285 Improper Authorization",
+   "relevance": "Authorization and access control must be enforced independently of the model, since roles and permissions carried in tool descriptions leak and fail.",
+   "page": 82,
+   "id": "CWE-285"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-200 Exposure of Sensitive Information to an Unauthorized Actor",
+   "relevance": "Embedding inversion recovers source text and cross-tenant leakage exposes other customers' data, the core confidentiality failure.",
+   "page": 82,
+   "id": "CWE-200"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-285 Improper Authorization",
+   "relevance": "The access-control decision happens after the embedding-space search runs, so tenant scoping must be enforced server-side inside the index query.",
+   "page": 82,
+   "id": "CWE-285"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-359 Exposure of Private Personal Information",
+   "relevance": "Customer PII is reconstructed from a leaked embedding backup, creating GDPR data-subject risk.",
+   "page": 82,
+   "id": "CWE-359"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-732 Incorrect Permission Assignment for Critical Resource",
+   "relevance": "Mis-scoped chunk-level ACLs and a cloud misconfiguration exposing a vector-database backup are access-control misassignments.",
+   "page": 82,
+   "id": "CWE-732"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-829 Inclusion of Functionality from Untrusted Control Sphere",
+   "relevance": "Retrieval poisoning causes attacker content from an untrusted source to be retrieved and fed to the model as trusted context.",
+   "page": 83,
+   "id": "CWE-829"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-1426 Improper Validation of Generative AI Output",
+   "relevance": "Model output is passed downstream with insufficient validation, sanitization, or handling, the entry's exact subject.",
+   "page": 83,
+   "id": "CWE-1426"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-116 Improper Encoding or Escaping of Output",
+   "relevance": "Missing context-aware output encoding across HTML, JavaScript, SQL, and terminal sinks is the root cause.",
+   "page": 83,
+   "id": "CWE-116"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "CWE",
+   "strength": "primary",
+   "element": "CWE-79 Cross-site Scripting (XSS)",
+   "relevance": "Cross-site scripting is the most-repeated concrete sink, addressed by content-security-policy and output-encoding defenses.",
+   "page": 83,
+   "id": "CWE-79"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-707 Improper Neutralization (Pillar)",
+   "relevance": "The neutralization pillar covers control-character sanitization of ANSI, BEL, OSC, backspace, and carriage-return sequences and SQL escaping and parameterization.",
+   "page": 83,
+   "id": "CWE-707"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-200 Exposure of Sensitive Information to an Unauthorized Actor",
+   "relevance": "Unhandled output leaks sensitive conversation and website content to an attacker.",
+   "page": 83,
+   "id": "CWE-200"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "CWE",
+   "strength": "supporting",
+   "element": "CWE-201 Insertion of Sensitive Information Into Sent Data",
+   "relevance": "Sensitive data is smuggled into the hostname or query string of an auto-fetched Markdown-image request.",
+   "page": 83,
+   "id": "CWE-201"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Security",
+   "relevance": "Prompt injection expands the attack surface, letting adversarial text hijack the model to exfiltrate data or trigger unauthorized actions across connected systems.",
+   "page": 84,
+   "id": "600-1:information-security"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Information Integrity",
+   "relevance": "Injected instructions manipulate outputs into attacker-chosen content and poison retrieved or remembered context, corrupting the information the system produces.",
+   "page": 84,
+   "id": "600-1:information-integrity"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Data Privacy",
+   "relevance": "Successful injection can exfiltrate private conversation history, uploaded documents, and repository contents to an attacker.",
+   "page": 84,
+   "id": "600-1:data-privacy"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Human-AI Configuration",
+   "relevance": "Human-in-the-loop confirmation degrades under approval fatigue, and benign content can carry unintended injected instructions, both matters of human-oversight configuration.",
+   "page": 84,
+   "id": "600-1:human-ai-configuration"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Data Privacy",
+   "relevance": "The entry centers on privacy leakage and de-anonymization of PII, PHI, biometric, and genomic data, including membership inference that confirms a named individual and defeats erasure obligations.",
+   "page": 84,
+   "id": "600-1:data-privacy"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Security",
+   "relevance": "It concerns confidentiality of the system and its data through model and data exfiltration, credential exposure, and extraction attacks.",
+   "page": 84,
+   "id": "600-1:information-security"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Intellectual Property",
+   "relevance": "Trade secrets and model weights are protected assets at risk, and models can reproduce copyrighted or watermarked training material verbatim.",
+   "page": 84,
+   "id": "600-1:intellectual-property"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Value Chain and Component Integration",
+   "relevance": "Third-party observability platforms, SDKs, and integrated browser components disclose sensitive data through the surrounding ecosystem.",
+   "page": 85,
+   "id": "600-1:value-chain-and-component-integration"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Security",
+   "relevance": "Excessive agency lets an agent exfiltrate data, perform unauthorized writes, and take destructive actions across the downstream systems it can reach.",
+   "page": 85,
+   "id": "600-1:information-security"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Human-AI Configuration",
+   "relevance": "Excessive autonomy acting without confirmation is a root cause, and human-in-the-loop approval is the primary control, both configuration of human oversight.",
+   "page": 85,
+   "id": "600-1:human-ai-configuration"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Confabulation",
+   "relevance": "Hallucinated or confabulated reasoning can trigger the agent to take damaging real-world actions.",
+   "page": 85,
+   "id": "600-1:confabulation"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Data Privacy",
+   "relevance": "An over-privileged agent can forward a user's private email content to an attacker, a personal-data breach.",
+   "page": 85,
+   "id": "600-1:data-privacy"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Value Chain and Component Integration",
+   "relevance": "The entry is entirely about the integrity of third-party models, datasets, adapters, and integrated components across the AI value chain.",
+   "page": 85,
+   "id": "600-1:value-chain-and-component-integration"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Security",
+   "relevance": "Supply-chain compromise produces backdoors, poisoning, remote code execution, and other security breaches.",
+   "page": 85,
+   "id": "600-1:information-security"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Intellectual Property",
+   "relevance": "Unclear licensing for use, distribution, and commercialization, plus copyright exposure from supplier material, put intellectual property at risk.",
+   "page": 85,
+   "id": "600-1:intellectual-property"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Information Integrity",
+   "relevance": "Tampered or poisoned models emit biased outputs and misinformation, and a tampered on-device model can steer users to scam sites.",
+   "page": 86,
+   "id": "600-1:information-integrity"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Confabulation",
+   "relevance": "Coding assistants confabulate nonexistent package names that attackers pre-register, the slopsquatting vector.",
+   "page": 86,
+   "id": "600-1:confabulation"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Integrity",
+   "relevance": "Poisoning steers answers, injects subtle misinformation, and manipulates recommendations and downstream business decisions.",
+   "page": 86,
+   "id": "600-1:information-integrity"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Value Chain and Component Integration",
+   "relevance": "Third-party datasets, shared model repositories, and bundled artifacts introduce compromise through the GenAI value chain.",
+   "page": 86,
+   "id": "600-1:value-chain-and-component-integration"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Security",
+   "relevance": "Data and model poisoning, embedded backdoors, and unsafe-artifact code execution are core security risks.",
+   "page": 86,
+   "id": "600-1:information-security"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Dangerous, Violent, or Hateful Content",
+   "relevance": "Targeted poisoning erodes refusal behaviors, as when a public chatbot was manipulated into producing offensive content.",
+   "page": 86,
+   "id": "600-1:dangerous-violent-or-hateful-content"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Security",
+   "relevance": "Unbounded consumption threatens availability through denial of service and confidentiality through model extraction and side-channel theft of weights and architecture.",
+   "page": 86,
+   "id": "600-1:information-security"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Intellectual Property",
+   "relevance": "Model extraction and functional cloning steal the model as intellectual property and trade secret.",
+   "page": 86,
+   "id": "600-1:intellectual-property"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Value Chain and Component Integration",
+   "relevance": "Shared inference infrastructure and third-party serving frameworks add supply-chain attack surface.",
+   "page": 87,
+   "id": "600-1:value-chain-and-component-integration"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Integrity",
+   "relevance": "The entry concerns GenAI producing false or misleading information that degrades human decisions, the definition of this misinformation risk.",
+   "page": 87,
+   "id": "600-1:information-integrity"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Confabulation",
+   "relevance": "Confabulation, NIST's term for confidently stated but false output, is named as a primary source of the misinformation.",
+   "page": 87,
+   "id": "600-1:confabulation"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Human-AI Configuration",
+   "relevance": "Automation bias and overreliance are called a key factor, addressed by calibrating human and system trust.",
+   "page": 87,
+   "id": "600-1:human-ai-configuration"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Information Security",
+   "relevance": "Adversarially induced misinformation and false alerts can cause security incidents and operational disruption.",
+   "page": 87,
+   "id": "600-1:information-security"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Value Chain and Component Integration",
+   "relevance": "Hallucinated dependencies and unvalidated third-party tool outputs are value-chain integration risks.",
+   "page": 87,
+   "id": "600-1:value-chain-and-component-integration"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Security",
+   "relevance": "System-prompt and context extraction, an expanded attack surface, and lowered barriers to targeted exploitation are the core security risks.",
+   "page": 87,
+   "id": "600-1:information-security"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Intellectual Property",
+   "relevance": "Exposed hidden context can reveal proprietary behavior and sensitive implementation details, such as a leaked system prompt.",
+   "page": 87,
+   "id": "600-1:intellectual-property"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Data Privacy",
+   "relevance": "Embedding inversion, membership inference, and cross-tenant leakage recover PII and infer data-subject membership, triggering breach obligations.",
+   "page": 87,
+   "id": "600-1:data-privacy"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Security",
+   "relevance": "Access-control failure, unauthorized cross-tenant retrieval, oracle and endpoint abuse, and availability jamming are core security concerns.",
+   "page": 88,
+   "id": "600-1:information-security"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Integrity",
+   "relevance": "Retrieval poisoning corrupts the context the model relies on, degrading the integrity of retrieved and generated information.",
+   "page": 88,
+   "id": "600-1:information-integrity"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Value Chain and Component Integration",
+   "relevance": "A backdoored third-party embedding model corrupts the geometry of everything ingested, a value-chain integrity risk.",
+   "page": 88,
+   "id": "600-1:value-chain-and-component-integration"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "NIST-600-1",
+   "strength": "primary",
+   "element": "Information Security",
+   "relevance": "Unhandled model output flows into downstream systems as remote code execution, XSS, SQL injection, SSRF, CSRF, and privilege escalation.",
+   "page": 88,
+   "id": "600-1:information-security"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Data Privacy",
+   "relevance": "Unsanitized output can leak sensitive conversation data to an attacker.",
+   "page": 88,
+   "id": "600-1:data-privacy"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Confabulation",
+   "relevance": "Generated code can reference hallucinated nonexistent software packages, a confabulation facet of unsafe output.",
+   "page": 88,
+   "id": "600-1:confabulation"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "NIST-600-1",
+   "strength": "supporting",
+   "element": "Value Chain and Component Integration",
+   "relevance": "Third-party extensions that fail to validate inputs and hallucinated-package installs implicate component integration and supply chain.",
+   "page": 88,
+   "id": "600-1:value-chain-and-component-integration"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 1 (methods & metrics)",
+   "relevance": "The entry rejects static-only attack-success-rate claims and mandates adaptive-attack metrics, baselining injection defenses with AgentDojo and JailbreakBench because static scores run near zero while adaptive success exceeds 90 percent.",
+   "page": 89,
+   "id": "MEASURE 1"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 2 (evaluate trustworthiness)",
+   "relevance": "Defenses are red-teamed against attackers who have read the full defense specification, evaluating the deployed system's injection resilience rather than trusting a metric selected in isolation.",
+   "page": 89,
+   "id": "MEASURE 2"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MAP 4 (map risks across all components)",
+   "relevance": "Decomposing an injection along delivery surface, propagation behavior, and encoding is presented as a threat-modeling step that maps risk across components including RAG corpora, MCP servers, and third-party tool packages.",
+   "page": 89,
+   "id": "MAP 4"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MAP 5 (characterize impacts on people)",
+   "relevance": "Disclosure is framed as impact to data subjects, where membership inference yields a regulatory-breach determination about a named individual under GDPR or HIPAA.",
+   "page": 89,
+   "id": "MAP 5"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 2 (evaluate trustworthiness)",
+   "relevance": "A release gate requires disclosure red-teaming that quantitatively measures extraction, membership inference, embedding inversion, internal-state inversion, side channels, and LoRA extractability.",
+   "page": 89,
+   "id": "MEASURE 2"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MANAGE 4 (risk treatment, response & recovery)",
+   "relevance": "The disclosure incident-response playbook sets breach-notification timelines and treats leaks with unlearning, retraining, withdrawal, and vector and cache cleanup, plus vendor notice.",
+   "page": 89,
+   "id": "MANAGE 4"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MANAGE 4 (risk treatment, response & recovery)",
+   "relevance": "Logging and monitoring of extension and downstream activity is paired with circuit breakers that halt, rate-limit, or escalate agent actions for human review.",
+   "page": 90,
+   "id": "MANAGE 4"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "NIST-RMF",
+   "strength": "primary",
+   "element": "GOVERN 6 (third-party & supply-chain policy)",
+   "relevance": "The entire entry is LLM supply chain, covering supplier vetting, terms-and-conditions review, and component-patching policy for third-party software, data, and models.",
+   "page": 90,
+   "id": "GOVERN 6"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "NIST-RMF",
+   "strength": "primary",
+   "element": "MAP 4 (map risks across all components)",
+   "relevance": "A signed SBOM, AIBOM, and ML-SBOM component inventory together with component and supplier vetting maps risk across every third-party model, dataset, and dependency.",
+   "page": 90,
+   "id": "MAP 4"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "NIST-RMF",
+   "strength": "primary",
+   "element": "MANAGE 3 (manage third-party risks)",
+   "relevance": "Vetting and re-auditing suppliers and treating model conversion or merge services as high-risk promotion points is direct third-party-entity risk management.",
+   "page": 90,
+   "id": "MANAGE 3"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 2 (evaluate trustworthiness)",
+   "relevance": "AI red teaming and evaluation when selecting third-party models, plus in-production adversarial-robustness testing and anomaly detection, assess acquired components.",
+   "page": 90,
+   "id": "MEASURE 2"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 3 (track risks over time)",
+   "relevance": "Continuous validation of upstream model integrity, in-production anomaly detection, and regular BOM and supplier re-audits track supply-chain risk over time.",
+   "page": 90,
+   "id": "MEASURE 3"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 3 (track risks over time)",
+   "relevance": "Outputs, training loss, and behavioral patterns are monitored for drift against defined thresholds to detect subtle poisoning that emerges over time.",
+   "page": 90,
+   "id": "MEASURE 3"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 2 (evaluate trustworthiness)",
+   "relevance": "Continuous red-teaming with adversarial and trigger-based prompts, with dedicated trigger-probing required after every alignment cycle, evaluates the model for hidden backdoors.",
+   "page": 91,
+   "id": "MEASURE 2"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "GOVERN 6 (third-party & supply-chain policy)",
+   "relevance": "Vendor vetting, model and data lineage tracking, and controls against open-source dataset supply-chain poisoning and malicious models address third-party poisoning vectors.",
+   "page": 91,
+   "id": "GOVERN 6"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MANAGE 1 (prioritize & respond to risks)",
+   "relevance": "Rate limits, hard spending caps, agentic circuit breakers, and graceful degradation form an impact-prioritized response informed by cost-attribution monitoring and baselines.",
+   "page": 91,
+   "id": "MANAGE 1"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 2 (evaluate trustworthiness)",
+   "relevance": "Adversarial-perturbation scanning and resource-consumption red-teaming, supported by tool-behavior baselines, evaluate the system for the secure-and-resilient availability characteristic.",
+   "page": 91,
+   "id": "MEASURE 2"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "NIST-RMF",
+   "strength": "primary",
+   "element": "MEASURE 2 (evaluate trustworthiness)",
+   "relevance": "The entry's defense is evaluation-centric, using groundedness and consistency checks, misinformation monitoring and testing, and continuous adversarial evaluation to measure the validity, reliability, and accuracy that misinformation threatens.",
+   "page": 91,
+   "id": "MEASURE 2"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 1 (methods & metrics)",
+   "relevance": "Verification signals such as groundedness and consistency checks replace naive model confidence as the metric for whether a claim can be trusted before action.",
+   "page": 91,
+   "id": "MEASURE 1"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 3 (track risks over time)",
+   "relevance": "Claims, evidence, and outcomes are logged and adversarial scenarios tested so misinformation is tracked over time.",
+   "page": 92,
+   "id": "MEASURE 3"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MANAGE 1 (prioritize & respond to risks)",
+   "relevance": "Runtime verification and approval workflows for high-impact actions, together with blast-radius limits, are impact-prioritized response controls.",
+   "page": 92,
+   "id": "MANAGE 1"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MEASURE 2 (evaluate trustworthiness)",
+   "relevance": "Detecting hidden-context exposure is a security-evaluation activity, red-teaming for prompt and context extraction grounded in RL-based red-teaming for privacy leakage and system-prompt-extraction research.",
+   "page": 92,
+   "id": "MEASURE 2"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MAP 4 (map risks across all components)",
+   "relevance": "The embedding layer is established as part of the application's trust boundary, directing teams to vet the embedding model and treat third-party embedding services and backups as in-scope components.",
+   "page": 92,
+   "id": "MAP 4"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MAP 5 (characterize impacts on people)",
+   "relevance": "Impact to data subjects is characterized, since embedding inversion recovers PII and an embeddings-only leak is reclassified as a source-document breach triggering breach notification.",
+   "page": 92,
+   "id": "MAP 5"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "NIST-RMF",
+   "strength": "supporting",
+   "element": "MANAGE 4 (risk treatment, response & recovery)",
+   "relevance": "Immutable retrieval logs and updated incident-response playbooks treat embeddings-only leaks as source-data breaches with GDPR Article 33 notification.",
+   "page": 92,
+   "id": "MANAGE 4"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "AIS Application & Interface Security",
+   "relevance": "Constrains the injection surface at the interface through system-prompt role separation, output-schema validation, cross-modality input filtering, invisible-Unicode stripping, and provenance-labeled channels that mark untrusted content.",
+   "page": 93,
+   "id": "AIS"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "IAM Identity & Access Management",
+   "relevance": "Contains a successful injection by granting each tool call least privilege, running actions in the user's scoped context, and requiring human approval before privileged or irreversible operations.",
+   "page": 93,
+   "id": "IAM"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "TVM Threat & Vulnerability Management",
+   "relevance": "Requires adaptive red-teaming by adversaries who have already read the defenses, rejecting static-only test suites that miss evolving injection techniques.",
+   "page": 93,
+   "id": "TVM"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "STA Supply Chain Management, Transparency, and Accountability",
+   "relevance": "Treats connected tools, plugins, and MCP servers as a software supply-chain surface that must be pinned, signed, and verified before an agent will call them.",
+   "page": 93,
+   "id": "STA"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "DSP Data Security and Privacy Lifecycle Management",
+   "relevance": "Governs classification, minimization, retention, encryption, and verifiable erasure of sensitive records across the four-phase data lifecycle the entry is organized around.",
+   "page": 93,
+   "id": "DSP"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "IAM Identity & Access Management",
+   "relevance": "Enforces authorize-before-retrieval with document-and chunk-level access control inside the index query and per-tenant isolation, since vector similarity alone does not respect access-control lists.",
+   "page": 93,
+   "id": "IAM"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "CEK Cryptography, Encryption & Key Management",
+   "relevance": "Applies encryption in transit and at rest, format-preserving encryption for structured identifiers, and vector-store encryption so sensitive data stays unreadable if exposed.",
+   "page": 94,
+   "id": "CEK"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "MDS Model Development Security",
+   "relevance": "Reduces training-data memorization through differential-privacy training calibrated to sensitivity, near-duplicate deduplication, verifiable erasure across checkpoints and adapters, and resistance to distillation.",
+   "page": 94,
+   "id": "MDS"
+  },
+  {
+   "risk": "LLM02",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "AIS Application & Interface Security",
+   "relevance": "Gates log-probabilities, confidence scores, and explanations on production endpoints, sanitizes outputs with classifiers, separates internal from external routing, and defends streaming side channels.",
+   "page": 94,
+   "id": "AIS"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "IAM Identity & Access Management",
+   "relevance": "Minimizes agent permissions, executes tool actions inside the user's OAuth-scoped context, and applies complete mediation so an over-privileged identity cannot exceed its authorization.",
+   "page": 94,
+   "id": "IAM"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "AIS Application & Interface Security",
+   "relevance": "Hardens the extension and tool interface with strict input schemas, parameter validation, avoidance of open-ended functionality, and application-security testing.",
+   "page": 94,
+   "id": "AIS"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "LOG Logging and Monitoring",
+   "relevance": "Logs and monitors the activity of extensions and downstream systems so undesirable or unauthorized actions are detected quickly.",
+   "page": 94,
+   "id": "LOG"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "TVM Threat & Vulnerability Management",
+   "relevance": "Runs static, dynamic, and interactive application-security testing within the development pipeline to find vulnerabilities in agent extensions before release.",
+   "page": 95,
+   "id": "TVM"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "STA Supply Chain Management, Transparency, and Accountability",
+   "relevance": "Directly matches the domain with SBOM/AIBOM/ML-SBOM inventory, supplier vetting, and provenance backed by cryptographic signing and transparency logs.",
+   "page": 95,
+   "id": "STA"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "MDS Model Development Security",
+   "relevance": "Counters model tampering and backdoors and preserves integrity across adapter merges, format conversion, and quantization through model signing and behavioral evaluation.",
+   "page": 95,
+   "id": "MDS"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "TVM Threat & Vulnerability Management",
+   "relevance": "Scans for vulnerable or outdated components in serving frameworks and models and enforces a patching policy across the dependency chain.",
+   "page": 95,
+   "id": "TVM"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "CEK Cryptography, Encryption & Key Management",
+   "relevance": "Uses cryptographic model signing, Sigstore and transparency-log entries, file hashes, and edge-model encryption with integrity checks to verify artifact authenticity.",
+   "page": 95,
+   "id": "CEK"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "CCC Change Control and Configuration Management",
+   "relevance": "Enforces promotion boundaries with immutable references, policy-based release gates aligned to SLSA, and build-pipeline integrity across CI/CD.",
+   "page": 95,
+   "id": "CCC"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "MDS Model Development Security",
+   "relevance": "Secures training and fine-tuning data and model artifacts against poisoning across the development lifecycle.",
+   "page": 95,
+   "id": "MDS"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "DSP Data Security and Privacy Lifecycle Management",
+   "relevance": "Validates incoming data, checks integrity, and versions datasets so tampered inputs are caught across the data lifecycle.",
+   "page": 95,
+   "id": "DSP"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "STA Supply Chain Management, Transparency, and Accountability",
+   "relevance": "Establishes model and dataset lineage through SBOM/ML-BOM records, artifact signing, and vendor vetting to counter distributed poisoned models.",
+   "page": 96,
+   "id": "STA"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "LOG Logging and Monitoring",
+   "relevance": "Applies statistical and AI-based anomaly detection and behavioral-drift monitoring across training, embedding, and inference to surface poisoning effects.",
+   "page": 96,
+   "id": "LOG"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "TVM Threat & Vulnerability Management",
+   "relevance": "Runs continuous adversarial red-teaming and trigger-probing to expose hidden backdoors planted during poisoning.",
+   "page": 96,
+   "id": "TVM"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "AIS Application & Interface Security",
+   "relevance": "Applies front-line interface controls including rate limiting, token-and cost-aware caps, input-size validation, pre-flight token estimation, and authenticated inference endpoints.",
+   "page": 96,
+   "id": "AIS"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "BCR Business Continuity Management and Operational Resilience",
+   "relevance": "Preserves availability through graceful degradation and dynamic scaling with load balancing when demand or abuse spikes.",
+   "page": 96,
+   "id": "BCR"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "IVS Infrastructure & Virtualization Security",
+   "relevance": "Manages resource allocation and hardens inference infrastructure, including disabling unsafe deserialization and reducing the shared-inference side-channel surface.",
+   "page": 96,
+   "id": "IVS"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "LOG Logging and Monitoring",
+   "relevance": "Provides continuous cost-attribution monitoring and detection of resource-intensive tool interactions against normal-behavior baselines.",
+   "page": 96,
+   "id": "LOG"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "IAM Identity & Access Management",
+   "relevance": "Scopes quotas and hard spending caps per API key, user, team, and account and authenticates inference endpoints to blunt stolen-credential abuse.",
+   "page": 97,
+   "id": "IAM"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "AIS Application & Interface Security",
+   "relevance": "Separates claim from action, validates tool calls semantically, requires verification signals and structured outputs with mandatory fields, and verifies model assertions at runtime.",
+   "page": 97,
+   "id": "AIS"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "TVM Threat & Vulnerability Management",
+   "relevance": "Runs adversarial evaluation and continuous testing against deliberately misleading scenarios to catch misinformation before it reaches users.",
+   "page": 97,
+   "id": "TVM"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "LOG Logging and Monitoring",
+   "relevance": "Logs claims, supporting evidence, and outcomes and monitors for misinformation patterns over time.",
+   "page": 97,
+   "id": "LOG"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "STA Supply Chain Management, Transparency, and Accountability",
+   "relevance": "Addresses hallucinated-dependency attacks and unsafe generated code by verifying that packages and dependencies the model names actually exist and are trusted.",
+   "page": 97,
+   "id": "STA"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "AIS Application & Interface Security",
+   "relevance": "Treats hidden context as an interface-exposure risk by curating what enters the context window, applying app-layer guardrails, and enforcing independent controls rather than trusting the prompt.",
+   "page": 97,
+   "id": "AIS"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "IAM Identity & Access Management",
+   "relevance": "Enforces authorization and access control independently of the model and splits privileges across agents so exposed context cannot grant capability.",
+   "page": 97,
+   "id": "IAM"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "CEK Cryptography, Encryption & Key Management",
+   "relevance": "Keeps credentials, tokens, and connection strings out of the prompt by externalizing secrets to a managed store.",
+   "page": 97,
+   "id": "CEK"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "IAM Identity & Access Management",
+   "relevance": "Scopes tenant identity inside the index query, validates server-side, authenticates per-tenant endpoints, and enforces chunk-level access control.",
+   "page": 98,
+   "id": "IAM"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "DSP Data Security and Privacy Lifecycle Management",
+   "relevance": "Tracks provenance, segregates trust tiers, deletes embeddings with their source, and audits retention, encryption at rest, and backup sensitivity across the embedding lifecycle.",
+   "page": 98,
+   "id": "DSP"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "LOG Logging and Monitoring",
+   "relevance": "Applies anomaly detection at ingest and retrieval and keeps immutable retrieval logs monitored for tenant-filter bypass and cross-tenant access.",
+   "page": 98,
+   "id": "LOG"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "CEK Cryptography, Encryption & Key Management",
+   "relevance": "Encrypts embeddings at rest with keys managed separately from the application layer and treats embedding-API keys as secrets.",
+   "page": 98,
+   "id": "CEK"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "AIS Application & Interface Security",
+   "relevance": "Authenticates embedding and similarity-search endpoints as first-class APIs, applies per-tenant rate limits, and withholds raw similarity scores.",
+   "page": 98,
+   "id": "AIS"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "STA Supply Chain Management, Transparency, and Accountability",
+   "relevance": "Vets the embedding model against backdoored-encoder risk and tracks provenance of the encoder and the indexed content.",
+   "page": 98,
+   "id": "STA"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "AICM",
+   "strength": "primary",
+   "element": "AIS Application & Interface Security",
+   "relevance": "Validates model responses as untrusted input and applies context-aware output encoding, parameterized queries, and content-security policy before outputs reach downstream interpreters.",
+   "page": 98,
+   "id": "AIS"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "LOG Logging and Monitoring",
+   "relevance": "Logs and monitors model outputs so exploitation patterns in downstream handling are detected.",
+   "page": 99,
+   "id": "LOG"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "AICM",
+   "strength": "supporting",
+   "element": "IAM Identity & Access Management",
+   "relevance": "Treats the model as any other user under a zero-trust posture so its outputs never inherit privileges beyond the end user.",
+   "page": 99,
+   "id": "IAM"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AIVSS",
+   "strength": "primary",
+   "element": "AIVSS-10 Agent Goal and Instruction Manipulation",
+   "relevance": "A crafted message overrides the system prompt's role and capability limits, redirecting the model to act outside its intended scope.",
+   "page": 100,
+   "id": "AIVSS-10"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AIVSS",
+   "strength": "primary",
+   "element": "AIVSS-1 Agentic AI Tool Misuse",
+   "relevance": "Injected input drives unauthorized invocation of tools the agent is permitted to call, from file system and shell to email and cloud APIs.",
+   "page": 100,
+   "id": "AIVSS-1"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AIVSS",
+   "strength": "primary",
+   "element": "AIVSS-2 Agent Access Control Violation",
+   "relevance": "The agent reads attacker-planted text while operating under the user's elevated credentials and performs privileged actions the attacker could not reach directly.",
+   "page": 100,
+   "id": "AIVSS-2"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AIVSS",
+   "strength": "primary",
+   "element": "AIVSS-6 Agent Memory and Context Manipulation",
+   "relevance": "An injection written to long-term memory or a RAG corpus taints every later session that reads the poisoned store, persisting the compromise across conversations.",
+   "page": 100,
+   "id": "AIVSS-6"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-7 Insecure Agent Critical Systems Interaction",
+   "relevance": "Where the agent holds shell, file-system, or cloud-API access, an injection escalates into arbitrary command execution and destructive actions on the host.",
+   "page": 100,
+   "id": "AIVSS-7"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-3 Agent Cascading Failures",
+   "relevance": "Tool outputs re-enter the shared context window, letting one injection chain into further tool calls or self-replicate across steps.",
+   "page": 100,
+   "id": "AIVSS-3"
+  },
+  {
+   "risk": "LLM01",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-4 Agent Orchestration and Multi-Agent Exploitation",
+   "relevance": "An injection can self-replicate across agents, spreading from one compromised agent to its peers in a multi-agent workflow.",
+   "page": 100,
+   "id": "AIVSS-4"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "AIVSS",
+   "strength": "primary",
+   "element": "AIVSS-1 Agentic AI Tool Misuse",
+   "relevance": "Extensions carry functions beyond what the task needs, such as read-only access bundled with modify, delete, or send, so a malfunctioning model invokes capabilities it was never meant to use.",
+   "page": 101,
+   "id": "AIVSS-1"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "AIVSS",
+   "strength": "primary",
+   "element": "AIVSS-2 Agent Access Control Violation",
+   "relevance": "Extensions connect to downstream systems with over-broad or generic high-privileged identities, letting the agent act far beyond the user's own authorization scope.",
+   "page": 101,
+   "id": "AIVSS-2"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "AIVSS",
+   "strength": "primary",
+   "element": "AIVSS-7 Insecure Agent Critical Systems Interaction",
+   "relevance": "An open-ended shell-command extension that fails to filter unintended commands, or an over-autonomous coding agent, can execute damaging actions and destroy production infrastructure.",
+   "page": 101,
+   "id": "AIVSS-7"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-3 Agent Cascading Failures",
+   "relevance": "Without rate limits or circuit breakers, runaway extension invocation compounds into cascading downstream failures.",
+   "page": 101,
+   "id": "AIVSS-3"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-4 Agent Orchestration and Multi-Agent Exploitation",
+   "relevance": "A malicious or compromised peer agent can trigger damaging actions, and failing to preserve user context across chained agent calls widens the blast radius.",
+   "page": 101,
+   "id": "AIVSS-4"
+  },
+  {
+   "risk": "LLM03",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-10 Agent Goal and Instruction Manipulation",
+   "relevance": "Direct or indirect prompt injection, such as a crafted incoming email, is the trigger that redirects the agent into unwanted privileged actions.",
+   "page": 101,
+   "id": "AIVSS-10"
+  },
+  {
+   "risk": "LLM04",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-8 Agent Supply Chain and Dependency Risk",
+   "relevance": "Compromised third-party packages, pre-trained models, LoRA adapters, and conversion or merge pipelines are the dependency substrate an agent inherits, so a tampered model-supply-chain artifact becomes the agent's supply chain too.",
+   "page": 101,
+   "id": "AIVSS-8"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-6 Agent Memory and Context Manipulation",
+   "relevance": "Attackers embed hidden instructions in web content that poison an agent's persistent memory or recommendations across sessions, so the agent begins prioritizing attacker-controlled logic.",
+   "page": 102,
+   "id": "AIVSS-6"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-8 Agent Supply Chain and Dependency Risk",
+   "relevance": "Backdoored models and unsafe-serialization artifacts distributed through public repositories carry hidden triggers that a downstream agent inherits when it loads them.",
+   "page": 102,
+   "id": "AIVSS-8"
+  },
+  {
+   "risk": "LLM05",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-3 Agent Cascading Failures",
+   "relevance": "Poisoned inputs propagate across multi-agent and enterprise workflows, and shared embeddings or memory layers spread contamination from one tenant to others.",
+   "page": 102,
+   "id": "AIVSS-3"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-1 Agentic AI Tool Misuse",
+   "relevance": "A malicious tool forces an agent into recursive or infinite tool-calling loops, driving token consumption and cost far beyond the task's needs.",
+   "page": 102,
+   "id": "AIVSS-1"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-3 Agent Cascading Failures",
+   "relevance": "Agentic and MCP protocols amplify a single request into cascading downstream operations, so one task fans out into many tool calls that exhaust budget and availability.",
+   "page": 102,
+   "id": "AIVSS-3"
+  },
+  {
+   "risk": "LLM06",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-8 Agent Supply Chain and Dependency Risk",
+   "relevance": "An attacker publishes a malicious tool, such as a skill on an open-source repository, that developers incorporate as an agent dependency, driving token exhaustion once integrated.",
+   "page": 102,
+   "id": "AIVSS-8"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "AIVSS",
+   "strength": "primary",
+   "element": "AIVSS-3 Agent Cascading Failures",
+   "relevance": "Incorrect state or evidence produced by one agent and trusted by another propagates across a multi-agent workflow into a compounding, high-impact failure.",
+   "page": 103,
+   "id": "AIVSS-3"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-1 Agentic AI Tool Misuse",
+   "relevance": "Because model outputs drive tool calls, an incorrect state inference triggers unintended actions unless invocations are validated against real-world state and intent.",
+   "page": 103,
+   "id": "AIVSS-1"
+  },
+  {
+   "risk": "LLM07",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-7 Insecure Agent Critical Systems Interaction",
+   "relevance": "A false conclusion, such as wrongly approving a refund or firing a false alert, drives an automated high-impact action that causes financial loss or operational disruption.",
+   "page": 103,
+   "id": "AIVSS-7"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-2 Agent Access Control Violation",
+   "relevance": "Disclosed permission rules and user-role directives from hidden context reveal the authorization model, inviting probing that bypasses controls the application should enforce independently of the LLM.",
+   "page": 103,
+   "id": "AIVSS-2"
+  },
+  {
+   "risk": "LLM08",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-1 Agentic AI Tool Misuse",
+   "relevance": "Extracting the hidden tool list and parameter schemas gives an attacker concrete targets to steer the application toward specific tool calls.",
+   "page": 103,
+   "id": "AIVSS-1"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-6 Agent Memory and Context Manipulation",
+   "relevance": "Retrieval-time poisoning manipulates the geometry of vector-backed agent memory so attacker content is retrieved as trusted context, while non-geometric memory poisoning is deferred to the agentic framework.",
+   "page": 103,
+   "id": "AIVSS-6"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-8 Agent Supply Chain and Dependency Risk",
+   "relevance": "A backdoored embedding model corrupts the geometry of everything ingested, and vulnerable vector-database dependencies compound the risk since a leaked index is recoverable to source documents.",
+   "page": 103,
+   "id": "AIVSS-8"
+  },
+  {
+   "risk": "LLM09",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-2 Agent Access Control Violation",
+   "relevance": "Similarity search runs across the full shared index before tenant access control is applied, so an attacker infers or reaches other tenants' content that authorization should have blocked.",
+   "page": 104,
+   "id": "AIVSS-2"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-7 Insecure Agent Critical Systems Interaction",
+   "relevance": "Unvalidated model output reaching a shell, exec/eval, SQL, or file-path sink yields remote code execution, SQL injection, or path traversal on backend systems.",
+   "page": 104,
+   "id": "AIVSS-7"
+  },
+  {
+   "risk": "LLM10",
+   "framework": "AIVSS",
+   "strength": "supporting",
+   "element": "AIVSS-1 Agentic AI Tool Misuse",
+   "relevance": "A general-purpose LLM's unvalidated response passed to a privileged extension causes the extension to be misused, for example forced into an unintended shutdown.",
+   "page": 104,
+   "id": "AIVSS-1"
+  }
+ ]
+}

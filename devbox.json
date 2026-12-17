@@ -1,0 +1,9 @@
+{
+  "packages": ["nodejs@22", "python@3.12", "poppler-utils@latest"],
+  "shell": {
+    "scripts": {
+      "graph": "python3 -I tools/build_graph.py",
+      "build": "npm run build"
+    }
+  }
+}

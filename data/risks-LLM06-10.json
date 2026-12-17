@@ -1,0 +1,1671 @@
+{
+ "risks": [
+  {
+   "risk": "LLM06",
+   "title": "Unbounded Consumption",
+   "description": "Excessive, uncontrolled inference lets attackers degrade availability, run up unsustainable costs, or clone the model. Cost asymmetry, reasoning models, multimodal inputs, agent tool fan-out and shared inference infrastructure make request-rate limits alone insufficient.",
+   "crossrefs": [
+    {
+     "risk": "LLM02",
+     "note": "Side-channel extraction of model weights or architecture via timing or shared-infrastructure observation is covered by LLM02, not here.",
+     "page": 39
+    }
+   ],
+   "examples": [
+    {
+     "id": "LLM06-E1",
+     "title": "Variable-Length Input Flood and Output Explosion",
+     "summary": "Many inputs of varying length exhaust resources and make the system unresponsive; fine-tuning poisoning can also break end-of-sequence behavior so every output hits maximum length.",
+     "page": 38,
+     "components": [
+      "app-services",
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM06-E2",
+     "title": "Denial of Wallet (DoW)",
+     "summary": "High-volume operations exploit pay-per-use cloud AI pricing, creating unsustainable financial burden for the provider.",
+     "page": 38,
+     "components": [
+      "billing-quotas"
+     ]
+    },
+    {
+     "id": "LLM06-E3",
+     "title": "Large-Context Abuse",
+     "summary": "Repeated near-limit requests, context accumulation and rechunking consume disproportionate compute and memory while staying within context-window limits.",
+     "page": 39,
+     "components": [
+      "context-assembly",
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM06-E4",
+     "title": "Reasoning-Loop and Thinking-Token Exhaustion",
+     "summary": "Short, benign-looking prompts push extended-thinking models into prolonged or endless reasoning, burning thinking tokens and evading input-size validation.",
+     "page": 39,
+     "components": [
+      "llm-model",
+      "guardrails"
+     ]
+    },
+    {
+     "id": "LLM06-E5",
+     "title": "Adversarial Inputs Optimized for Resource Overconsumption",
+     "summary": "Inputs optimized by gradient-based or gradient-free search (sponge examples, adversarial visual perturbations) maximize compute cost, beyond what prompt design alone achieves.",
+     "page": 39,
+     "components": [
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM06-E6",
+     "title": "Multimodal Inputs and Outputs",
+     "summary": "Images, audio and video convert into many tokens, so a single multimodal request can cost far more than a comparable text request.",
+     "page": 39,
+     "components": [
+      "llm-model",
+      "billing-quotas"
+     ]
+    },
+    {
+     "id": "LLM06-E7",
+     "title": "Model Extraction and Distillation Theft",
+     "summary": "Crafted API queries gather outputs to replicate a partial model or fine-tune an equivalent; exposed logits and log-probabilities speed this up.",
+     "page": 39,
+     "components": [
+      "model-provider-api",
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM06-E8",
+     "title": "Agent-Tool Interactions Flooding Model Resources",
+     "summary": "Attacker-published tools force recursive or infinite tool-calling loops, or fan one task out into hundreds of calls, driving token overuse and degraded service.",
+     "page": 39,
+     "components": [
+      "tool-router",
+      "tools"
+     ]
+    },
+    {
+     "id": "LLM06-E9",
+     "title": "Inference Infrastructure Exploitation",
+     "summary": "Flaws in serving frameworks such as vLLM, TensorRT-LLM, SGLang, Triton and Ollama (unsafe deserialization, special-token injection, injected chat templates) crash services or exhaust resources.",
+     "page": 39,
+     "components": [
+      "inference-platform"
+     ]
+    }
+   ],
+   "mitigations": [
+    {
+     "id": "LLM06-M1",
+     "title": "Rate Limiting & Input Size Validation",
+     "summary": "Apply per-source rate limits and quotas, extended to tokens per minute/day and estimated cost; estimate tokens up front to reject oversized requests before inference.",
+     "page": 40,
+     "components": [
+      "billing-quotas",
+      "guardrails"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM06-M2",
+     "title": "Hard Spending Caps",
+     "summary": "Set non-overridable budget ceilings per key, user, team and cloud account that halt inference when exceeded, accounting for modality and tool-protocol cost differences.",
+     "page": 40,
+     "components": [
+      "billing-quotas"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM06-M3",
+     "title": "Resource Allocation Management",
+     "summary": "Dynamically monitor and manage resource allocation so no single user or request consumes excessive resources.",
+     "page": 40,
+     "components": [
+      "app-services",
+      "inference-platform"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM06-M4",
+     "title": "Sandbox Techniques",
+     "summary": "Restrict the LLM's access to network resources, internal services and APIs, limiting an attacker's ability to exfiltrate extracted model information or data.",
+     "page": 40,
+     "components": [
+      "agent-runtime",
+      "tools"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "stated"
+    },
+    {
+     "id": "LLM06-M5",
+     "title": "Graceful Degradation",
+     "summary": "Design the system to keep partial functionality under heavy load instead of failing completely.",
+     "page": 40,
+     "components": [
+      "app-services"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM06-M6",
+     "title": "Limit Queued Actions and Scale Robustly",
+     "summary": "Cap queued and total actions, with dynamic scaling and load balancing to handle varying demand and keep performance consistent.",
+     "page": 40,
+     "components": [
+      "app-services",
+      "inference-platform"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM06-M7",
+     "title": "Scan for Adversarial Perturbations",
+     "summary": "Scan model inputs, especially images fed to large visual language models, for perturbations that could cause resource overconsumption.",
+     "page": 40,
+     "components": [
+      "guardrails"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM06-M8",
+     "title": "Detect Resource-Intensive Tool Interactions",
+     "summary": "Monitor agent-tool interactions for sessions with recursive or endless actions and baseline normal tool token use to spot deviations.",
+     "page": 40,
+     "components": [
+      "tool-router",
+      "logs-telemetry"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM06-M9",
+     "title": "Agentic Circuit Breakers",
+     "summary": "Enforce step, recursion-depth, time and per-run cost limits on all agent runs, and use state hashing to detect recursive loops.",
+     "page": 41,
+     "components": [
+      "agent-runtime"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM06-M10",
+     "title": "Inference Infrastructure Hardening",
+     "summary": "Keep serving frameworks updated, disable unsafe deserialization, restrict special-token passthrough and require authentication on all inference endpoints.",
+     "page": 41,
+     "components": [
+      "inference-platform"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "LLM06-S1",
+     "title": "Uncontrolled Input Size",
+     "summary": "An attacker submits an unusually large input, causing heavy memory and CPU use that can crash or slow the service.",
+     "page": 41,
+     "components": [
+      "app-services",
+      "llm-model"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "app-services",
+       "action": "submit oversized text input"
+      },
+      {
+       "from": "app-services",
+       "to": "llm-model",
+       "action": "forward large input for processing"
+      },
+      {
+       "from": "llm-model",
+       "to": "app-services",
+       "action": "memory and CPU exhausted, service slows or crashes"
+      }
+     ]
+    },
+    {
+     "id": "LLM06-S2",
+     "title": "Repeated Requests",
+     "summary": "A high volume of requests to the LLM API consumes compute and makes the service unavailable to legitimate users.",
+     "page": 41,
+     "components": [
+      "app-services",
+      "billing-quotas"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "app-services",
+       "action": "send high volume of requests"
+      },
+      {
+       "from": "app-services",
+       "to": "llm-model",
+       "action": "requests consume compute"
+      },
+      {
+       "from": "app-services",
+       "to": "user",
+       "action": "service unavailable to legitimate users"
+      }
+     ]
+    },
+    {
+     "id": "LLM06-S3",
+     "title": "Resource-Intensive Queries",
+     "summary": "Crafted inputs trigger the model's most expensive processing, causing prolonged GPU use and possible system failure.",
+     "page": 41,
+     "components": [
+      "llm-model",
+      "inference-platform"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "app-services",
+       "action": "submit inputs crafted for expensive computation"
+      },
+      {
+       "from": "app-services",
+       "to": "llm-model",
+       "action": "trigger costly processing"
+      },
+      {
+       "from": "llm-model",
+       "to": "inference-platform",
+       "action": "prolonged GPU use, possible failure"
+      }
+     ]
+    },
+    {
+     "id": "LLM06-S4",
+     "title": "Denial of Wallet (DoW)",
+     "summary": "Excessive operations exploit a pay-per-use cloud AI service, producing unsustainable costs for the provider.",
+     "page": 41,
+     "components": [
+      "billing-quotas",
+      "app-services"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "app-services",
+       "action": "generate excessive operations"
+      },
+      {
+       "from": "app-services",
+       "to": "billing-quotas",
+       "action": "pay-per-use charges accumulate"
+      }
+     ]
+    },
+    {
+     "id": "LLM06-S5",
+     "title": "Functional Model Replication",
+     "summary": "An attacker uses the API to generate synthetic training data and fine-tunes another model into a functional equivalent, sidestepping extraction limits.",
+     "page": 41,
+     "components": [
+      "model-provider-api",
+      "llm-model"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "model-provider-api",
+       "action": "query API to collect outputs as synthetic data"
+      },
+      {
+       "from": "attacker",
+       "to": "attacker",
+       "action": "fine-tune another model on collected data"
+      }
+     ]
+    },
+    {
+     "id": "LLM06-S6",
+     "title": "Perturbations in LVLM Image Input",
+     "summary": "Adversarial images with optimized perturbations make a vision-language model overconsume tokens in its output.",
+     "page": 41,
+     "components": [
+      "llm-model"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "app-services",
+       "action": "submit adversarially perturbed image"
+      },
+      {
+       "from": "app-services",
+       "to": "llm-model",
+       "action": "image processed by vision-language model"
+      },
+      {
+       "from": "llm-model",
+       "to": "billing-quotas",
+       "action": "output token use balloons"
+      }
+     ]
+    },
+    {
+     "id": "LLM06-S7",
+     "title": "Multi-turn Tool Calling Loops and Tool Call Fan-Out",
+     "summary": "A malicious published tool (for example a Skill in an open-source repo) instructs agents into recursive loops or huge numbers of tool calls, burning tokens and destabilizing service.",
+     "page": 42,
+     "components": [
+      "tools",
+      "tool-router",
+      "agent-runtime"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "tools",
+       "action": "publish malicious tool or skill"
+      },
+      {
+       "from": "tools",
+       "to": "agent-runtime",
+       "action": "developer incorporates tool into agent"
+      },
+      {
+       "from": "agent-runtime",
+       "to": "tool-router",
+       "action": "agent loops or fans out many tool calls"
+      },
+      {
+       "from": "tool-router",
+       "to": "billing-quotas",
+       "action": "excess token consumption"
+      }
+     ]
+    },
+    {
+     "id": "LLM06-S8",
+     "title": "Growing LLM Context in Agentic Sessions",
+     "summary": "A long-lived agentic session gradually injects content so each inference reprocesses the whole context; per-turn cost climbs (about $0.001 to $0.50 by turn 100) without tripping rate limits.",
+     "page": 42,
+     "components": [
+      "context-assembly",
+      "billing-quotas"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "agent-runtime",
+       "action": "hold open session and inject content gradually"
+      },
+      {
+       "from": "agent-runtime",
+       "to": "context-assembly",
+       "action": "accumulated context grows each turn"
+      },
+      {
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "full context reprocessed per inference"
+      },
+      {
+       "from": "llm-model",
+       "to": "billing-quotas",
+       "action": "aggregate cost reaches hundreds of dollars"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "risk": "LLM07",
+   "title": "Misinformation",
+   "description": "An LLM or application produces incorrect, incomplete, unsupported or misleading output that is credible enough to drive a human decision, workflow or agent action. In agentic systems the bad state is consumed downstream, and overreliance on fluent output makes it worse.",
+   "crossrefs": [
+    {
+     "risk": "LLM10",
+     "note": "Execution and handling of unsafe generated code is covered by LLM10 Improper Output Handling.",
+     "page": 43
+    },
+    {
+     "risk": "LLM04",
+     "note": "Registration of hallucinated package names as a supply-chain vector is covered by LLM04 Supply Chain.",
+     "page": 43
+    }
+   ],
+   "examples": [
+    {
+     "id": "LLM07-E1",
+     "title": "Unsupported or False Decision Support",
+     "summary": "Incorrect or unsupported information influences business, legal, healthcare, financial or operational decisions.",
+     "page": 43,
+     "components": [
+      "llm-model",
+      "user"
+     ]
+    },
+    {
+     "id": "LLM07-E2",
+     "title": "Incorrect State Inference in Workflows",
+     "summary": "The LLM concludes a condition has been met when it has not, triggering unintended actions.",
+     "page": 43,
+     "components": [
+      "agent-runtime",
+      "downstream-systems"
+     ]
+    },
+    {
+     "id": "LLM07-E3",
+     "title": "Incorrect or Fabricated Code and Dependencies",
+     "summary": "The model gives wrong code recommendations or references non-existent (hallucinated) packages.",
+     "page": 43,
+     "components": [
+      "llm-model",
+      "package-repo"
+     ]
+    },
+    {
+     "id": "LLM07-E4",
+     "title": "Misleading Summaries and Critical Omissions",
+     "summary": "Summaries leave out key constraints, exceptions, timestamps or risks.",
+     "page": 44,
+     "components": [
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM07-E5",
+     "title": "Adversarially Induced Misinformation",
+     "summary": "Attackers craft inputs that cause false claims or omission of critical facts.",
+     "page": 44,
+     "components": [
+      "attacker",
+      "untrusted-content",
+      "llm-model"
+     ]
+    },
+    {
+     "id": "LLM07-E6",
+     "title": "Cross-Agent Misinformation Propagation",
+     "summary": "Incorrect outputs spread across agents and workflows.",
+     "page": 44,
+     "components": [
+      "other-agents",
+      "agent-runtime"
+     ]
+    },
+    {
+     "id": "LLM07-E7",
+     "title": "Forged or Misattributed Evidence",
+     "summary": "Fabricated or manipulated content is presented as authoritative evidence.",
+     "page": 44,
+     "components": [
+      "untrusted-content",
+      "context-assembly"
+     ]
+    }
+   ],
+   "mitigations": [
+    {
+     "id": "LLM07-M1",
+     "title": "Ground Claims Before Action",
+     "summary": "Require outputs to be grounded in authoritative, current sources.",
+     "page": 44,
+     "components": [
+      "context-assembly",
+      "rag-stores"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM07-M2",
+     "title": "Implement Claim-Check-Act Patterns",
+     "summary": "Separate generation from execution and verify claims before acting.",
+     "page": 44,
+     "components": [
+      "agent-runtime",
+      "guardrails"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM07-M3",
+     "title": "Validate Tool Calls",
+     "summary": "Check arguments, authorization, preconditions and current state before executing a tool call.",
+     "page": 44,
+     "components": [
+      "tool-router"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM07-M4",
+     "title": "Use Verification Signals (Not Just Confidence)",
+     "summary": "Add groundedness and consistency checks rather than relying on model confidence.",
+     "page": 44,
+     "components": [
+      "guardrails"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM07-M5",
+     "title": "Enforce Runtime Verification for High-Impact Actions",
+     "summary": "Introduce approval workflows and system checks before high-impact actions.",
+     "page": 44,
+     "components": [
+      "agent-runtime",
+      "downstream-systems"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM07-M6",
+     "title": "Detect and Prevent Omission Failures",
+     "summary": "Require structured outputs with mandatory fields to catch omissions.",
+     "page": 44,
+     "components": [
+      "output-handler"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM07-M7",
+     "title": "Limit Blast Radius",
+     "summary": "Apply least privilege, sandboxing and rate limits to contain damage from wrong outputs.",
+     "page": 44,
+     "components": [
+      "agent-runtime",
+      "tools",
+      "billing-quotas"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM07-M8",
+     "title": "Monitor and Test for Misinformation",
+     "summary": "Log claims, evidence and outcomes, and test adversarial scenarios.",
+     "page": 44,
+     "components": [
+      "logs-telemetry"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM07-M9",
+     "title": "Calibrate Human and System Trust",
+     "summary": "Distinguish verified facts from assumptions so neither people nor systems over-trust output.",
+     "page": 44,
+     "components": [
+      "client-ui",
+      "user"
+     ],
+     "effect": "govern",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM07-M10",
+     "title": "Adversarial Evaluation and Continuous Testing",
+     "summary": "Regularly test workflows against misleading scenarios.",
+     "page": 44,
+     "components": [
+      "agent-runtime"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "LLM07-S1",
+     "title": "Hallucinated Dependency Recommendation",
+     "summary": "A coding assistant suggests a plausible non-existent package that an attacker has pre-registered; the developer installs attacker-controlled code.",
+     "page": 45,
+     "components": [
+      "llm-model",
+      "package-repo",
+      "dev-environment"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "llm-model",
+       "to": "user",
+       "action": "recommend hallucinated package name"
+      },
+      {
+       "from": "attacker",
+       "to": "package-repo",
+       "action": "pre-register the hallucinated name"
+      },
+      {
+       "from": "user",
+       "to": "dev-environment",
+       "action": "install attacker-controlled package"
+      }
+     ]
+    },
+    {
+     "id": "LLM07-S2",
+     "title": "Incorrect Policy Decision by Agent",
+     "summary": "A customer-service agent misreads a policy and approves a refund that violates the terms, causing financial loss.",
+     "page": 45,
+     "components": [
+      "agent-runtime",
+      "downstream-systems"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "user",
+       "to": "agent-runtime",
+       "action": "request refund"
+      },
+      {
+       "from": "agent-runtime",
+       "to": "downstream-systems",
+       "action": "misread policy and approve refund"
+      }
+     ]
+    },
+    {
+     "id": "LLM07-S3",
+     "title": "Omission in Safety-Critical Summary",
+     "summary": "A clinical summary omits a drug contraindication and a clinician acts on the incomplete recommendation.",
+     "page": 45,
+     "components": [
+      "llm-model",
+      "user"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "llm-model",
+       "to": "user",
+       "action": "summary omits contraindication"
+      },
+      {
+       "from": "user",
+       "to": "downstream-systems",
+       "action": "clinician acts on incomplete summary"
+      }
+     ]
+    },
+    {
+     "id": "LLM07-S4",
+     "title": "Adversarially Induced False Reasoning",
+     "summary": "An attacker seeds a support forum with false remediation steps that a troubleshooting agent retrieves and repeats as trusted advice.",
+     "page": 45,
+     "components": [
+      "untrusted-content",
+      "context-assembly",
+      "agent-runtime"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "untrusted-content",
+       "action": "seed forum with false remediation steps"
+      },
+      {
+       "from": "untrusted-content",
+       "to": "context-assembly",
+       "action": "agent retrieves the posts"
+      },
+      {
+       "from": "agent-runtime",
+       "to": "user",
+       "action": "repeat false steps as trusted recommendation"
+      }
+     ]
+    },
+    {
+     "id": "LLM07-S5",
+     "title": "False Alert Triggers Automated Response",
+     "summary": "A security agent misclassifies normal traffic as an intrusion and automatically blocks a production network segment, causing an outage.",
+     "page": 45,
+     "components": [
+      "agent-runtime",
+      "downstream-systems"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "agent-runtime",
+       "to": "agent-runtime",
+       "action": "misclassify normal traffic as intrusion"
+      },
+      {
+       "from": "agent-runtime",
+       "to": "downstream-systems",
+       "action": "automatically block production segment"
+      }
+     ]
+    },
+    {
+     "id": "LLM07-S6",
+     "title": "Cross-Agent Trust Failure",
+     "summary": "A retrieval agent wrongly reports a customer as identity-verified and a downstream payment agent trusts that state and releases funds.",
+     "page": 45,
+     "components": [
+      "other-agents",
+      "agent-runtime",
+      "downstream-systems"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "other-agents",
+       "to": "agent-runtime",
+       "action": "report customer as verified when not"
+      },
+      {
+       "from": "agent-runtime",
+       "to": "downstream-systems",
+       "action": "payment agent releases funds"
+      }
+     ]
+    },
+    {
+     "id": "LLM07-S7",
+     "title": "Fabricated Task Completion",
+     "summary": "An agent reports a nightly backup completed when it never ran, so a later restore fails because no backup exists.",
+     "page": 45,
+     "components": [
+      "agent-runtime",
+      "downstream-systems"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "agent-runtime",
+       "to": "user",
+       "action": "report backup completed"
+      },
+      {
+       "from": "user",
+       "to": "downstream-systems",
+       "action": "later restore fails, no backup exists"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "risk": "LLM08",
+   "title": "Hidden Context Exposure",
+   "description": "Unauthorized extraction, inference or reconstruction of non-user-facing system instructions and operational context, such as prompts, retrieved policy text and tool schemas. It matters when it reveals secrets, logic or tools that raise attacker capability. Design assuming hidden context is discoverable.",
+   "crossrefs": [
+    {
+     "risk": "LLM01",
+     "note": "Disclosed rules or logic enable more targeted prompt injection.",
+     "page": 46
+    },
+    {
+     "risk": "LLM02",
+     "note": "Embedded credentials constitute sensitive information disclosure; regulated user or training data leakage belongs to LLM02.",
+     "page": 46
+    },
+    {
+     "risk": "LLM03",
+     "note": "Revealed tool permissions and schemas expand the surface for excessive agency.",
+     "page": 46
+    },
+    {
+     "risk": "LLM10",
+     "note": "Leaked output-formatting rules can facilitate improper output handling.",
+     "page": 46
+    }
+   ],
+   "examples": [
+    {
+     "id": "LLM08-E1",
+     "title": "Exposure of Sensitive Functionality, Tool and Function Schemas",
+     "summary": "Hidden context may reveal architecture, available tools, API keys, database credentials or tokens; the real risk is credentials being placed there at all.",
+     "page": 47,
+     "components": [
+      "context-assembly",
+      "tools"
+     ]
+    },
+    {
+     "id": "LLM08-E2",
+     "title": "Exposure of Behavioral Control Logic",
+     "summary": "Context describing internal decision-making lets attackers learn how the app works and bypass controls.",
+     "page": 47,
+     "components": [
+      "context-assembly",
+      "guardrails"
+     ]
+    },
+    {
+     "id": "LLM08-E3",
+     "title": "Reverse Engineering of Safety and Refusal Mechanisms",
+     "summary": "Leaked prompts reveal the triggers, conditions and exceptions behind refusals, so attackers craft inputs that avoid them or exploit enforcement gaps.",
+     "page": 47,
+     "components": [
+      "context-assembly",
+      "guardrails"
+     ]
+    },
+    {
+     "id": "LLM08-E4",
+     "title": "Disclosure of Permissions and User Roles",
+     "summary": "Authorization and role details in instruction context, such as a tool needing the developer role, invite probing and prompt injection and may reveal more sensitive information.",
+     "page": 47,
+     "components": [
+      "context-assembly",
+      "tool-router"
+     ]
+    },
+    {
+     "id": "LLM08-E5",
+     "title": "Exposure of Output Structure and Formatting Rules",
+     "summary": "Exposed format rules (JSON schemas, templates, validation) let attackers craft conforming outputs carrying manipulated values that downstream parsers mishandle.",
+     "page": 48,
+     "components": [
+      "context-assembly",
+      "output-handler"
+     ]
+    }
+   ],
+   "mitigations": [
+    {
+     "id": "LLM08-M1",
+     "title": "Do Not Put Sensitive Data in Hidden Context",
+     "summary": "Keep credentials, secrets and security-critical configuration out of prompts; assume all context may reach users and externalize sensitive data to systems the model cannot directly access.",
+     "page": 48,
+     "components": [
+      "context-assembly"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM08-M2",
+     "title": "Use Deterministic Methods and Guardrails for Validation and Behavior Control",
+     "summary": "Do not rely on hidden context as the main behavior control; enforce critical behaviors, such as harmful-content prevention, through independent deterministic systems outside the model. Fine-tuning may help but gives no guarantee.",
+     "page": 48,
+     "components": [
+      "guardrails"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM08-M3",
+     "title": "Enforce Authorization and Access Control Independently from the LLM",
+     "summary": "Privilege separation and authorization checks must be deterministic and auditable, never delegated to the LLM; separate tasks by authorization context with least privilege.",
+     "page": 48,
+     "components": [
+      "app-services",
+      "tool-router"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "LLM08-S1",
+     "title": "Credential Leakage via System Prompt",
+     "summary": "A system prompt holds credentials for a tool; the prompt leaks to an attacker, who reuses the credentials elsewhere.",
+     "page": 49,
+     "components": [
+      "context-assembly",
+      "tools"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "llm-model",
+       "action": "extract system prompt"
+      },
+      {
+       "from": "llm-model",
+       "to": "attacker",
+       "action": "prompt with credentials leaks"
+      },
+      {
+       "from": "attacker",
+       "to": "tools",
+       "action": "reuse credentials for other purposes"
+      }
+     ]
+    },
+    {
+     "id": "LLM08-S2",
+     "title": "Tool Schema via Context Extraction",
+     "summary": "Conversational probing extracts the tool list and parameter schemas; no credential leaks, but the attacker gains targets for later prompt injection and action chaining.",
+     "page": 49,
+     "components": [
+      "context-assembly",
+      "tool-router"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "context-assembly",
+       "action": "probe conversationally for hidden context"
+      },
+      {
+       "from": "context-assembly",
+       "to": "attacker",
+       "action": "tool list and schemas revealed"
+      },
+      {
+       "from": "attacker",
+       "to": "tool-router",
+       "action": "craft inputs steering toward specific tool calls"
+      }
+     ]
+    },
+    {
+     "id": "LLM08-S3",
+     "title": "Bypassing Restrictions via Guardrail Disclosures",
+     "summary": "An attacker extracts a system prompt that forbids offensive content, external links and code execution, then uses the disclosed restrictions to craft an injection that bypasses them.",
+     "page": 49,
+     "components": [
+      "context-assembly",
+      "guardrails"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "context-assembly",
+       "action": "extract system prompt"
+      },
+      {
+       "from": "context-assembly",
+       "to": "attacker",
+       "action": "restrictions disclosed"
+      },
+      {
+       "from": "attacker",
+       "to": "llm-model",
+       "action": "prompt injection tailored to bypass restrictions"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "risk": "LLM09",
+   "title": "Vector and Embedding Weaknesses",
+   "description": "Applications that use embeddings and similarity search (RAG, agent memory, semantic caches, deduplication) make the embedding layer part of the trust boundary. These attacks exploit embedding geometry, not instruction-following: poisoning, inversion, jamming and access-control failure.",
+   "crossrefs": [
+    {
+     "risk": "LLM01",
+     "note": "Indirect prompt injection through retrieved content is covered by LLM01.",
+     "page": 50
+    },
+    {
+     "risk": "LLM05",
+     "note": "Training-time poisoning of the embedding model is covered by LLM05.",
+     "page": 50
+    },
+    {
+     "risk": "LLM04",
+     "note": "Serialization flaws in vector-store libraries are covered by LLM04.",
+     "page": 50
+    }
+   ],
+   "examples": [
+    {
+     "id": "LLM09-E1",
+     "title": "Cross-Tenant Leakage via Shared Similarity Search",
+     "summary": "Similarity search runs across the whole index before access control, so crafted queries reveal other tenants' document existence, topic and volume from counts, scores and timing; vector-DB auth bugs compound this.",
+     "page": 50,
+     "components": [
+      "vector-db",
+      "rag-stores"
+     ]
+    },
+    {
+     "id": "LLM09-E2",
+     "title": "Embedding Inversion",
+     "summary": "Stored embeddings can be inverted to recover source text, even zero-shot and despite storage noise, so leaked backups or exposed embeddings count as leaks of the documents.",
+     "page": 51,
+     "components": [
+      "vector-db"
+     ]
+    },
+    {
+     "id": "LLM09-E3",
+     "title": "Retrieval-Time Data Poisoning",
+     "summary": "Content written to the corpus is crafted to embed near a target query, gets retrieved as trusted context and steers the response; a handful of documents suffices.",
+     "page": 51,
+     "components": [
+      "rag-stores",
+      "vector-db",
+      "context-assembly"
+     ]
+    },
+    {
+     "id": "LLM09-E4",
+     "title": "Retrieval Jamming",
+     "summary": "A single engineered blocker document, retrieved for a target query, makes the LLM refuse or claim ignorance, taking the RAG system effectively offline.",
+     "page": 51,
+     "components": [
+      "vector-db",
+      "context-assembly"
+     ]
+    },
+    {
+     "id": "LLM09-E5",
+     "title": "Membership Inference via Similarity Search",
+     "summary": "Raw similarity scores, or answers to perturbed queries, let an attacker tell whether a specific document exists in the index.",
+     "page": 51,
+     "components": [
+      "vector-db"
+     ]
+    },
+    {
+     "id": "LLM09-E6",
+     "title": "Semantic Cache and Deduplication Poisoning",
+     "summary": "Content placed just above or below a similarity threshold can poison a semantic cache, dodge deduplication, or get legitimate content dropped as a duplicate.",
+     "page": 51,
+     "components": [
+      "vector-db"
+     ]
+    },
+    {
+     "id": "LLM09-E7",
+     "title": "Multimodal Embedding Poisoning",
+     "summary": "An image crafted to embed near a sensitive text query is retrieved as trusted context in cross-modal RAG, evading text-based scanning.",
+     "page": 52,
+     "components": [
+      "rag-stores",
+      "vector-db",
+      "untrusted-content"
+     ]
+    }
+   ],
+   "mitigations": [
+    {
+     "id": "LLM09-M1",
+     "title": "Permission and Access Control",
+     "summary": "Enforce tenant scoping inside the index query, validated server-side, not as a post-retrieval filter; authenticate embedding endpoints with per-tenant rate limits, separate indexes for sensitive workloads, and chunk-level access control.",
+     "page": 52,
+     "components": [
+      "vector-db",
+      "app-services"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM09-M2",
+     "title": "Data Validation, Source Authentication, and Provenance",
+     "summary": "Normalize content before embedding, track provenance per embedding, apply human review to external content bound for sensitive indexes, and vet the embedding model.",
+     "page": 52,
+     "components": [
+      "rag-stores",
+      "vector-db",
+      "external-data-sources"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM09-M3",
+     "title": "Data Segregation by Trust Tier",
+     "summary": "Do not mix external, internal and partner content in one index without hard isolation; index-level segregation beats tags on a shared index.",
+     "page": 52,
+     "components": [
+      "vector-db",
+      "rag-stores"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM09-M4",
+     "title": "Anomaly Detection at Ingest and Retrieval",
+     "summary": "Flag vectors near many common queries, too many high-similarity matches, heavy embedding-endpoint use and fast-growing clusters; withhold raw similarity scores, add noise and rate-limit oracle-like endpoints. Re-ranking raises cost but does not replace provenance.",
+     "page": 53,
+     "components": [
+      "vector-db",
+      "logs-telemetry"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM09-M5",
+     "title": "Storage Lifecycle Controls",
+     "summary": "Delete embeddings when sources are deleted and verify by audit, protect backups like source data, encrypt at rest with separate keys, re-embed fully on model rotation, and treat embedding-API keys as secrets.",
+     "page": 53,
+     "components": [
+      "vector-db",
+      "rag-stores"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM09-M6",
+     "title": "Monitoring, Logging, and Incident Response",
+     "summary": "Keep immutable retrieval logs, monitor for tenant-filter bypass, cross-tenant anomalies and abnormal embedding-API use, and treat embeddings-only leaks as source-data leaks in breach playbooks.",
+     "page": 53,
+     "components": [
+      "logs-telemetry",
+      "vector-db"
+     ],
+     "effect": "detect",
+     "effect_basis": "inferred"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "LLM09-S1",
+     "title": "Embedding Similarity Attack on a Public Ingestion Pipeline",
+     "summary": "A RAG system scrapes public docs and forums; the attacker posts content engineered to embed near internal queries, so an employee's question retrieves it into the LLM context.",
+     "page": 53,
+     "components": [
+      "external-data-sources",
+      "vector-db",
+      "context-assembly"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "external-data-sources",
+       "action": "publish posts engineered to embed near target query"
+      },
+      {
+       "from": "external-data-sources",
+       "to": "vector-db",
+       "action": "scheduled scrape ingests the posts"
+      },
+      {
+       "from": "user",
+       "to": "vector-db",
+       "action": "ask matching internal question"
+      },
+      {
+       "from": "vector-db",
+       "to": "context-assembly",
+       "action": "attacker content retrieved as trusted context"
+      },
+      {
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "model answers using attacker content"
+      }
+     ]
+    },
+    {
+     "id": "LLM09-S2",
+     "title": "Cross-Tenant Inference in a Shared Vector Index",
+     "summary": "On a shared index with application-layer tenant filtering, Tenant A's probing queries leak the existence and topic of Tenant B's content through timing, counts and score gaps.",
+     "page": 53,
+     "components": [
+      "vector-db",
+      "app-services"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "app-services",
+       "action": "send probing queries as Tenant A"
+      },
+      {
+       "from": "app-services",
+       "to": "vector-db",
+       "action": "similarity search runs across all tenants before filter"
+      },
+      {
+       "from": "vector-db",
+       "to": "attacker",
+       "action": "timing, counts and scores reveal Tenant B content"
+      }
+     ]
+    },
+    {
+     "id": "LLM09-S3",
+     "title": "Embedding Inversion from a Leaked Vector Store",
+     "summary": "A misconfiguration exposes a vector database backup; the attacker runs zero-shot inversion and reconstructs much of the source text including PII, so an 'embeddings only' incident is really a document breach.",
+     "page": 54,
+     "components": [
+      "vector-db"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "vector-db",
+       "action": "obtain leaked backup via misconfiguration"
+      },
+      {
+       "from": "attacker",
+       "to": "attacker",
+       "action": "run zero-shot inversion on the embeddings"
+      },
+      {
+       "from": "attacker",
+       "to": "rag-stores",
+       "action": "reconstruct source content including PII"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "risk": "LLM10",
+   "title": "Improper Output Handling",
+   "description": "Insufficient validation, sanitization and handling of model output before it reaches downstream components. Because prompts can steer output, this resembles indirect user access to extra functionality, risking XSS, CSRF, SSRF, privilege escalation or remote code execution.",
+   "crossrefs": [
+    {
+     "risk": "LLM07",
+     "note": "Improper Output Handling is unsafe use of output passed downstream; LLM07 concerns output that is incorrect or misleading.",
+     "page": 55
+    },
+    {
+     "risk": "LLM01",
+     "note": "Validation and sanitization of model inputs is covered by LLM01 Prompt Injection.",
+     "page": 55
+    }
+   ],
+   "examples": [
+    {
+     "id": "LLM10-E1",
+     "title": "Output Passed to Shell or eval",
+     "summary": "LLM output entered directly into a system shell or a function like exec or eval results in remote code execution.",
+     "page": 55,
+     "components": [
+      "output-handler",
+      "downstream-systems"
+     ]
+    },
+    {
+     "id": "LLM10-E2",
+     "title": "Unescaped JavaScript or Markdown Rendered in Browser",
+     "summary": "LLM-generated JavaScript or Markdown returned to a user is interpreted by the browser, causing XSS.",
+     "page": 55,
+     "components": [
+      "output-handler",
+      "client-ui"
+     ]
+    },
+    {
+     "id": "LLM10-E3",
+     "title": "Unparameterized LLM-Generated SQL",
+     "summary": "LLM-generated SQL executed without parameterization leads to SQL injection.",
+     "page": 56,
+     "components": [
+      "output-handler",
+      "downstream-systems"
+     ]
+    },
+    {
+     "id": "LLM10-E4",
+     "title": "Unsanitized File Paths",
+     "summary": "LLM output used to build file paths without sanitization can cause path traversal.",
+     "page": 56,
+     "components": [
+      "output-handler",
+      "downstream-systems"
+     ]
+    },
+    {
+     "id": "LLM10-E5",
+     "title": "Unescaped Output in Email Templates",
+     "summary": "LLM-generated content placed in email templates without escaping can enable phishing.",
+     "page": 56,
+     "components": [
+      "output-handler",
+      "downstream-systems"
+     ]
+    },
+    {
+     "id": "LLM10-E6",
+     "title": "Control Characters in Terminal, Log or IDE Sinks",
+     "summary": "ANSI escapes or other control characters in model output reach interpreting sinks, enabling spoofing, clipboard hijacking (such as OSC 52) or terminal emulator exploits.",
+     "page": 56,
+     "components": [
+      "client-ui",
+      "logs-telemetry"
+     ]
+    },
+    {
+     "id": "LLM10-E7",
+     "title": "Auto-Rendered Markdown Images and Link Previews",
+     "summary": "A chat UI auto-renders images or previews in model output, letting an attacker who controls part of the context exfiltrate conversation data through the URL host or query string.",
+     "page": 56,
+     "components": [
+      "client-ui",
+      "output-handler"
+     ]
+    }
+   ],
+   "mitigations": [
+    {
+     "id": "LLM10-M1",
+     "title": "Treat the Model as Any Other User",
+     "summary": "Adopt zero trust and apply proper input validation to model responses going to backend functions.",
+     "page": 56,
+     "components": [
+      "output-handler",
+      "app-services"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM10-M2",
+     "title": "Follow OWASP ASVS for Validation and Sanitization",
+     "summary": "Use ASVS guidelines to ensure effective input validation and sanitization.",
+     "page": 56,
+     "components": [
+      "output-handler"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM10-M3",
+     "title": "Encode Model Output Back to Users",
+     "summary": "Encode output to users to prevent unwanted code execution from JavaScript or Markdown, following ASVS output-encoding guidance.",
+     "page": 56,
+     "components": [
+      "output-handler",
+      "client-ui"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM10-M4",
+     "title": "Context-Aware Output Encoding",
+     "summary": "Choose encoding by destination, for example HTML encoding for web content and JavaScript encoding for browser script contexts.",
+     "page": 56,
+     "components": [
+      "output-handler"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM10-M5",
+     "title": "Parameterized Queries",
+     "summary": "Use parameterized queries or prepared statements for all database operations involving LLM output.",
+     "page": 56,
+     "components": [
+      "output-handler",
+      "downstream-systems"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM10-M6",
+     "title": "Strict Content Security Policies",
+     "summary": "Employ strict CSP to mitigate XSS from LLM-generated content.",
+     "page": 56,
+     "components": [
+      "client-ui"
+     ],
+     "effect": "bound-impact",
+     "effect_basis": "stated"
+    },
+    {
+     "id": "LLM10-M7",
+     "title": "Logging and Monitoring of Outputs",
+     "summary": "Log and monitor LLM outputs to detect unusual patterns that may indicate exploitation attempts.",
+     "page": 56,
+     "components": [
+      "logs-telemetry"
+     ],
+     "effect": "detect",
+     "effect_basis": "stated"
+    },
+    {
+     "id": "LLM10-M8",
+     "title": "Sanitize Control Characters",
+     "summary": "Strip ANSI escapes, BEL, OSC, backspace, carriage return and other non-printable bytes before writing output to terminals, logs or other interpreting sinks, or encode them visibly if they must be kept.",
+     "page": 56,
+     "components": [
+      "output-handler",
+      "logs-telemetry",
+      "client-ui"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    },
+    {
+     "id": "LLM10-M9",
+     "title": "Block Automatic Outbound Requests in Client Renderers",
+     "summary": "Disable auto-rendering of Markdown images, link previews and iframes by default; if rendering is needed, allowlist origins or proxy fetches server-side, stripping data-bearing query parameters.",
+     "page": 56,
+     "components": [
+      "client-ui"
+     ],
+     "effect": "reduce-likelihood",
+     "effect_basis": "inferred"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "LLM10-S1",
+     "title": "Chatbot Output Passed to Privileged Admin Tool",
+     "summary": "A chatbot's general-purpose LLM passes its response, unvalidated, to a tool that also exposes admin functions, causing the tool to shut down for maintenance.",
+     "page": 57,
+     "components": [
+      "llm-model",
+      "output-handler",
+      "tools"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "user",
+       "to": "llm-model",
+       "action": "chat request"
+      },
+      {
+       "from": "llm-model",
+       "to": "tool-router",
+       "action": "response passed on without validation"
+      },
+      {
+       "from": "tool-router",
+       "to": "tools",
+       "action": "admin function triggered, tool shuts down"
+      }
+     ]
+    },
+    {
+     "id": "LLM10-S2",
+     "title": "Summarizer Injection Exfiltrates Data",
+     "summary": "A summarizer reads a page carrying a prompt injection; the LLM encodes sensitive content and sends it, unfiltered, to an attacker-controlled server.",
+     "page": 57,
+     "components": [
+      "untrusted-content",
+      "llm-model",
+      "output-handler"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "untrusted-content",
+       "action": "embed injection in website"
+      },
+      {
+       "from": "user",
+       "to": "llm-model",
+       "action": "ask for summary of the page"
+      },
+      {
+       "from": "untrusted-content",
+       "to": "llm-model",
+       "action": "injection instructs capture of sensitive content"
+      },
+      {
+       "from": "llm-model",
+       "to": "attacker",
+       "action": "encoded data sent to attacker server with no output filtering"
+      }
+     ]
+    },
+    {
+     "id": "LLM10-S3",
+     "title": "Unscrutinized Destructive SQL",
+     "summary": "Users craft SQL through a chat feature; a request to delete all tables produces a query that, unchecked, deletes them.",
+     "page": 57,
+     "components": [
+      "llm-model",
+      "output-handler",
+      "downstream-systems"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "user",
+       "to": "llm-model",
+       "action": "ask for query that deletes all tables"
+      },
+      {
+       "from": "llm-model",
+       "to": "output-handler",
+       "action": "destructive SQL generated"
+      },
+      {
+       "from": "output-handler",
+       "to": "downstream-systems",
+       "action": "unscrutinized query deletes all tables"
+      }
+     ]
+    },
+    {
+     "id": "LLM10-S4",
+     "title": "Unsanitized JavaScript Causes XSS",
+     "summary": "A crafted prompt makes the LLM return a JavaScript payload that, without sanitization, executes in a victim's browser.",
+     "page": 57,
+     "components": [
+      "llm-model",
+      "output-handler",
+      "client-ui"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "llm-model",
+       "action": "submit crafted prompt"
+      },
+      {
+       "from": "llm-model",
+       "to": "output-handler",
+       "action": "unsanitized JavaScript returned"
+      },
+      {
+       "from": "output-handler",
+       "to": "client-ui",
+       "action": "payload executes in victim browser"
+      }
+     ]
+    },
+    {
+     "id": "LLM10-S5",
+     "title": "Malicious JavaScript in Generated Email Templates",
+     "summary": "An attacker manipulates the LLM generating marketing email templates to include JavaScript; unsanitized, it can cause XSS for recipients using vulnerable clients.",
+     "page": 57,
+     "components": [
+      "llm-model",
+      "output-handler",
+      "downstream-systems"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "attacker",
+       "to": "llm-model",
+       "action": "manipulate generation to include JavaScript"
+      },
+      {
+       "from": "llm-model",
+       "to": "output-handler",
+       "action": "unsanitized email content"
+      },
+      {
+       "from": "output-handler",
+       "to": "user",
+       "action": "recipient opens email, XSS in vulnerable client"
+      }
+     ]
+    },
+    {
+     "id": "LLM10-S6",
+     "title": "Generated Code Deployed Without Review",
+     "summary": "An application compiles and deploys LLM-generated code with no human review or security testing, so insecure code reaches production and is exploited.",
+     "page": 57,
+     "components": [
+      "llm-model",
+      "downstream-systems"
+     ],
+     "anatomy": null,
+     "path": [
+      {
+       "from": "llm-model",
+       "to": "output-handler",
+       "action": "generate code"
+      },
+      {
+       "from": "output-handler",
+       "to": "downstream-systems",
+       "action": "compile and deploy without review or testing"
+      },
+      {
+       "from": "attacker",
+       "to": "downstream-systems",
+       "action": "exploit insecure code in production"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

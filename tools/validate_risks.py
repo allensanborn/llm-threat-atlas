@@ -1,0 +1,104 @@
+"""Validate a risks-*.json part file for the OWASP explorer graph.
+
+Usage: python3 -I validate_risks.py <components.json> <risks.json> [...]
+Exits 1 listing every problem. Checks schema, ids, component vocabulary,
+page ranges per risk, word limits, enums.
+"""
+import json
+import re
+import sys
+
+PAGES = {"LLM01": (10, 17), "LLM02": (18, 22), "LLM03": (23, 26), "LLM04": (27, 32), "LLM05": (33, 37),
+         "LLM06": (38, 42), "LLM07": (43, 45), "LLM08": (46, 49), "LLM09": (50, 54), "LLM10": (55, 57)}
+EFFECTS = {"reduce-likelihood", "bound-impact", "detect", "govern"}
+BASIS = {"stated", "inferred"}
+LIMITS = {"description": 50, "summary": 45, "note": 30, "action": 15}
+
+
+def check(vocab, risks):
+    errs = []
+    ids = set()
+
+    def words(path, text, key):
+        if not isinstance(text, str) or not text.strip():
+            errs.append(f"{path}: empty {key}")
+        elif len(text.split()) > LIMITS[key]:
+            errs.append(f"{path}: {key} has {len(text.split())} words (max {LIMITS[key]})")
+
+    def comps(path, cs):
+        if not isinstance(cs, list) or not cs:
+            errs.append(f"{path}: components must be a non-empty list")
+            return
+        for c in cs:
+            if c not in vocab:
+                errs.append(f"{path}: unknown component {c!r}")
+
+    def page(path, p, rid):
+        lo, hi = PAGES[rid]
+        if not isinstance(p, int) or not lo <= p <= hi:
+            errs.append(f"{path}: page {p!r} outside {rid} range {lo}-{hi}")
+
+    for r in risks:
+        rid = r.get("risk")
+        if rid not in PAGES:
+            errs.append(f"bad risk id {rid!r}")
+            continue
+        words(rid, r.get("description"), "description")
+        for x in r.get("crossrefs", []):
+            if x.get("risk") not in PAGES or x.get("risk") == rid:
+                errs.append(f"{rid} crossref: bad target {x.get('risk')!r}")
+            words(f"{rid} crossref", x.get("note"), "note")
+            page(f"{rid} crossref", x.get("page"), rid)
+        for kind, prefix in (("examples", "E"), ("mitigations", "M"), ("scenarios", "S")):
+            items = r.get(kind)
+            if not isinstance(items, list) or not items:
+                errs.append(f"{rid}: no {kind}")
+                continue
+            for i, it in enumerate(items, start=1):
+                path = f"{rid}.{kind}[{i}]"
+                want = f"{rid}-{prefix}{i}"
+                if it.get("id") != want:
+                    errs.append(f"{path}: id {it.get('id')!r}, want {want!r} (number in document order)")
+                if it.get("id") in ids:
+                    errs.append(f"{path}: duplicate id")
+                ids.add(it.get("id"))
+                if not isinstance(it.get("title"), str) or not it["title"].strip():
+                    errs.append(f"{path}: empty title")
+                words(path, it.get("summary"), "summary")
+                page(path, it.get("page"), rid)
+                comps(path, it.get("components"))
+                if kind == "mitigations":
+                    if it.get("effect") not in EFFECTS:
+                        errs.append(f"{path}: effect {it.get('effect')!r} not in {sorted(EFFECTS)}")
+                    if it.get("effect_basis") not in BASIS:
+                        errs.append(f"{path}: effect_basis must be stated|inferred")
+                if kind == "scenarios":
+                    path_steps = it.get("path")
+                    if not isinstance(path_steps, list) or len(path_steps) < 2:
+                        errs.append(f"{path}: path needs >= 2 steps")
+                        continue
+                    for j, st in enumerate(path_steps, start=1):
+                        for end in ("from", "to"):
+                            if st.get(end) not in vocab:
+                                errs.append(f"{path}.path[{j}]: unknown {end} {st.get(end)!r}")
+                        words(f"{path}.path[{j}]", st.get("action"), "action")
+                    a = it.get("anatomy")
+                    if a is not None and not (isinstance(a, dict) and set(a) <= {"surface", "propagation", "encoding"}):
+                        errs.append(f"{path}: anatomy must be null or {{surface, propagation, encoding}}")
+                    if rid == "LLM01" and a is None:
+                        errs.append(f"{path}: LLM01 scenarios state an anatomy; transcribe it")
+    return errs
+
+
+def main(vocab_path, *parts):
+    vocab = {e["id"] for e in json.load(open(vocab_path, encoding="utf-8"))["elements"]}
+    errs = []
+    for p in parts:
+        data = json.load(open(p, encoding="utf-8"))
+        errs += [f"{p}: {e}" for e in check(vocab, data["risks"])]
+    print("\n".join(errs) or "OK")
+    sys.exit(1 if errs else 0)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

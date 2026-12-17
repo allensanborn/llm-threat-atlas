@@ -1,0 +1,142 @@
+// LLM Threat Atlas prototype: bullseye navigation + per-risk panel over data/graph.json.
+const PDF = 'source/owasp-top-10-llm-applications-2026.pdf'
+const g = await (await fetch('data/graph.json')).json()
+
+const risk = Object.fromEntries(g.risks.map(r => [r.risk, r]))
+const el = Object.fromEntries(g.elements.map(e => [e.id, e]))
+const fw = Object.fromEntries(g.frameworks.map(f => [f.id, f]))
+const DASHED = new Set(g.rings.find(r => r.id === 'amplifier').risks)
+
+const h = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag)
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v)
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? '' : v)
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) n.append(k)
+  return n
+}
+const page = p => h('a', { class: 'pg', href: `${PDF}#page=${p}`, target: '_blank', rel: 'noopener', title: `Open PDF page ${p}` }, `p${p}`)
+const elName = id => el[id]?.name.replace(/ \(.*\)$/, '') ?? id
+
+// ---------- bullseye ----------
+function chip(id) {
+  const r = risk[id]
+  return h('button', {
+    class: `chip${DASHED.has(id) ? ' dashed' : ''}`, 'data-risk': id, 'aria-pressed': 'false',
+    onclick: () => select(id),
+  }, h('b', {}, id), ' ', r.title)
+}
+function rings() {
+  const [entry, amp, impact] = ['entry', 'amplifier', 'impact'].map(k => g.rings.find(r => r.id === k))
+  const ampTop = amp.risks.filter(r => ['LLM08', 'LLM09'].includes(r))
+  const ampBottom = amp.risks.filter(r => !ampTop.includes(r))
+  document.getElementById('rings').replaceChildren(
+    h('div', { class: 'ring ring-entry' },
+      h('span', { class: 'ring-label' }, '1 ', entry.name),
+      h('div', { class: 'chips' }, entry.risks.map(chip)),
+      h('div', { class: 'ring ring-amp' },
+        h('span', { class: 'ring-label' }, '2 ', amp.name),
+        h('div', { class: 'chips' }, ampTop.map(chip)),
+        h('div', { class: 'ring ring-impact' },
+          h('span', { class: 'ring-label' }, '3 ', impact.name),
+          h('div', { class: 'chips col' }, impact.risks.map(chip))),
+        h('div', { class: 'chips' }, ampBottom.map(chip)))))
+}
+
+// ---------- panel ----------
+function moveText(r) {
+  const now = Number(r.risk.slice(3))
+  const was = r.name2025 ? `${r.name2025} (LLM${String(r.rank2025).padStart(2, '0')}:2025)` : `LLM${String(r.rank2025).padStart(2, '0')}:2025`
+  if (r.rank2025 === now && !r.name2025) return 'Same rank as 2025'
+  if (r.name2025) return `Renamed and re-scoped from ${was}`
+  return `${r.rank2025 > now ? 'Up' : 'Down'} from ${was}`
+}
+
+const tabs = [
+  ['diagram', 'Where it lands'],
+  ['scenarios', 'Attack scenarios'],
+  ['mitigations', 'Mitigations'],
+  ['examples', 'Examples'],
+  ['frameworks', 'Frameworks'],
+]
+
+function select(id, tab = 'diagram') {
+  for (const b of document.querySelectorAll('.chip')) b.setAttribute('aria-pressed', String(b.dataset.risk === id))
+  history.replaceState(null, '', `#${id}/${tab}`)
+  const r = risk[id]
+  const ring = g.rings.find(x => x.risks.includes(id))
+  const body = h('div', { class: 'tabbody' })
+  const bar = h('div', { class: 'tabs', role: 'tablist' }, tabs.map(([k, label]) =>
+    h('button', { role: 'tab', 'aria-selected': String(k === tab), onclick: () => select(id, k) }, label)))
+  body.append(...render[tab](r))
+  document.getElementById('panel').replaceChildren(
+    h('header', { class: 'risk-head' },
+      h('h2', {}, `${r.risk}:2026 ${r.title}`),
+      h('p', { class: 'meta' }, `${ring.name} · ${moveText(r)} · `, page(r.pages[0])),
+      h('p', {}, r.description),
+      r.crossrefs?.length ? h('p', { class: 'xrefs' }, 'Related: ', r.crossrefs.map(x =>
+        h('button', { class: 'xref', title: x.note, onclick: () => select(x.risk) }, x.risk))) : null),
+    bar, body)
+}
+
+const render = {
+  diagram: r => [
+    h('p', { class: 'hint' }, 'Figure 4 places this risk at ', r.placed_at.map(elName).join(', '),
+      ' (red). Grey boxes are the other elements its examples, mitigations and scenarios name. Click a box for detail.'),
+    h('likec4-view', { 'view-id': r.risk.toLowerCase(), browser: 'true' }),
+    h('p', {}, h('a', { href: `c4/#/view/${r.risk.toLowerCase()}/` }, 'Open in the diagram app →')),
+  ],
+  scenarios: r => r.scenarios.map(s => h('article', { class: 'card' },
+    h('h3', {}, `${s.id.split('-')[1]} · ${s.title} `, page(s.page)),
+    h('p', {}, s.summary),
+    s.anatomy ? h('dl', { class: 'anatomy' },
+      ['surface', 'propagation', 'encoding'].flatMap(k => [h('dt', {}, k), h('dd', {}, s.anatomy[k])])) : null,
+    h('ol', { class: 'path' }, s.path.map(st => h('li', {}, h('b', {}, elName(st.from)), ' → ', h('b', {}, elName(st.to)), ': ', st.action))),
+    h('p', {}, h('a', { href: `c4/#/view/${r.risk.toLowerCase()}_${s.id.split('-')[1].toLowerCase()}/` }, 'Walk through this path →')))),
+  mitigations: r => {
+    const order = ['bound-impact', 'reduce-likelihood', 'detect', 'govern']
+    const label = { 'bound-impact': 'Bounds the damage', 'reduce-likelihood': 'Lowers the odds', detect: 'Detects', govern: 'Governs' }
+    return [
+      h('p', { class: 'hint' }, 'Grouped by what each control does. "stated" means the document says so; "inferred" is this site\'s reading.'),
+      ...order.filter(k => r.mitigations.some(m => m.effect === k)).map(k => h('section', {},
+        h('h3', {}, label[k]),
+        r.mitigations.filter(m => m.effect === k).map(m => h('article', { class: 'card' },
+          h('h4', {}, m.title, ' ', h('span', { class: `basis ${m.effect_basis}` }, m.effect_basis), ' ', page(m.page)),
+          h('p', {}, m.summary),
+          h('p', { class: 'where' }, 'Enforced at: ', m.components.map(elName).join(', '))))))]
+  },
+  examples: r => r.examples.map(x => h('article', { class: 'card' },
+    h('h3', {}, x.title, ' ', page(x.page)), h('p', {}, x.summary),
+    h('p', { class: 'where' }, 'Touches: ', x.components.map(elName).join(', ')))),
+  frameworks: r => {
+    const ms = g.mappings.filter(m => m.risk === r.risk)
+    const cov = g.coverage.find(c => c.risk === r.risk)
+    return g.frameworks.map(f => {
+      const rows = ms.filter(m => m.framework === f.id)
+      return h('section', { class: 'fw' },
+        h('h3', {}, h('a', { href: f.url, target: '_blank', rel: 'noopener' }, f.name), ` ${f.version} `,
+          h('span', { class: `cov ${cov[f.id]}` }, cov[f.id])),
+        rows.length ? h('ul', {}, rows.map(m => h('li', { class: m.strength },
+          h('b', {}, m.element), ' ', page(m.page), h('br'), m.relevance))) : h('p', { class: 'hint' }, 'No mapping.'))
+    })
+  },
+}
+
+// ---------- framework lookup ----------
+document.getElementById('lookup').addEventListener('submit', e => e.preventDefault())
+document.getElementById('lookup-q').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase()
+  const out = document.getElementById('lookup-out')
+  if (q.length < 2) return out.replaceChildren()
+  const hits = g.mappings.filter(m => m.element.toLowerCase().includes(q) || (m.id ?? '').toLowerCase().includes(q))
+  const groups = Object.groupBy(hits, m => `${m.framework} · ${m.element}`)
+  out.replaceChildren(...Object.entries(groups).slice(0, 12).map(([k, ms]) => h('div', { class: 'hit' },
+    h('b', {}, k), h('div', {}, ms.map(m => h('button', { class: `xref ${m.strength}`, title: m.relevance, onclick: () => select(m.risk, 'frameworks') }, m.risk))))),
+  hits.length ? '' : 'No match.')
+})
+
+rings()
+const [id, tab] = location.hash.slice(1).split('/')
+if (risk[id]) select(id, render[tab] ? tab : 'diagram')

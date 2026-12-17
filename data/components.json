@@ -1,0 +1,339 @@
+{
+ "_note": "C4 vocabulary for the explorer. source: fig4 = Appendix B Figure 4, fig3 = supply-chain Figure 3, added = needed by the risk text but not drawn in either figure. kind follows C4: person | external | container | component. parent nests components in containers. relations: the normal (non-attack) flows, mostly Figure 4's arrows plus Figure 3's supply-chain flows; attack paths live in risks-*.json scenarios.",
+ "elements": [
+  {
+   "id": "user",
+   "name": "User",
+   "kind": "person",
+   "source": "fig4"
+  },
+  {
+   "id": "attacker",
+   "name": "Malicious actor",
+   "kind": "person",
+   "source": "fig4"
+  },
+  {
+   "id": "ml-engineer",
+   "name": "ML Engineer",
+   "kind": "person",
+   "source": "fig4"
+  },
+  {
+   "id": "data-scientist",
+   "name": "Data Scientist",
+   "kind": "person",
+   "source": "fig4"
+  },
+  {
+   "id": "untrusted-content",
+   "name": "Untrusted content (web pages, email, documents, tickets, issues)",
+   "kind": "external",
+   "source": "fig4"
+  },
+  {
+   "id": "external-data-sources",
+   "name": "External data sources (training / grounding)",
+   "kind": "external",
+   "source": "fig4"
+  },
+  {
+   "id": "model-hub",
+   "name": "Model hub (e.g. Hugging Face)",
+   "kind": "external",
+   "source": "fig3"
+  },
+  {
+   "id": "model-supplier",
+   "name": "Model / adapter supplier (LoRA, fine-tunes)",
+   "kind": "external",
+   "source": "fig3"
+  },
+  {
+   "id": "package-repo",
+   "name": "Package repository",
+   "kind": "external",
+   "source": "fig3"
+  },
+  {
+   "id": "container-registry",
+   "name": "Container image repository",
+   "kind": "external",
+   "source": "fig3"
+  },
+  {
+   "id": "model-provider-api",
+   "name": "Hosted model provider API",
+   "kind": "external",
+   "source": "added"
+  },
+  {
+   "id": "other-agents",
+   "name": "Other agents (peer / sub-agents)",
+   "kind": "external",
+   "source": "added"
+  },
+  {
+   "id": "client-ui",
+   "name": "Client / rendering surface (chat UI, IDE, terminal)",
+   "kind": "container",
+   "source": "fig4"
+  },
+  {
+   "id": "app-services",
+   "name": "Application services",
+   "kind": "container",
+   "source": "fig4"
+  },
+  {
+   "id": "agent-runtime",
+   "name": "LLM automation (agent runtime / orchestrator)",
+   "kind": "container",
+   "source": "fig4"
+  },
+  {
+   "id": "context-assembly",
+   "name": "Context assembly (system prompt, history, retrieved text, hidden context)",
+   "kind": "component",
+   "parent": "agent-runtime",
+   "source": "added"
+  },
+  {
+   "id": "tool-router",
+   "name": "Tool selection and invocation (incl. MCP clients)",
+   "kind": "component",
+   "parent": "agent-runtime",
+   "source": "added"
+  },
+  {
+   "id": "output-handler",
+   "name": "Output handling (parsing, encoding, rendering of model output)",
+   "kind": "component",
+   "parent": "app-services",
+   "source": "added"
+  },
+  {
+   "id": "guardrails",
+   "name": "Guardrails / input and output filters",
+   "kind": "component",
+   "parent": "app-services",
+   "source": "added"
+  },
+  {
+   "id": "llm-model",
+   "name": "LLM model (inference)",
+   "kind": "container",
+   "source": "fig4"
+  },
+  {
+   "id": "inference-platform",
+   "name": "Inference platform (vLLM, OpenLLM, ...)",
+   "kind": "container",
+   "source": "fig3"
+  },
+  {
+   "id": "memory-store",
+   "name": "Persistent agent memory",
+   "kind": "container",
+   "source": "added"
+  },
+  {
+   "id": "vector-db",
+   "name": "Vector DB",
+   "kind": "container",
+   "source": "fig4"
+  },
+  {
+   "id": "rag-stores",
+   "name": "RAG private data stores (embeddings, databases, documents)",
+   "kind": "container",
+   "source": "fig4"
+  },
+  {
+   "id": "tools",
+   "name": "Server-side functions / plugins / MCP servers / APIs",
+   "kind": "container",
+   "source": "fig4"
+  },
+  {
+   "id": "downstream-systems",
+   "name": "Downstream systems (databases, shell, email, cloud, CI/CD, production)",
+   "kind": "container",
+   "source": "fig4"
+  },
+  {
+   "id": "training-pipeline",
+   "name": "Training and fine-tuning data and pipeline",
+   "kind": "container",
+   "source": "fig4"
+  },
+  {
+   "id": "model-registry",
+   "name": "Internal model / artifact registry and build pipeline",
+   "kind": "container",
+   "source": "fig3"
+  },
+  {
+   "id": "dev-environment",
+   "name": "Developer environment",
+   "kind": "container",
+   "source": "fig3"
+  },
+  {
+   "id": "on-device-app",
+   "name": "On-device LLM app and model",
+   "kind": "container",
+   "source": "fig3"
+  },
+  {
+   "id": "logs-telemetry",
+   "name": "Logs, traces, telemetry",
+   "kind": "container",
+   "source": "added"
+  },
+  {
+   "id": "billing-quotas",
+   "name": "Rate limits, quotas, billing",
+   "kind": "component",
+   "parent": "app-services",
+   "source": "added"
+  }
+ ],
+ "relations": [
+  {
+   "from": "user",
+   "to": "client-ui",
+   "label": "prompts and reads answers"
+  },
+  {
+   "from": "attacker",
+   "to": "client-ui",
+   "label": "direct input"
+  },
+  {
+   "from": "attacker",
+   "to": "untrusted-content",
+   "label": "plants content"
+  },
+  {
+   "from": "client-ui",
+   "to": "app-services",
+   "label": "requests"
+  },
+  {
+   "from": "app-services",
+   "to": "agent-runtime",
+   "label": "invokes"
+  },
+  {
+   "from": "app-services",
+   "to": "untrusted-content",
+   "label": "grounding / URL scraping"
+  },
+  {
+   "from": "app-services",
+   "to": "logs-telemetry",
+   "label": "writes"
+  },
+  {
+   "from": "app-services",
+   "to": "model-provider-api",
+   "label": "calls hosted model"
+  },
+  {
+   "from": "agent-runtime",
+   "to": "llm-model",
+   "label": "inference"
+  },
+  {
+   "from": "agent-runtime",
+   "to": "tools",
+   "label": "execute / store"
+  },
+  {
+   "from": "agent-runtime",
+   "to": "vector-db",
+   "label": "semantic query"
+  },
+  {
+   "from": "agent-runtime",
+   "to": "memory-store",
+   "label": "reads and writes memory"
+  },
+  {
+   "from": "agent-runtime",
+   "to": "other-agents",
+   "label": "delegates / messages"
+  },
+  {
+   "from": "vector-db",
+   "to": "rag-stores",
+   "label": "indexes"
+  },
+  {
+   "from": "tools",
+   "to": "downstream-systems",
+   "label": "acts on"
+  },
+  {
+   "from": "inference-platform",
+   "to": "llm-model",
+   "label": "serves"
+  },
+  {
+   "from": "training-pipeline",
+   "to": "llm-model",
+   "label": "trains / fine-tunes"
+  },
+  {
+   "from": "external-data-sources",
+   "to": "training-pipeline",
+   "label": "feeds"
+  },
+  {
+   "from": "ml-engineer",
+   "to": "training-pipeline",
+   "label": "fine-tuning data"
+  },
+  {
+   "from": "data-scientist",
+   "to": "training-pipeline",
+   "label": "dataset processing"
+  },
+  {
+   "from": "model-hub",
+   "to": "model-registry",
+   "label": "download model"
+  },
+  {
+   "from": "model-registry",
+   "to": "inference-platform",
+   "label": "deploy for inference"
+  },
+  {
+   "from": "model-supplier",
+   "to": "inference-platform",
+   "label": "LoRA adapter"
+  },
+  {
+   "from": "package-repo",
+   "to": "dev-environment",
+   "label": "libraries / packages"
+  },
+  {
+   "from": "container-registry",
+   "to": "dev-environment",
+   "label": "images"
+  },
+  {
+   "from": "dev-environment",
+   "to": "inference-platform",
+   "label": "deploy for inference"
+  },
+  {
+   "from": "user",
+   "to": "on-device-app",
+   "label": "uses"
+  }
+ ]
+}
