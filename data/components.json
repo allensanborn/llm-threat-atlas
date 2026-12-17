@@ -26,12 +26,6 @@
    "source": "fig4"
   },
   {
-   "id": "untrusted-content",
-   "name": "Untrusted content (web pages, email, documents, tickets, issues)",
-   "kind": "external",
-   "source": "fig4"
-  },
-  {
    "id": "external-data-sources",
    "name": "External data sources (training / grounding)",
    "kind": "external",
@@ -77,19 +71,22 @@
    "id": "client-ui",
    "name": "Client / rendering surface (chat UI, IDE, terminal)",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "app-services",
    "name": "Application services",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "agent-runtime",
    "name": "LLM automation (agent runtime / orchestrator)",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "context-assembly",
@@ -114,81 +111,84 @@
   },
   {
    "id": "guardrails",
-   "name": "Guardrails / input and output filters",
-   "kind": "component",
-   "parent": "app-services",
-   "source": "added"
+   "name": "Guardrail service (input and output filters, guard models)",
+   "kind": "container",
+   "source": "added",
+   "system": "llm-app"
   },
   {
    "id": "llm-model",
-   "name": "LLM model (inference)",
+   "name": "LLM inference service (vLLM, OpenLLM, or a hosted endpoint)",
    "kind": "container",
-   "source": "fig4"
-  },
-  {
-   "id": "inference-platform",
-   "name": "Inference platform (vLLM, OpenLLM, ...)",
-   "kind": "container",
-   "source": "fig3"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "memory-store",
    "name": "Persistent agent memory",
    "kind": "container",
-   "source": "added"
+   "source": "added",
+   "system": "llm-app"
   },
   {
    "id": "vector-db",
    "name": "Vector DB",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "rag-stores",
    "name": "RAG private data stores (embeddings, databases, documents)",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "tools",
-   "name": "Server-side functions / plugins / MCP servers / APIs",
+   "name": "Owned tools and server-side functions",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "downstream-systems",
    "name": "Downstream systems (databases, shell, email, cloud, CI/CD, production)",
-   "kind": "container",
+   "kind": "external",
    "source": "fig4"
   },
   {
    "id": "training-pipeline",
    "name": "Training and fine-tuning data and pipeline",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "ml-platform"
   },
   {
    "id": "model-registry",
    "name": "Internal model / artifact registry and build pipeline",
    "kind": "container",
-   "source": "fig3"
+   "source": "fig3",
+   "system": "ml-platform"
   },
   {
    "id": "dev-environment",
    "name": "Developer environment",
    "kind": "container",
-   "source": "fig3"
+   "source": "fig3",
+   "system": "ml-platform"
   },
   {
    "id": "on-device-app",
    "name": "On-device LLM app and model",
    "kind": "container",
-   "source": "fig3"
+   "source": "fig3",
+   "system": "device-app"
   },
   {
    "id": "logs-telemetry",
-   "name": "Logs, traces, telemetry",
-   "kind": "container",
+   "name": "Observability platform (logs, traces, telemetry)",
+   "kind": "external",
    "source": "added"
   },
   {
@@ -197,6 +197,24 @@
    "kind": "component",
    "parent": "app-services",
    "source": "added"
+  },
+  {
+   "id": "public-web-content",
+   "name": "Public web content (pages, documents, forums, media)",
+   "kind": "external",
+   "source": "fig4"
+  },
+  {
+   "id": "trusted-surfaces",
+   "name": "Trusted internal surfaces (tickets, issues, mail, docs)",
+   "kind": "external",
+   "source": "added"
+  },
+  {
+   "id": "third-party-tools",
+   "name": "Third-party MCP servers, plugins and APIs",
+   "kind": "external",
+   "source": "fig4"
   }
  ],
  "relations": [
@@ -212,8 +230,13 @@
   },
   {
    "from": "attacker",
-   "to": "untrusted-content",
-   "label": "plants content"
+   "to": "public-web-content",
+   "label": "publishes content"
+  },
+  {
+   "from": "attacker",
+   "to": "trusted-surfaces",
+   "label": "files tickets, issues, mail"
   },
   {
    "from": "client-ui",
@@ -227,7 +250,7 @@
   },
   {
    "from": "app-services",
-   "to": "untrusted-content",
+   "to": "public-web-content",
    "label": "grounding / URL scraping"
   },
   {
@@ -276,11 +299,6 @@
    "label": "acts on"
   },
   {
-   "from": "inference-platform",
-   "to": "llm-model",
-   "label": "serves"
-  },
-  {
    "from": "training-pipeline",
    "to": "llm-model",
    "label": "trains / fine-tunes"
@@ -307,12 +325,12 @@
   },
   {
    "from": "model-registry",
-   "to": "inference-platform",
+   "to": "llm-model",
    "label": "deploy for inference"
   },
   {
    "from": "model-supplier",
-   "to": "inference-platform",
+   "to": "llm-model",
    "label": "LoRA adapter"
   },
   {
@@ -327,13 +345,45 @@
   },
   {
    "from": "dev-environment",
-   "to": "inference-platform",
+   "to": "llm-model",
    "label": "deploy for inference"
   },
   {
    "from": "user",
    "to": "on-device-app",
    "label": "uses"
+  },
+  {
+   "from": "agent-runtime",
+   "to": "trusted-surfaces",
+   "label": "reads tickets, mail, docs"
+  },
+  {
+   "from": "agent-runtime",
+   "to": "third-party-tools",
+   "label": "calls MCP servers / APIs"
+  },
+  {
+   "from": "app-services",
+   "to": "guardrails",
+   "label": "screens input and output"
+  }
+ ],
+ "systems": [
+  {
+   "id": "llm-app",
+   "name": "LLM application",
+   "description": "The runtime application: client, services, agent, model, data stores, owned tools."
+  },
+  {
+   "id": "ml-platform",
+   "name": "ML / model platform",
+   "description": "Where models are trained, fine-tuned, stored and built for deployment (Figure 3)."
+  },
+  {
+   "id": "device-app",
+   "name": "On-device LLM app",
+   "description": "An app shipping its own model to user devices (Figure 3, T09-T11)."
   }
  ]
 }

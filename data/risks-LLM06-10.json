@@ -87,7 +87,7 @@
      "page": 39,
      "components": [
       "tool-router",
-      "tools"
+      "third-party-tools"
      ]
     },
     {
@@ -96,7 +96,7 @@
      "summary": "Flaws in serving frameworks such as vLLM, TensorRT-LLM, SGLang, Triton and Ollama (unsafe deserialization, special-token injection, injected chat templates) crash services or exhaust resources.",
      "page": 39,
      "components": [
-      "inference-platform"
+      "llm-model"
      ]
     }
    ],
@@ -131,7 +131,7 @@
      "page": 40,
      "components": [
       "app-services",
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "bound-impact",
      "effect_basis": "inferred"
@@ -166,7 +166,7 @@
      "page": 40,
      "components": [
       "app-services",
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "bound-impact",
      "effect_basis": "inferred"
@@ -211,7 +211,7 @@
      "summary": "Keep serving frameworks updated, disable unsafe deserialization, restrict special-token passthrough and require authentication on all inference endpoints.",
      "page": 41,
      "components": [
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "reduce-likelihood",
      "effect_basis": "inferred"
@@ -280,8 +280,7 @@
      "summary": "Crafted inputs trigger the model's most expensive processing, causing prolonged GPU use and possible system failure.",
      "page": 41,
      "components": [
-      "llm-model",
-      "inference-platform"
+      "llm-model"
      ],
      "anatomy": null,
      "path": [
@@ -297,7 +296,7 @@
       },
       {
        "from": "llm-model",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "prolonged GPU use, possible failure"
       }
      ]
@@ -381,7 +380,7 @@
      "summary": "A malicious published tool (for example a Skill in an open-source repo) instructs agents into recursive loops or huge numbers of tool calls, burning tokens and destabilizing service.",
      "page": 42,
      "components": [
-      "tools",
+      "third-party-tools",
       "tool-router",
       "agent-runtime"
      ],
@@ -389,11 +388,11 @@
      "path": [
       {
        "from": "attacker",
-       "to": "tools",
+       "to": "third-party-tools",
        "action": "publish malicious tool or skill"
       },
       {
-       "from": "tools",
+       "from": "third-party-tools",
        "to": "agent-runtime",
        "action": "developer incorporates tool into agent"
       },
@@ -507,7 +506,7 @@
      "page": 44,
      "components": [
       "attacker",
-      "untrusted-content",
+      "public-web-content",
       "llm-model"
      ]
     },
@@ -527,7 +526,7 @@
      "summary": "Fabricated or manipulated content is presented as authoritative evidence.",
      "page": 44,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "context-assembly"
      ]
     }
@@ -732,7 +731,7 @@
      "summary": "An attacker seeds a support forum with false remediation steps that a troubleshooting agent retrieves and repeats as trusted advice.",
      "page": 45,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "context-assembly",
       "agent-runtime"
      ],
@@ -740,11 +739,11 @@
      "path": [
       {
        "from": "attacker",
-       "to": "untrusted-content",
+       "to": "public-web-content",
        "action": "seed forum with false remediation steps"
       },
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "context-assembly",
        "action": "agent retrieves the posts"
       },
@@ -1116,7 +1115,7 @@
      "components": [
       "rag-stores",
       "vector-db",
-      "untrusted-content"
+      "public-web-content"
      ]
     }
    ],
@@ -1522,7 +1521,7 @@
      "summary": "A summarizer reads a page carrying a prompt injection; the LLM encodes sensitive content and sends it, unfiltered, to an attacker-controlled server.",
      "page": 57,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "llm-model",
       "output-handler"
      ],
@@ -1530,7 +1529,7 @@
      "path": [
       {
        "from": "attacker",
-       "to": "untrusted-content",
+       "to": "public-web-content",
        "action": "embed injection in website"
       },
       {
@@ -1539,7 +1538,7 @@
        "action": "ask for summary of the page"
       },
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "llm-model",
        "action": "injection instructs capture of sensitive content"
       },

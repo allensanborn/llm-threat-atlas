@@ -1,16 +1,24 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f6f7f9; --fg: #1b1f24; --muted: #5b6470; --card: #fff; --line: #d6dae0;
   --chip: #1d2a44; --chip-fg: #fff; --accent: #c62828;
   --entry: #2f6fdb; --amp: #c77d00; --impact: #c62828;
   --entry-bg: #eef4ff; --amp-bg: #f3efe6; --impact-bg: #f7e9e7;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #11151a; --fg: #e6e9ee; --muted: #9aa4b1; --card: #1a2028; --line: #2c3440;
     --chip: #2a3a5c; --entry-bg: #142034; --amp-bg: #241e12; --impact-bg: #2a1716;
     --entry: #6f9cf0; --amp: #e0a33a; --impact: #ef6b62; --accent: #ef6b62;
   }
+}
+/* same dark values when a host sets the theme explicitly */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11151a; --fg: #e6e9ee; --muted: #9aa4b1; --card: #1a2028; --line: #2c3440;
+  --chip: #2a3a5c; --entry-bg: #142034; --amp-bg: #241e12; --impact-bg: #2a1716;
+  --entry: #6f9cf0; --amp: #e0a33a; --impact: #ef6b62; --accent: #ef6b62;
 }
 * { box-sizing: border-box; }
 body { margin: 0; font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--fg); }

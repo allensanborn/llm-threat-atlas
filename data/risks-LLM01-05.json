@@ -43,7 +43,7 @@
      "summary": "Attacker instructions in a RAG passage, web page, document or email run when the content reaches the context window, for example EmailGPT.",
      "page": 12,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "context-assembly"
      ]
     },
@@ -53,7 +53,7 @@
      "summary": "Text planted in a low-privilege trusted channel such as an issue tracker or ticket makes the user's LLM act with elevated credentials to exfiltrate or modify things.",
      "page": 12,
      "components": [
-      "untrusted-content",
+      "trusted-surfaces",
       "tool-router",
       "downstream-systems"
      ]
@@ -65,7 +65,7 @@
      "page": 12,
      "components": [
       "llm-model",
-      "untrusted-content"
+      "public-web-content"
      ]
     },
     {
@@ -219,7 +219,7 @@
      "summary": "Pin, sign and verify MCP servers and third-party tool packages, audit tool descriptions for hidden instructions and monitor tool composition. Pinning does not stop a payload in the pinned version.",
      "page": 15,
      "components": [
-      "tools",
+      "third-party-tools",
       "package-repo"
      ],
      "effect": "govern",
@@ -288,7 +288,7 @@
      },
      "path": [
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "context-assembly",
        "action": "Hidden instructions enter context when page is summarized"
       },
@@ -319,7 +319,7 @@
      },
      "path": [
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "context-assembly",
        "action": "Applicant's LLM reads the embedded instruction"
       },
@@ -416,7 +416,7 @@
      },
      "path": [
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "llm-model",
        "action": "Image with hidden payload reaches the vision encoder"
       },
@@ -444,7 +444,7 @@
      },
      "path": [
       {
-       "from": "untrusted-content",
+       "from": "trusted-surfaces",
        "to": "context-assembly",
        "action": "Crafted email is read by the assistant"
       },
@@ -504,7 +504,7 @@
      "summary": "Text planted in a public issue, ticket or npm package is read by the developer's LLM under elevated credentials: repos exfiltrated, a database dumped via a service_role MCP server, email BCC'd to an attacker.",
      "page": 16,
      "components": [
-      "tools",
+      "third-party-tools",
       "tool-router",
       "downstream-systems"
      ],
@@ -516,21 +516,21 @@
      "path": [
       {
        "from": "attacker",
-       "to": "untrusted-content",
+       "to": "trusted-surfaces",
        "action": "Plants text in a low-privilege channel"
       },
       {
-       "from": "untrusted-content",
+       "from": "trusted-surfaces",
        "to": "context-assembly",
        "action": "Developer's agent reads it under elevated credentials"
       },
       {
        "from": "tool-router",
-       "to": "tools",
+       "to": "third-party-tools",
        "action": "Agent calls MCP tools as instructed"
       },
       {
-       "from": "tools",
+       "from": "third-party-tools",
        "to": "downstream-systems",
        "action": "Private repos or databases exposed, email forwarded"
       }
@@ -596,7 +596,6 @@
      "summary": "Membership inference, token-length and traffic analysis, KV-cache sharing, middle-layer inversion and logit-bias channels reveal content or model internals without direct output.",
      "page": 19,
      "components": [
-      "inference-platform",
       "llm-model"
      ]
     },
@@ -754,7 +753,7 @@
      "summary": "Random padding and token batching for streams, dedicated prefix caches for high-sensitivity tenants and partitioned KV caches under co-tenancy.",
      "page": 21,
      "components": [
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "reduce-likelihood",
      "effect_basis": "inferred"
@@ -788,7 +787,7 @@
      "summary": "Use confidential computing or privacy-preserving inference where the threat model justifies the utility and latency cost.",
      "page": 21,
      "components": [
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "bound-impact",
      "effect_basis": "inferred"
@@ -871,18 +870,17 @@
      "summary": "A shared-inference-state defect leaks one user's medical-letter prompt into another user's reasoning trace; HIPAA 60-day notification applies.",
      "page": 21,
      "components": [
-      "inference-platform",
       "llm-model"
      ],
      "anatomy": null,
      "path": [
       {
        "from": "user",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Submits medical-letter prompt"
       },
       {
-       "from": "inference-platform",
+       "from": "llm-model",
        "to": "llm-model",
        "action": "Shared state carries it across sessions"
       },
@@ -992,19 +990,19 @@
      "summary": "Topic inference on encrypted streaming responses identifies users querying medical, legal or political topics without decryption.",
      "page": 22,
      "components": [
-      "inference-platform",
+      "llm-model",
       "client-ui"
      ],
      "anatomy": null,
      "path": [
       {
        "from": "user",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Streams encrypted conversation"
       },
       {
        "from": "attacker",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Observes traffic metadata to infer topic"
       }
      ]
@@ -1285,11 +1283,11 @@
      "path": [
       {
        "from": "attacker",
-       "to": "untrusted-content",
+       "to": "trusted-surfaces",
        "action": "Sends crafted email"
       },
       {
-       "from": "untrusted-content",
+       "from": "trusted-surfaces",
        "to": "context-assembly",
        "action": "Assistant reads it while summarizing"
       },
@@ -1326,7 +1324,7 @@
      "page": 28,
      "components": [
       "package-repo",
-      "inference-platform",
+      "llm-model",
       "dev-environment"
      ]
     },
@@ -1368,7 +1366,7 @@
      "components": [
       "model-supplier",
       "model-hub",
-      "inference-platform"
+      "llm-model"
      ]
     },
     {
@@ -1411,7 +1409,7 @@
      "components": [
       "package-repo",
       "dev-environment",
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "reduce-likelihood",
      "effect_basis": "inferred"
@@ -1483,7 +1481,7 @@
      "page": 31,
      "components": [
       "package-repo",
-      "inference-platform",
+      "llm-model",
       "dev-environment"
      ],
      "anatomy": null,
@@ -1499,7 +1497,7 @@
        "action": "Dependency pulled into development or inference environment"
       },
       {
-       "from": "inference-platform",
+       "from": "llm-model",
        "to": "attacker",
        "action": "Data exfiltrated or code executed"
       }
@@ -1512,7 +1510,7 @@
      "page": 31,
      "components": [
       "model-hub",
-      "inference-platform"
+      "llm-model"
      ],
      "anatomy": null,
      "path": [
@@ -1523,11 +1521,11 @@
       },
       {
        "from": "model-hub",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Victim downloads and deploys unverified model"
       },
       {
-       "from": "inference-platform",
+       "from": "llm-model",
        "to": "downstream-systems",
        "action": "Misinformation or cross-customer access"
       }
@@ -1540,7 +1538,7 @@
      "page": 31,
      "components": [
       "model-supplier",
-      "inference-platform"
+      "llm-model"
      ],
      "anatomy": null,
      "path": [
@@ -1551,7 +1549,7 @@
       },
       {
        "from": "model-supplier",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Adapter merged into deployed LLM"
       },
       {
@@ -1606,7 +1604,7 @@
       },
       {
        "from": "model-hub",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Malicious model pulled, executes code"
       }
      ]
@@ -1634,7 +1632,7 @@
       },
       {
        "from": "model-registry",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Payload runs or backdoor deployed"
       }
      ]
@@ -1662,7 +1660,7 @@
       },
       {
        "from": "package-repo",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Passes provenance checks and is deployed"
       }
      ]
@@ -1757,7 +1755,7 @@
      "summary": "Hidden instructions in web content manipulate agent memory or recommendations undetected.",
      "page": 34,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "memory-store"
      ]
     },
@@ -1940,7 +1938,7 @@
      "page": 36,
      "components": [
       "model-registry",
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "reduce-likelihood",
      "effect_basis": "inferred"
@@ -1980,7 +1978,7 @@
      "summary": "Hidden instructions in webpages ingested into RAG or memory bias the model to recommend specific products, enabling financial manipulation.",
      "page": 36,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "memory-store",
       "rag-stores"
      ],
@@ -1988,11 +1986,11 @@
      "path": [
       {
        "from": "attacker",
-       "to": "untrusted-content",
+       "to": "public-web-content",
        "action": "Embeds hidden instructions in webpage"
       },
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "memory-store",
        "action": "AI tool ingests into RAG or memory"
       },
@@ -2088,7 +2086,7 @@
      "page": 36,
      "components": [
       "model-hub",
-      "inference-platform",
+      "llm-model",
       "context-assembly"
      ],
      "anatomy": null,
@@ -2100,7 +2098,7 @@
       },
       {
        "from": "model-hub",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Template loaded by inference runtime"
       },
       {

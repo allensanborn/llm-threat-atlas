@@ -14,7 +14,7 @@ const byId = Object.fromEntries(g.elements.map(e => [e.id, e]))
 const fqn = id => {
   const e = byId[id]
   if (e.kind === 'person' || e.kind === 'external') return camel(id)
-  if (e.kind === 'container') return `llmApp.${camel(id)}`
+  if (e.kind === 'container') return `${camel(e.system)}.${camel(id)}`
   return `${fqn(e.parent)}.${camel(id)}`
 }
 const riskTag = r => r.toLowerCase()
@@ -48,7 +48,7 @@ w('}')
 const STORES = new Set(['vector-db', 'rag-stores', 'memory-store', 'training-pipeline', 'model-registry', 'logs-telemetry'])
 function element(e, indent) {
   const pad = ' '.repeat(indent)
-  const kind = STORES.has(e.id) ? 'store' : e.kind
+  const kind = STORES.has(e.id) && e.kind === 'container' ? 'store' : e.kind
   w(`${pad}${camel(e.id)} = ${kind} ${q(e.name)} {`)
   const tags = [...touched[e.id]].sort().map(r => `#${riskTag(r)}`)
   for (const r of g.risks) if (r.placed_at.includes(e.id)) tags.push(`#at_${riskTag(r.risk)}`)
@@ -63,11 +63,14 @@ function element(e, indent) {
 
 w('model {')
 for (const e of g.elements.filter(e => e.kind === 'person' || e.kind === 'external')) element(e, 2)
-w(`  llmApp = system 'LLM application' {`)
-w(`    description 'A typical LLM application, after Figure 4 (Appendix B) of the OWASP Top 10 for LLM Applications 2026'`)
-w(`    link ${PDF}#page=107 'Figure 4, PDF p107'`)
-for (const e of g.elements.filter(e => e.kind === 'container')) element(e, 4)
-w('  }')
+const FIG_PAGE = { 'llm-app': 107, 'ml-platform': 28, 'device-app': 28 }
+for (const s of g.systems) {
+  w(`  ${camel(s.id)} = system ${q(s.name)} {`)
+  w(`    description ${q(s.description)}`)
+  w(`    link ${PDF}#page=${FIG_PAGE[s.id]} ${q(`PDF p${FIG_PAGE[s.id]}`)}`)
+  for (const e of g.elements.filter(e => e.kind === 'container' && e.system === s.id)) element(e, 4)
+  w('  }')
+}
 for (const r of g.relations) w(`  ${fqn(r.from)} -> ${fqn(r.to)} ${q(r.label)}`)
 w('}')
 
@@ -80,7 +83,13 @@ function stepEnds(path) {
 
 w('views {')
 w(`  view index {\n    title 'System context'\n    include *\n  }`)
-w(`  view containers of llmApp {\n    title 'Containers of a typical LLM application'\n    include *\n  }`)
+for (const s of g.systems) {
+  const key = s.id === 'llm-app' ? 'containers' : `${camel(s.id)}Containers`
+  w(`  view ${key} of ${camel(s.id)} {\n    title ${q(`Containers: ${s.name}`)}\n    include *\n  }`)
+}
+// For readers of the document: only the elements Figure 4 itself draws.
+const fig4 = g.elements.filter(e => e.source === 'fig4' && e.kind !== 'component').map(e => fqn(e.id))
+w(`  view figure4 {\n    title 'Figure 4 as drawn (Appendix B, p107)'\n    include ${fig4.join(', ')}\n  }`)
 for (const p of g.elements.filter(e => g.elements.some(c => c.parent === e.id))) {
   w(`  view ${camel(p.id)} of ${fqn(p.id)} {\n    title ${q(`Components of ${p.name}`)}\n    include *\n  }`)
 }

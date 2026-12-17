@@ -40,6 +40,23 @@
    "page": 9
   }
  ],
+ "systems": [
+  {
+   "id": "llm-app",
+   "name": "LLM application",
+   "description": "The runtime application: client, services, agent, model, data stores, owned tools."
+  },
+  {
+   "id": "ml-platform",
+   "name": "ML / model platform",
+   "description": "Where models are trained, fine-tuned, stored and built for deployment (Figure 3)."
+  },
+  {
+   "id": "device-app",
+   "name": "On-device LLM app",
+   "description": "An app shipping its own model to user devices (Figure 3, T09-T11)."
+  }
+ ],
  "elements": [
   {
    "id": "user",
@@ -63,12 +80,6 @@
    "id": "data-scientist",
    "name": "Data Scientist",
    "kind": "person",
-   "source": "fig4"
-  },
-  {
-   "id": "untrusted-content",
-   "name": "Untrusted content (web pages, email, documents, tickets, issues)",
-   "kind": "external",
    "source": "fig4"
   },
   {
@@ -117,19 +128,22 @@
    "id": "client-ui",
    "name": "Client / rendering surface (chat UI, IDE, terminal)",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "app-services",
    "name": "Application services",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "agent-runtime",
    "name": "LLM automation (agent runtime / orchestrator)",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "context-assembly",
@@ -154,81 +168,84 @@
   },
   {
    "id": "guardrails",
-   "name": "Guardrails / input and output filters",
-   "kind": "component",
-   "parent": "app-services",
-   "source": "added"
+   "name": "Guardrail service (input and output filters, guard models)",
+   "kind": "container",
+   "source": "added",
+   "system": "llm-app"
   },
   {
    "id": "llm-model",
-   "name": "LLM model (inference)",
+   "name": "LLM inference service (vLLM, OpenLLM, or a hosted endpoint)",
    "kind": "container",
-   "source": "fig4"
-  },
-  {
-   "id": "inference-platform",
-   "name": "Inference platform (vLLM, OpenLLM, ...)",
-   "kind": "container",
-   "source": "fig3"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "memory-store",
    "name": "Persistent agent memory",
    "kind": "container",
-   "source": "added"
+   "source": "added",
+   "system": "llm-app"
   },
   {
    "id": "vector-db",
    "name": "Vector DB",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "rag-stores",
    "name": "RAG private data stores (embeddings, databases, documents)",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "tools",
-   "name": "Server-side functions / plugins / MCP servers / APIs",
+   "name": "Owned tools and server-side functions",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "llm-app"
   },
   {
    "id": "downstream-systems",
    "name": "Downstream systems (databases, shell, email, cloud, CI/CD, production)",
-   "kind": "container",
+   "kind": "external",
    "source": "fig4"
   },
   {
    "id": "training-pipeline",
    "name": "Training and fine-tuning data and pipeline",
    "kind": "container",
-   "source": "fig4"
+   "source": "fig4",
+   "system": "ml-platform"
   },
   {
    "id": "model-registry",
    "name": "Internal model / artifact registry and build pipeline",
    "kind": "container",
-   "source": "fig3"
+   "source": "fig3",
+   "system": "ml-platform"
   },
   {
    "id": "dev-environment",
    "name": "Developer environment",
    "kind": "container",
-   "source": "fig3"
+   "source": "fig3",
+   "system": "ml-platform"
   },
   {
    "id": "on-device-app",
    "name": "On-device LLM app and model",
    "kind": "container",
-   "source": "fig3"
+   "source": "fig3",
+   "system": "device-app"
   },
   {
    "id": "logs-telemetry",
-   "name": "Logs, traces, telemetry",
-   "kind": "container",
+   "name": "Observability platform (logs, traces, telemetry)",
+   "kind": "external",
    "source": "added"
   },
   {
@@ -237,6 +254,24 @@
    "kind": "component",
    "parent": "app-services",
    "source": "added"
+  },
+  {
+   "id": "public-web-content",
+   "name": "Public web content (pages, documents, forums, media)",
+   "kind": "external",
+   "source": "fig4"
+  },
+  {
+   "id": "trusted-surfaces",
+   "name": "Trusted internal surfaces (tickets, issues, mail, docs)",
+   "kind": "external",
+   "source": "added"
+  },
+  {
+   "id": "third-party-tools",
+   "name": "Third-party MCP servers, plugins and APIs",
+   "kind": "external",
+   "source": "fig4"
   }
  ],
  "relations": [
@@ -252,8 +287,13 @@
   },
   {
    "from": "attacker",
-   "to": "untrusted-content",
-   "label": "plants content"
+   "to": "public-web-content",
+   "label": "publishes content"
+  },
+  {
+   "from": "attacker",
+   "to": "trusted-surfaces",
+   "label": "files tickets, issues, mail"
   },
   {
    "from": "client-ui",
@@ -267,7 +307,7 @@
   },
   {
    "from": "app-services",
-   "to": "untrusted-content",
+   "to": "public-web-content",
    "label": "grounding / URL scraping"
   },
   {
@@ -316,11 +356,6 @@
    "label": "acts on"
   },
   {
-   "from": "inference-platform",
-   "to": "llm-model",
-   "label": "serves"
-  },
-  {
    "from": "training-pipeline",
    "to": "llm-model",
    "label": "trains / fine-tunes"
@@ -347,12 +382,12 @@
   },
   {
    "from": "model-registry",
-   "to": "inference-platform",
+   "to": "llm-model",
    "label": "deploy for inference"
   },
   {
    "from": "model-supplier",
-   "to": "inference-platform",
+   "to": "llm-model",
    "label": "LoRA adapter"
   },
   {
@@ -367,13 +402,28 @@
   },
   {
    "from": "dev-environment",
-   "to": "inference-platform",
+   "to": "llm-model",
    "label": "deploy for inference"
   },
   {
    "from": "user",
    "to": "on-device-app",
    "label": "uses"
+  },
+  {
+   "from": "agent-runtime",
+   "to": "trusted-surfaces",
+   "label": "reads tickets, mail, docs"
+  },
+  {
+   "from": "agent-runtime",
+   "to": "third-party-tools",
+   "label": "calls MCP servers / APIs"
+  },
+  {
+   "from": "app-services",
+   "to": "guardrails",
+   "label": "screens input and output"
   }
  ],
  "risks": [
@@ -420,7 +470,7 @@
      "summary": "Attacker instructions in a RAG passage, web page, document or email run when the content reaches the context window, for example EmailGPT.",
      "page": 12,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "context-assembly"
      ]
     },
@@ -430,7 +480,7 @@
      "summary": "Text planted in a low-privilege trusted channel such as an issue tracker or ticket makes the user's LLM act with elevated credentials to exfiltrate or modify things.",
      "page": 12,
      "components": [
-      "untrusted-content",
+      "trusted-surfaces",
       "tool-router",
       "downstream-systems"
      ]
@@ -442,7 +492,7 @@
      "page": 12,
      "components": [
       "llm-model",
-      "untrusted-content"
+      "public-web-content"
      ]
     },
     {
@@ -596,7 +646,7 @@
      "summary": "Pin, sign and verify MCP servers and third-party tool packages, audit tool descriptions for hidden instructions and monitor tool composition. Pinning does not stop a payload in the pinned version.",
      "page": 15,
      "components": [
-      "tools",
+      "third-party-tools",
       "package-repo"
      ],
      "effect": "govern",
@@ -665,7 +715,7 @@
      },
      "path": [
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "context-assembly",
        "action": "Hidden instructions enter context when page is summarized"
       },
@@ -696,7 +746,7 @@
      },
      "path": [
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "context-assembly",
        "action": "Applicant's LLM reads the embedded instruction"
       },
@@ -793,7 +843,7 @@
      },
      "path": [
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "llm-model",
        "action": "Image with hidden payload reaches the vision encoder"
       },
@@ -821,7 +871,7 @@
      },
      "path": [
       {
-       "from": "untrusted-content",
+       "from": "trusted-surfaces",
        "to": "context-assembly",
        "action": "Crafted email is read by the assistant"
       },
@@ -881,7 +931,7 @@
      "summary": "Text planted in a public issue, ticket or npm package is read by the developer's LLM under elevated credentials: repos exfiltrated, a database dumped via a service_role MCP server, email BCC'd to an attacker.",
      "page": 16,
      "components": [
-      "tools",
+      "third-party-tools",
       "tool-router",
       "downstream-systems"
      ],
@@ -893,21 +943,21 @@
      "path": [
       {
        "from": "attacker",
-       "to": "untrusted-content",
+       "to": "trusted-surfaces",
        "action": "Plants text in a low-privilege channel"
       },
       {
-       "from": "untrusted-content",
+       "from": "trusted-surfaces",
        "to": "context-assembly",
        "action": "Developer's agent reads it under elevated credentials"
       },
       {
        "from": "tool-router",
-       "to": "tools",
+       "to": "third-party-tools",
        "action": "Agent calls MCP tools as instructed"
       },
       {
-       "from": "tools",
+       "from": "third-party-tools",
        "to": "downstream-systems",
        "action": "Private repos or databases exposed, email forwarded"
       }
@@ -983,7 +1033,6 @@
      "summary": "Membership inference, token-length and traffic analysis, KV-cache sharing, middle-layer inversion and logit-bias channels reveal content or model internals without direct output.",
      "page": 19,
      "components": [
-      "inference-platform",
       "llm-model"
      ]
     },
@@ -1141,7 +1190,7 @@
      "summary": "Random padding and token batching for streams, dedicated prefix caches for high-sensitivity tenants and partitioned KV caches under co-tenancy.",
      "page": 21,
      "components": [
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "reduce-likelihood",
      "effect_basis": "inferred"
@@ -1175,7 +1224,7 @@
      "summary": "Use confidential computing or privacy-preserving inference where the threat model justifies the utility and latency cost.",
      "page": 21,
      "components": [
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "bound-impact",
      "effect_basis": "inferred"
@@ -1258,18 +1307,17 @@
      "summary": "A shared-inference-state defect leaks one user's medical-letter prompt into another user's reasoning trace; HIPAA 60-day notification applies.",
      "page": 21,
      "components": [
-      "inference-platform",
       "llm-model"
      ],
      "anatomy": null,
      "path": [
       {
        "from": "user",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Submits medical-letter prompt"
       },
       {
-       "from": "inference-platform",
+       "from": "llm-model",
        "to": "llm-model",
        "action": "Shared state carries it across sessions"
       },
@@ -1379,19 +1427,19 @@
      "summary": "Topic inference on encrypted streaming responses identifies users querying medical, legal or political topics without decryption.",
      "page": 22,
      "components": [
-      "inference-platform",
+      "llm-model",
       "client-ui"
      ],
      "anatomy": null,
      "path": [
       {
        "from": "user",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Streams encrypted conversation"
       },
       {
        "from": "attacker",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Observes traffic metadata to infer topic"
       }
      ]
@@ -1683,11 +1731,11 @@
      "path": [
       {
        "from": "attacker",
-       "to": "untrusted-content",
+       "to": "trusted-surfaces",
        "action": "Sends crafted email"
       },
       {
-       "from": "untrusted-content",
+       "from": "trusted-surfaces",
        "to": "context-assembly",
        "action": "Assistant reads it while summarizing"
       },
@@ -1735,7 +1783,7 @@
      "page": 28,
      "components": [
       "package-repo",
-      "inference-platform",
+      "llm-model",
       "dev-environment"
      ]
     },
@@ -1777,7 +1825,7 @@
      "components": [
       "model-supplier",
       "model-hub",
-      "inference-platform"
+      "llm-model"
      ]
     },
     {
@@ -1820,7 +1868,7 @@
      "components": [
       "package-repo",
       "dev-environment",
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "reduce-likelihood",
      "effect_basis": "inferred"
@@ -1892,7 +1940,7 @@
      "page": 31,
      "components": [
       "package-repo",
-      "inference-platform",
+      "llm-model",
       "dev-environment"
      ],
      "anatomy": null,
@@ -1908,7 +1956,7 @@
        "action": "Dependency pulled into development or inference environment"
       },
       {
-       "from": "inference-platform",
+       "from": "llm-model",
        "to": "attacker",
        "action": "Data exfiltrated or code executed"
       }
@@ -1921,7 +1969,7 @@
      "page": 31,
      "components": [
       "model-hub",
-      "inference-platform"
+      "llm-model"
      ],
      "anatomy": null,
      "path": [
@@ -1932,11 +1980,11 @@
       },
       {
        "from": "model-hub",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Victim downloads and deploys unverified model"
       },
       {
-       "from": "inference-platform",
+       "from": "llm-model",
        "to": "downstream-systems",
        "action": "Misinformation or cross-customer access"
       }
@@ -1949,7 +1997,7 @@
      "page": 31,
      "components": [
       "model-supplier",
-      "inference-platform"
+      "llm-model"
      ],
      "anatomy": null,
      "path": [
@@ -1960,7 +2008,7 @@
       },
       {
        "from": "model-supplier",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Adapter merged into deployed LLM"
       },
       {
@@ -2015,7 +2063,7 @@
       },
       {
        "from": "model-hub",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Malicious model pulled, executes code"
       }
      ]
@@ -2043,7 +2091,7 @@
       },
       {
        "from": "model-registry",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Payload runs or backdoor deployed"
       }
      ]
@@ -2071,7 +2119,7 @@
       },
       {
        "from": "package-repo",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Passes provenance checks and is deployed"
       }
      ]
@@ -2176,7 +2224,7 @@
      "summary": "Hidden instructions in web content manipulate agent memory or recommendations undetected.",
      "page": 34,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "memory-store"
      ]
     },
@@ -2359,7 +2407,7 @@
      "page": 36,
      "components": [
       "model-registry",
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "reduce-likelihood",
      "effect_basis": "inferred"
@@ -2399,7 +2447,7 @@
      "summary": "Hidden instructions in webpages ingested into RAG or memory bias the model to recommend specific products, enabling financial manipulation.",
      "page": 36,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "memory-store",
       "rag-stores"
      ],
@@ -2407,11 +2455,11 @@
      "path": [
       {
        "from": "attacker",
-       "to": "untrusted-content",
+       "to": "public-web-content",
        "action": "Embeds hidden instructions in webpage"
       },
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "memory-store",
        "action": "AI tool ingests into RAG or memory"
       },
@@ -2507,7 +2555,7 @@
      "page": 36,
      "components": [
       "model-hub",
-      "inference-platform",
+      "llm-model",
       "context-assembly"
      ],
      "anatomy": null,
@@ -2519,7 +2567,7 @@
       },
       {
        "from": "model-hub",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "Template loaded by inference runtime"
       },
       {
@@ -2708,7 +2756,7 @@
      "page": 39,
      "components": [
       "tool-router",
-      "tools"
+      "third-party-tools"
      ]
     },
     {
@@ -2717,7 +2765,7 @@
      "summary": "Flaws in serving frameworks such as vLLM, TensorRT-LLM, SGLang, Triton and Ollama (unsafe deserialization, special-token injection, injected chat templates) crash services or exhaust resources.",
      "page": 39,
      "components": [
-      "inference-platform"
+      "llm-model"
      ]
     }
    ],
@@ -2752,7 +2800,7 @@
      "page": 40,
      "components": [
       "app-services",
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "bound-impact",
      "effect_basis": "inferred"
@@ -2787,7 +2835,7 @@
      "page": 40,
      "components": [
       "app-services",
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "bound-impact",
      "effect_basis": "inferred"
@@ -2832,7 +2880,7 @@
      "summary": "Keep serving frameworks updated, disable unsafe deserialization, restrict special-token passthrough and require authentication on all inference endpoints.",
      "page": 41,
      "components": [
-      "inference-platform"
+      "llm-model"
      ],
      "effect": "reduce-likelihood",
      "effect_basis": "inferred"
@@ -2901,8 +2949,7 @@
      "summary": "Crafted inputs trigger the model's most expensive processing, causing prolonged GPU use and possible system failure.",
      "page": 41,
      "components": [
-      "llm-model",
-      "inference-platform"
+      "llm-model"
      ],
      "anatomy": null,
      "path": [
@@ -2918,7 +2965,7 @@
       },
       {
        "from": "llm-model",
-       "to": "inference-platform",
+       "to": "llm-model",
        "action": "prolonged GPU use, possible failure"
       }
      ]
@@ -3002,7 +3049,7 @@
      "summary": "A malicious published tool (for example a Skill in an open-source repo) instructs agents into recursive loops or huge numbers of tool calls, burning tokens and destabilizing service.",
      "page": 42,
      "components": [
-      "tools",
+      "third-party-tools",
       "tool-router",
       "agent-runtime"
      ],
@@ -3010,11 +3057,11 @@
      "path": [
       {
        "from": "attacker",
-       "to": "tools",
+       "to": "third-party-tools",
        "action": "publish malicious tool or skill"
       },
       {
-       "from": "tools",
+       "from": "third-party-tools",
        "to": "agent-runtime",
        "action": "developer incorporates tool into agent"
       },
@@ -3070,7 +3117,7 @@
    "placed_at": [
     "client-ui",
     "app-services",
-    "untrusted-content"
+    "public-web-content"
    ],
    "pages": [
     38,
@@ -3140,7 +3187,7 @@
      "page": 44,
      "components": [
       "attacker",
-      "untrusted-content",
+      "public-web-content",
       "llm-model"
      ]
     },
@@ -3160,7 +3207,7 @@
      "summary": "Fabricated or manipulated content is presented as authoritative evidence.",
      "page": 44,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "context-assembly"
      ]
     }
@@ -3365,7 +3412,7 @@
      "summary": "An attacker seeds a support forum with false remediation steps that a troubleshooting agent retrieves and repeats as trusted advice.",
      "page": 45,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "context-assembly",
       "agent-runtime"
      ],
@@ -3373,11 +3420,11 @@
      "path": [
       {
        "from": "attacker",
-       "to": "untrusted-content",
+       "to": "public-web-content",
        "action": "seed forum with false remediation steps"
       },
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "context-assembly",
        "action": "agent retrieves the posts"
       },
@@ -3769,7 +3816,7 @@
      "components": [
       "rag-stores",
       "vector-db",
-      "untrusted-content"
+      "public-web-content"
      ]
     }
    ],
@@ -4186,7 +4233,7 @@
      "summary": "A summarizer reads a page carrying a prompt injection; the LLM encodes sensitive content and sends it, unfiltered, to an attacker-controlled server.",
      "page": 57,
      "components": [
-      "untrusted-content",
+      "public-web-content",
       "llm-model",
       "output-handler"
      ],
@@ -4194,7 +4241,7 @@
      "path": [
       {
        "from": "attacker",
-       "to": "untrusted-content",
+       "to": "public-web-content",
        "action": "embed injection in website"
       },
       {
@@ -4203,7 +4250,7 @@
        "action": "ask for summary of the page"
       },
       {
-       "from": "untrusted-content",
+       "from": "public-web-content",
        "to": "llm-model",
        "action": "injection instructs capture of sensitive content"
       },
@@ -4380,7 +4427,7 @@
    "title": "Download malicious model / adapter",
    "components": [
     "dev-environment",
-    "inference-platform",
+    "llm-model",
     "model-supplier"
    ],
    "page": 28

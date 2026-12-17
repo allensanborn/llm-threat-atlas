@@ -34,6 +34,12 @@ def main():
         r.update(ring=m["ring"], rank2025=m["rank2025"], name2025=m.get("name2025"), placed_at=m["placed_at"],
                  pages=list(validate_risks.PAGES[r["risk"]]))
         errs += [f"{r['risk']} placed_at: unknown {c}" for c in m["placed_at"] if c not in vocab]
+    systems = {s["id"] for s in comps["systems"]}
+    for e in comps["elements"]:
+        if e["kind"] == "container" and e.get("system") not in systems:
+            errs.append(f"container {e['id']}: system {e.get('system')!r} not in {sorted(systems)}")
+        if e["kind"] == "component" and e.get("parent") not in vocab:
+            errs.append(f"component {e['id']}: unknown parent {e.get('parent')!r}")
     for rel in comps["relations"]:
         errs += [f"relation {rel}: unknown {e}" for e in (rel["from"], rel["to"]) if e not in vocab]
     for t in figs["supply_chain_threats"]:
@@ -51,6 +57,7 @@ def main():
             "note": "Unofficial explorer. Summaries are paraphrases; page numbers point into the PDF.",
         },
         "rings": figs["rings"],
+        "systems": comps["systems"],
         "elements": comps["elements"],
         "relations": comps["relations"],
         "risks": risks,
