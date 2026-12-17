@@ -29,6 +29,8 @@ jobs:
         with:
           path: dist
   deploy:
+    # Pages on a private repo needs a paid plan; set repo variable PAGES_ENABLED=true once it is available.
+    if: vars.PAGES_ENABLED == 'true'
     needs: build
     runs-on: ubuntu-latest
     environment:
