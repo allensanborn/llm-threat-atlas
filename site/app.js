@@ -116,6 +116,54 @@ function select(id, tab = 'spread') {
       r.crossrefs?.length ? h('p', { class: 'xrefs' }, 'Related: ', r.crossrefs.map(x =>
         h('button', { class: 'xref', title: x.note, onclick: () => select(x.risk) }, x.risk))) : null),
     bar, body)
+  mountDiagrams(r)
+}
+
+// ---------- diagrams: LikeC4 views rendered by the React island (island/main.jsx) ----------
+let mounted = []
+const diagram = (view, kind) => h('div', { class: 'c4mount', 'data-view': view, 'data-kind': kind, role: 'img', 'aria-label': `Diagram ${view}` })
+const focusBox = () => h('div', { class: 'focus', id: 'focus', 'aria-live': 'polite' },
+  h('p', { class: 'hint' }, 'Click a box to see what happens to it; click an arrow for its scenarios.'))
+function mountDiagrams(r) {
+  for (const m of mounted) m.unmount()
+  mounted = []
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches || document.documentElement.dataset.theme === 'dark'
+  for (const el of document.querySelectorAll('.c4mount')) {
+    mounted.push(window.LikeC4Island.mountView(el, el.dataset.view, {
+      colorScheme: dark ? 'dark' : 'light',
+      onElement: id => showElement(r, id, el.dataset.kind),
+      onEdge: label => showEdge(r, label),
+    }))
+  }
+}
+function showElement(r, id, kind) {
+  const box = document.getElementById('focus')
+  if (!box || !el[id]) return
+  const type = harmTypes(r).length > 1 ? harm : null
+  const row = spreadTable(r, type).find(([x]) => x === id)?.[1]
+  const mits = r.mitigations.filter(m => m.components.includes(id))
+  const others = g.risks.filter(o => o.risk !== r.risk && o.scenarios.some(s => s.path.some(st => st.from === id || st.to === id))).map(o => o.risk)
+  box.replaceChildren(...[ // replaceChildren would render null as text
+    h('h3', {}, el[id].name),
+    h('p', { class: 'where' }, el[id].description),
+    kind === 'attack'
+      ? (row ? h('div', {},
+          h('p', {}, [...row.roles].map(k => h('span', { class: `role ${k}` }, ROLE[k]))),
+          row.what.length ? h('ul', {}, row.what.map(([n, t]) => h('li', {}, walk(r, n), ' ', t))) : h('p', {}, [...row.ids].map(n => walk(r, n)), ' attacker input enters here'))
+        : h('p', { class: 'hint' }, 'Not on an attack path in this view.'))
+      : null,
+    mits.length ? h('div', {}, h('h4', {}, `Mitigations enforced here (${mits.length})`),
+      h('ul', {}, mits.map(m => h('li', {}, m.title, ' ', h('span', { class: `basis ${m.effect_basis}` }, m.effect), ' ', page(m.page))))) : h('p', { class: 'hint' }, 'No mitigation for this risk is enforced here.'),
+    others.length ? h('p', { class: 'where' }, 'Also on attack paths for: ', others.map(o => h('button', { class: 'xref', onclick: () => select(o) }, o))) : null].filter(Boolean))
+}
+function showEdge(r, label) {
+  const box = document.getElementById('focus')
+  if (!box) return
+  const [ids, action] = label.includes(': ') ? [label.slice(0, label.indexOf(': ')), label.slice(label.indexOf(': ') + 2)] : ['', label]
+  const ns = ids.split(',').map(s => s.trim()).filter(s => /^S\d+$/.test(s))
+  box.replaceChildren(...[ // replaceChildren would render null as text
+    h('h3', {}, 'Attack step: ', action || '(architecture link)'),
+    ns.length ? h('ul', {}, ns.map(n => { const s = r.scenarios.find(x => x.id.endsWith(`-${n}`)); return h('li', {}, walk(r, n), ' ', s?.title ?? '') })) : h('p', { class: 'hint' }, 'Not an attack step.')].filter(Boolean))
 }
 
 const render = {
@@ -133,7 +181,8 @@ const render = {
       h('li', { class: 'role impact' }, 'Impact: where harm lands'),
       h('li', { class: 'role persists' }, 'Stays infected: keeps poisoned state for later sessions')),
     h('p', { class: 'hint' }, 'Only elements on an attack path are drawn. Red dashed arrows are attack steps, labelled with scenario numbers. Figure 4 places this risk at ', r.placed_at.map(elName).join(', '), '.'),
-    h('likec4-view', { 'view-id': view, browser: 'true' }),
+    diagram(view, 'attack'),
+    focusBox(),
     h('p', {}, h('a', { href: `c4/#/view/${view}/` }, 'Open in the diagram app →')),
     h('table', { class: 'spread' },
       h('thead', {}, h('tr', {}, h('th', {}, 'Element'), h('th', {}, 'Role'), h('th', {}, 'What happens there (scenario: step)'))),
@@ -159,7 +208,8 @@ const render = {
     const label = { 'bound-impact': 'Bounds the damage', 'reduce-likelihood': 'Lowers the odds', detect: 'Detects', govern: 'Governs' }
     return [
       h('p', { class: 'hint' }, 'Where this risk\'s mitigations are enforced. Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Below, grouped the same way; "stated" means the document says so, "inferred" is this site\'s reading.'),
-      h('likec4-view', { 'view-id': `${r.risk.toLowerCase()}_defenses`, browser: 'true' }),
+      diagram(`${r.risk.toLowerCase()}_defenses`, 'defense'),
+      focusBox(),
       ...order.filter(k => r.mitigations.some(m => m.effect === k)).map(k => h('section', {},
         h('h3', {}, label[k]),
         r.mitigations.filter(m => m.effect === k).map(m => h('article', { class: 'card' },

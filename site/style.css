@@ -60,7 +60,11 @@ a { color: var(--entry); }
 .tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--line); margin: 1rem 0; flex-wrap: wrap; }
 .tabs button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: .45rem .7rem; color: var(--muted); cursor: pointer; }
 .tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
-likec4-view { display: block; height: 62vh; border: 1px solid var(--line); border-radius: 8px; }
+.c4mount { display: block; height: 62vh; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.focus { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: .6rem .9rem; margin: .6rem 0; background: var(--bg); }
+.focus h3 { margin: 0 0 .2rem; font-size: 1rem; }
+.focus h4 { margin: .5rem 0 .2rem; font-size: .9rem; }
+.focus ul { margin: .2rem 0; padding-left: 1.1rem; font-size: .88rem; }
 .card { border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; margin: .6rem 0; }
 .card h3, .card h4 { margin: 0 0 .3rem; font-size: 1rem; }
 .where { color: var(--muted); font-size: .85rem; margin: 0; }

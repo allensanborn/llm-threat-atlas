@@ -21,14 +21,20 @@ for (const tab of ['Attack scenarios', 'Defenses', 'Examples', 'Frameworks']) {
 for (const r of ['LLM04', 'LLM08', 'LLM10']) {
   await page.getByRole('button', { name: new RegExp(`^${r}`) }).first().click()
   await page.waitForTimeout(1200)
-  if (!(await page.locator('likec4-view').count())) fails.push(`${r}: no diagram`)
+  if (!(await page.locator('.c4mount .react-flow__node').count())) fails.push(`${r}: diagram drew no nodes`)
 }
 await page.getByRole('button', { name: /^LLM01/ }).first().click()
 await page.getByRole('button', { name: /^Data leaks/ }).click()
 await page.waitForTimeout(1500)
-const harmView = await page.locator('likec4-view').getAttribute('view-id')
+const harmView = await page.locator('.c4mount').first().getAttribute('data-view')
 if (harmView !== 'llm01_leaks') fails.push(`LLM01 harm filter: view ${harmView}, want llm01_leaks`)
 if (SHOTS) await page.screenshot({ path: `${SHOTS}/llm01-leaks.png` })
+// clicking a box in the island fills the focus card
+await page.locator('.c4mount .react-flow__node').first().click()
+await page.waitForTimeout(500)
+const focus = (await page.locator('#focus h3').textContent().catch(() => '')) ?? ''
+if (!focus.trim()) fails.push('node click: focus card stayed empty')
+if (SHOTS) await page.screenshot({ path: `${SHOTS}/llm01-focus.png` })
 await page.fill('#lookup-q', 'AML.TA0004')
 const hits = await page.locator('#lookup-out .hit').count()
 if (!hits) fails.push('lookup AML.TA0004: no hits')

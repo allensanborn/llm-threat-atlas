@@ -27,7 +27,8 @@ flowchart LR
   - two context views (runtime; model supply chain), containers for each of the three systems, components, Figure 4 as drawn, and the Figure 3 supply-chain view;
   - per risk, an **attack view** ("how it spreads") and a **defenses view** ("where the defenses sit");
   - per attack scenario, a dynamic view with a step-through player (64).
-- `site/` is a small static shell: the bullseye, per-risk panels, and a framework lookup. It embeds LikeC4 views with the `<likec4-view>` web component. Its "How it spreads" table says, per element, what role it plays and what happens to it in each scenario.
+- `site/` is a small static shell: the bullseye, per-risk panels, and a framework lookup. Its "How it spreads" table says, per element, what role it plays and what happens to it in each scenario; chips filter by kind of harm.
+- `island/` is a React island (`likec4 gen react` + Vite, built to `dist/island.js`) that draws the LikeC4 views inside the panel. Clicking a box opens a card with that element's role, what happens to it, and the mitigations enforced there; clicking an arrow lists its scenarios.
 
 ## Reading the risk views
 

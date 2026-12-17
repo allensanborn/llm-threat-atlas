@@ -19,7 +19,7 @@ const html = readFileSync('dist/index.html', 'utf8')
 const body = html.match(/<body>([\s\S]*)<\/body>/)[1].replace(/<script[^>]*src=[^>]*><\/script>/g, '')
 const title = html.match(/<title>[\s\S]*?<\/title>/)[0]
 const css = readFileSync('dist/style.css', 'utf8')
-const views = readFileSync('dist/c4/likec4-views.js', 'utf8')
+const views = readFileSync('dist/island.js', 'utf8') // React island; sets window.LikeC4Island
 const app = readFileSync('dist/app.js', 'utf8')
 writeFileSync(`${out}/index.html`,
   `${title}\n<style>\n${css}\n</style>\n${c4(body)}\n<script type="module">\n${esc(inl(views))}\n</script>\n<script type="module">\n${inl(c4(app))}\n</script>\n`)

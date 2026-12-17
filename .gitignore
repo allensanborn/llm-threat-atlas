@@ -3,3 +3,4 @@ dist/
 .devbox/
 __pycache__/
 .scratch/
+island/likec4.generated.*

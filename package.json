@@ -6,10 +6,15 @@
     "gen": "node tools/gen-c4.mjs",
     "check": "python3 -I tools/build_graph.py && node tools/gen-c4.mjs && likec4 validate model",
     "artifact": "node tools/build-artifact.mjs",
-    "build": "python3 -I tools/build_graph.py && node tools/gen-c4.mjs && likec4 build model -o dist/c4 --base ${BASE:-/}c4/ --use-hash-history -t 'LLM Threat Atlas' && node tools/copy-site.mjs"
+    "build": "python3 -I tools/build_graph.py && node tools/gen-c4.mjs && likec4 build model -o dist/c4 --base ${BASE:-/}c4/ --use-hash-history -t 'LLM Threat Atlas' && npm run island && node tools/copy-site.mjs",
+    "island": "likec4 gen react model -o island/likec4.generated.jsx && vite build --config island/vite.config.mjs"
   },
   "devDependencies": {
-    "likec4": "^1.62.0",
-    "playwright-core": "^1.66.0"
+    "@vitejs/plugin-react": "6.3.1",
+    "likec4": "1.62.0",
+    "playwright-core": "^1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.1"
   }
 }
