@@ -71,6 +71,23 @@ def main():
     for t in figs["supply_chain_threats"]:
         errs += [f"{t['id']}: unknown {c}" for c in t["components"] if c not in vocab]
     errs += [f"mapping to unknown risk {m['risk']}" for m in appx["mappings"] if m["risk"] not in rids]
+    # Figure 4 placement should sit on (or next to) one of the risk's attack paths. A miss is a disagreement
+    # between the figure and the scenario reading, for a human to settle, so it warns instead of failing.
+    parent = {e["id"]: e.get("parent") for e in comps["elements"]}
+    kin = lambda a: {a, parent.get(a)} | {c for c, p in parent.items() if p == a}  # noqa: E731
+    for r in risks:
+        on_paths = {x for s in r["scenarios"] for st in s["path"] for x in (st["from"], st["to"])}
+        if not any(kin(pl) & on_paths for pl in r["placed_at"]):
+            print(f"warning: {r['risk']}: Figure 4 places it at {r['placed_at']}, but none of its scenario paths touch that", file=sys.stderr)
+    # Harm should arrive at each impact element: it is the target of some step, or the entry itself.
+    for r in risks:
+        for sc in r["scenarios"]:
+            p0 = sc["path"][0]
+            entry = p0["to"] if p0["from"] == "attacker" else p0["from"]
+            tos = {st["to"] for st in sc["path"]}
+            for at in sc["impact"]["at"]:
+                if at not in tos and at != entry:
+                    print(f"warning: {sc['id']}: harm is said to land at {at!r}, but no step reaches it", file=sys.stderr)
     splits = load("data/splits.json")
     for r in risks:
         r["subsets"], e = subsets(r, splits.get(r["risk"]))

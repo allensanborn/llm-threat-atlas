@@ -79,6 +79,8 @@ w('  element container')
 w('  element component')
 w('  element store {\n    style { shape storage }\n  }')
 w('  relationship attack {\n    color red\n    line dashed\n    head normal\n  }')
+w('  color role-entry #56B4E9')
+w('  color role-impact #D55E00')
 w('  tag attack')
 for (const v of attackViews) for (const t of ['source', 'entry', 'carrier', 'impact', 'persists', 'atk']) w(`  tag ${v.key}_${t}`)
 for (const r of g.risks) for (const t of ['def_bound', 'def_reduce', 'def_detect', 'def_govern']) w(`  tag ${rk(r.risk)}_${t}`)
@@ -165,10 +167,12 @@ archView('figure4', 'Figure 4 as drawn (Appendix B, p107)', fig4.join(', '))
 const sc = new Set(g.supply_chain_threats.flatMap(t => t.components))
 archView('supplyChain', 'Supply chain threats T01-T11 (Figure 3)', [...sc].map(fqn).join(', '))
 
+// Roles use a colourblind-safe pair (Okabe-Ito sky blue vs vermillion) on a neutral carrier, and each
+// also has a cue that is not colour: entry dotted border, impact larger box, stays-infected stacked + dashed.
 const ROLE_STYLE = [ // later rules win
-  ['carrier', 'color sky'],
-  ['entry', 'color amber'],
-  ['impact', 'color red'],
+  ['carrier', 'color slate'],
+  ['entry', 'color role-entry\n      border dotted'],
+  ['impact', 'color role-impact\n      size lg'],
   ['persists', 'multiple true\n      border dashed'],
 ]
 const DEF_STYLE = [['def_govern', 'color gray'], ['def_detect', 'color indigo'], ['def_reduce', 'color sky'], ['def_bound', 'color green']]
@@ -191,7 +195,7 @@ for (const v of attackViews) {
   const r = v.risk
   w(`  view ${k} {`)
   w(`    title ${q(`${r.risk} ${r.title}: ${v.sub ? `${v.sub.by.toLowerCase()}: ${v.sub.label.toLowerCase()}` : 'how it spreads'}`)}`)
-  w(`    description ${q(`${v.sub ? `Only the ${v.scenarios.length} scenarios in "${v.sub.label}" (${v.sub.by.toLowerCase()}). ` : ''}Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.`)}`)
+  w(`    description ${q(`${v.sub ? `Only the ${v.scenarios.length} scenarios in "${v.sub.label}" (${v.sub.by.toLowerCase()}). ` : ''}Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.`)}`)
   zoneGroups(Object.keys(roles[k]))
   w(`    exclude * -> * where tag is not #${k}_atk`)
   w('    style * {\n      color muted\n    }')

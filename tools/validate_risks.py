@@ -16,6 +16,20 @@ IMPACTS = {"disclosure", "integrity", "unauthorized-action", "availability-cost"
 LIMITS = {"description": 50, "summary": 45, "note": 30, "action": 15}
 
 
+def order_errors(path, steps, imp, pers):
+    """Ordering along a scenario path (elements in the order the steps name them): a stays-infected store is
+    reached no later than the last place harm lands. (Whether harm actually arrives at each impact element is
+    a softer data-quality check; tools/build_graph.py warns about it.)"""
+    seq = [x for st in steps for x in (st.get("from"), st.get("to"))]
+    if not isinstance(imp, dict) or not isinstance(imp.get("at"), list) or not all(a in seq for a in imp["at"]):
+        return []  # reported elsewhere
+    last = lambda x: len(seq) - 1 - seq[::-1].index(x)  # noqa: E731
+    harm_last = max(last(a) for a in imp["at"])
+    if not isinstance(pers, list):
+        return []
+    return [f"{path}: persists_in {p!r} is only reached after the harm lands" for p in pers if p in seq and seq.index(p) > harm_last]
+
+
 def check(vocab, risks):
     errs = []
     ids = set()
@@ -102,6 +116,7 @@ def check(vocab, risks):
                         errs.append(f"{path}: persists_in must be a list (empty if nothing keeps poisoned state)")
                     else:
                         errs += [f"{path}: persists_in {e!r} is not on the scenario path" for e in pers if e not in on_path]
+                    errs += order_errors(path, path_steps, imp, pers)
                     a = it.get("anatomy")
                     if a is not None and not (isinstance(a, dict) and set(a) <= {"surface", "propagation", "encoding"}):
                         errs.append(f"{path}: anatomy must be null or {{surface, propagation, encoding}}")

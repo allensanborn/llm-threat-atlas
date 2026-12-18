@@ -17,6 +17,8 @@ specification {
     line dashed
     head normal
   }
+  color role-entry #56B4E9
+  color role-impact #D55E00
   tag attack
   tag llm01_source
   tag llm01_entry
@@ -1627,7 +1629,7 @@ views {
   }
   view llm01 {
     title 'LLM01 Prompt Injection: how it spreads'
-    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker, user
@@ -1666,13 +1668,15 @@ views {
       color muted
     }
     style element.tag = #llm01_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm01_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm01_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm01_persists {
       multiple true
@@ -1682,7 +1686,7 @@ views {
   }
   view llm01_actions {
     title 'LLM01 Prompt Injection: kind of harm: unauthorized action'
-    description 'Only the 3 scenarios in "Unauthorized action" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 3 scenarios in "Unauthorized action" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker
@@ -1721,13 +1725,15 @@ views {
       color muted
     }
     style element.tag = #llm01_actions_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm01_actions_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm01_actions_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm01_actions_persists {
       multiple true
@@ -1737,7 +1743,7 @@ views {
   }
   view llm01_leaks {
     title 'LLM01 Prompt Injection: kind of harm: data leaks'
-    description 'Only the 3 scenarios in "Data leaks" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 3 scenarios in "Data leaks" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker
@@ -1768,13 +1774,15 @@ views {
       color muted
     }
     style element.tag = #llm01_leaks_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm01_leaks_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm01_leaks_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm01_leaks_persists {
       multiple true
@@ -1784,7 +1792,7 @@ views {
   }
   view llm01_poisons {
     title 'LLM01 Prompt Injection: kind of harm: wrong or poisoned'
-    description 'Only the 3 scenarios in "Wrong or poisoned" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 3 scenarios in "Wrong or poisoned" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker
@@ -1815,13 +1823,15 @@ views {
       color muted
     }
     style element.tag = #llm01_poisons_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm01_poisons_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm01_poisons_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm01_poisons_persists {
       multiple true
@@ -1831,7 +1841,7 @@ views {
   }
   view llm02 {
     title 'LLM02 Sensitive Information Disclosure: how it spreads'
-    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker, user, mlEngineer
@@ -1866,13 +1876,15 @@ views {
       color muted
     }
     style element.tag = #llm02_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm02_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm02_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm02_persists {
       multiple true
@@ -1882,7 +1894,7 @@ views {
   }
   view llm02_model {
     title 'LLM02 Sensitive Information Disclosure: where the data leaks from: the model (weights, inference, traffic)'
-    description 'Only the 4 scenarios in "The model (weights, inference, traffic)" (where the data leaks from). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 4 scenarios in "The model (weights, inference, traffic)" (where the data leaks from). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker, user
@@ -1897,13 +1909,15 @@ views {
       color muted
     }
     style element.tag = #llm02_model_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm02_model_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm02_model_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm02_model_persists {
       multiple true
@@ -1913,7 +1927,7 @@ views {
   }
   view llm02_context {
     title 'LLM02 Sensitive Information Disclosure: where the data leaks from: prompt and context'
-    description 'Only the 3 scenarios in "Prompt and context" (where the data leaks from). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 3 scenarios in "Prompt and context" (where the data leaks from). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker, user
@@ -1940,13 +1954,15 @@ views {
       color muted
     }
     style element.tag = #llm02_context_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm02_context_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm02_context_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm02_context_persists {
       multiple true
@@ -1956,7 +1972,7 @@ views {
   }
   view llm02_stores {
     title 'LLM02 Sensitive Information Disclosure: where the data leaks from: data stores (rag, vectors)'
-    description 'Only the 2 scenarios in "Data stores (RAG, vectors)" (where the data leaks from). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 2 scenarios in "Data stores (RAG, vectors)" (where the data leaks from). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker
@@ -1975,13 +1991,15 @@ views {
       color muted
     }
     style element.tag = #llm02_stores_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm02_stores_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm02_stores_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm02_stores_persists {
       multiple true
@@ -1991,7 +2009,7 @@ views {
   }
   view llm02_logs {
     title 'LLM02 Sensitive Information Disclosure: where the data leaks from: logs and telemetry'
-    description 'Only the 1 scenarios in "Logs and telemetry" (where the data leaks from). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 1 scenarios in "Logs and telemetry" (where the data leaks from). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include mlEngineer
@@ -2010,13 +2028,15 @@ views {
       color muted
     }
     style element.tag = #llm02_logs_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm02_logs_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm02_logs_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm02_logs_persists {
       multiple true
@@ -2026,7 +2046,7 @@ views {
   }
   view llm03 {
     title 'LLM03 Excessive Agency: how it spreads'
-    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker
@@ -2049,13 +2069,15 @@ views {
       color muted
     }
     style element.tag = #llm03_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm03_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm03_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm03_persists {
       multiple true
@@ -2065,7 +2087,7 @@ views {
   }
   view llm04 {
     title 'LLM04 Supply Chain: how it spreads'
-    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker, user
@@ -2088,13 +2110,15 @@ views {
       color muted
     }
     style element.tag = #llm04_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm04_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm04_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm04_persists {
       multiple true
@@ -2104,7 +2128,7 @@ views {
   }
   view llm04_actions {
     title 'LLM04 Supply Chain: kind of harm: unauthorized action'
-    description 'Only the 3 scenarios in "Unauthorized action" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 3 scenarios in "Unauthorized action" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker
@@ -2123,13 +2147,15 @@ views {
       color muted
     }
     style element.tag = #llm04_actions_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm04_actions_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm04_actions_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm04_actions_persists {
       multiple true
@@ -2139,7 +2165,7 @@ views {
   }
   view llm04_poisons {
     title 'LLM04 Supply Chain: kind of harm: wrong or poisoned'
-    description 'Only the 5 scenarios in "Wrong or poisoned" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 5 scenarios in "Wrong or poisoned" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker, user
@@ -2162,13 +2188,15 @@ views {
       color muted
     }
     style element.tag = #llm04_poisons_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm04_poisons_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm04_poisons_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm04_poisons_persists {
       multiple true
@@ -2178,7 +2206,7 @@ views {
   }
   view llm05 {
     title 'LLM05 Data and Model Poisoning: how it spreads'
-    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker, dataScientist, mlEngineer
@@ -2217,13 +2245,15 @@ views {
       color muted
     }
     style element.tag = #llm05_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm05_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm05_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm05_persists {
       multiple true
@@ -2233,7 +2263,7 @@ views {
   }
   view llm05_poisons {
     title 'LLM05 Data and Model Poisoning: kind of harm: wrong or poisoned'
-    description 'Only the 7 scenarios in "Wrong or poisoned" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 7 scenarios in "Wrong or poisoned" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker, dataScientist, mlEngineer
@@ -2268,13 +2298,15 @@ views {
       color muted
     }
     style element.tag = #llm05_poisons_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm05_poisons_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm05_poisons_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm05_poisons_persists {
       multiple true
@@ -2284,7 +2316,7 @@ views {
   }
   view llm05_actions {
     title 'LLM05 Data and Model Poisoning: kind of harm: unauthorized action'
-    description 'Only the 2 scenarios in "Unauthorized action" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 2 scenarios in "Unauthorized action" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker
@@ -2307,13 +2339,15 @@ views {
       color muted
     }
     style element.tag = #llm05_actions_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm05_actions_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm05_actions_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm05_actions_persists {
       multiple true
@@ -2323,7 +2357,7 @@ views {
   }
   view llm06 {
     title 'LLM06 Unbounded Consumption: how it spreads'
-    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker, user
@@ -2350,13 +2384,15 @@ views {
       color muted
     }
     style element.tag = #llm06_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm06_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm06_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm06_persists {
       multiple true
@@ -2366,7 +2402,7 @@ views {
   }
   view llm06_cost {
     title 'LLM06 Unbounded Consumption: kind of harm: outage or cost'
-    description 'Only the 7 scenarios in "Outage or cost" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 7 scenarios in "Outage or cost" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker, user
@@ -2393,13 +2429,15 @@ views {
       color muted
     }
     style element.tag = #llm06_cost_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm06_cost_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm06_cost_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm06_cost_persists {
       multiple true
@@ -2409,7 +2447,7 @@ views {
   }
   view llm06_leaks {
     title 'LLM06 Unbounded Consumption: kind of harm: data leaks'
-    description 'Only the 1 scenarios in "Data leaks" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 1 scenarios in "Data leaks" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker
@@ -2424,13 +2462,15 @@ views {
       color muted
     }
     style element.tag = #llm06_leaks_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm06_leaks_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm06_leaks_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm06_leaks_persists {
       multiple true
@@ -2440,7 +2480,7 @@ views {
   }
   view llm07 {
     title 'LLM07 Misinformation: how it spreads'
-    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker
@@ -2471,13 +2511,15 @@ views {
       color muted
     }
     style element.tag = #llm07_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm07_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm07_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm07_persists {
       multiple true
@@ -2487,7 +2529,7 @@ views {
   }
   view llm07_poisons {
     title 'LLM07 Misinformation: kind of harm: wrong or poisoned'
-    description 'Only the 4 scenarios in "Wrong or poisoned" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 4 scenarios in "Wrong or poisoned" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker
@@ -2518,13 +2560,15 @@ views {
       color muted
     }
     style element.tag = #llm07_poisons_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm07_poisons_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm07_poisons_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm07_poisons_persists {
       multiple true
@@ -2534,7 +2578,7 @@ views {
   }
   view llm07_actions {
     title 'LLM07 Misinformation: kind of harm: unauthorized action'
-    description 'Only the 3 scenarios in "Unauthorized action" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 3 scenarios in "Unauthorized action" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user
@@ -2557,13 +2601,15 @@ views {
       color muted
     }
     style element.tag = #llm07_actions_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm07_actions_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm07_actions_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm07_actions_persists {
       multiple true
@@ -2573,7 +2619,7 @@ views {
   }
   view llm08 {
     title 'LLM08 Hidden Context Exposure: how it spreads'
-    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker
@@ -2596,13 +2642,15 @@ views {
       color muted
     }
     style element.tag = #llm08_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm08_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm08_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm08_persists {
       multiple true
@@ -2612,7 +2660,7 @@ views {
   }
   view llm09 {
     title 'LLM09 Vector and Embedding Weaknesses: how it spreads'
-    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker
@@ -2643,13 +2691,15 @@ views {
       color muted
     }
     style element.tag = #llm09_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm09_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm09_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm09_persists {
       multiple true
@@ -2659,7 +2709,7 @@ views {
   }
   view llm09_poisons {
     title 'LLM09 Vector and Embedding Weaknesses: kind of harm: wrong or poisoned'
-    description 'Only the 1 scenarios in "Wrong or poisoned" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 1 scenarios in "Wrong or poisoned" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker
@@ -2686,13 +2736,15 @@ views {
       color muted
     }
     style element.tag = #llm09_poisons_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm09_poisons_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm09_poisons_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm09_poisons_persists {
       multiple true
@@ -2702,7 +2754,7 @@ views {
   }
   view llm09_leaks {
     title 'LLM09 Vector and Embedding Weaknesses: kind of harm: data leaks'
-    description 'Only the 2 scenarios in "Data leaks" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 2 scenarios in "Data leaks" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include attacker
@@ -2721,13 +2773,15 @@ views {
       color muted
     }
     style element.tag = #llm09_leaks_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm09_leaks_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm09_leaks_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm09_leaks_persists {
       multiple true
@@ -2737,7 +2791,7 @@ views {
   }
   view llm10 {
     title 'LLM10 Improper Output Handling: how it spreads'
-    description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker
@@ -2768,13 +2822,15 @@ views {
       color muted
     }
     style element.tag = #llm10_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm10_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm10_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm10_persists {
       multiple true
@@ -2784,7 +2840,7 @@ views {
   }
   view llm10_actions {
     title 'LLM10 Improper Output Handling: kind of harm: unauthorized action'
-    description 'Only the 5 scenarios in "Unauthorized action" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 5 scenarios in "Unauthorized action" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker
@@ -2811,13 +2867,15 @@ views {
       color muted
     }
     style element.tag = #llm10_actions_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm10_actions_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm10_actions_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm10_actions_persists {
       multiple true
@@ -2827,7 +2885,7 @@ views {
   }
   view llm10_leaks {
     title 'LLM10 Improper Output Handling: kind of harm: data leaks'
-    description 'Only the 1 scenarios in "Data leaks" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 1 scenarios in "Data leaks" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user, attacker
@@ -2846,13 +2904,15 @@ views {
       color muted
     }
     style element.tag = #llm10_leaks_carrier {
-      color sky
+      color slate
     }
     style element.tag = #llm10_leaks_entry {
-      color amber
+      color role-entry
+      border dotted
     }
     style element.tag = #llm10_leaks_impact {
-      color red
+      color role-impact
+      size lg
     }
     style element.tag = #llm10_leaks_persists {
       multiple true
