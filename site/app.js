@@ -20,12 +20,19 @@ const h = (tag, attrs = {}, ...kids) => {
 const page = p => h('a', { class: 'pg', href: `${PDF}#page=${p}`, target: '_blank', rel: 'noopener', title: `Open PDF page ${p}` }, `p${p}`)
 const elName = id => el[id]?.name.replace(/ \(.*\)$/, '') ?? id
 
+// On a narrow screen the panel sits below the rings: bring it into view after a pick.
+const revealPanel = () => {
+  if (!matchMedia('(max-width: 760px)').matches) return
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.getElementById('panel').scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
+}
+
 // ---------- bullseye ----------
 function chip(id) {
   const r = risk[id]
   return h('button', {
     class: `chip${DASHED.has(id) ? ' dashed' : ''}`, 'data-risk': id, 'aria-pressed': 'false',
-    onclick: () => select(id),
+    onclick: () => { select(id); revealPanel() },
   }, h('b', {}, id), ' ', r.title)
 }
 function rings() {
