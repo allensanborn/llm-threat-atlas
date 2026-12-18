@@ -170,13 +170,27 @@ const ROLE_STYLE = [ // later rules win
   ['persists', 'multiple true\n      border dashed'],
 ]
 const DEF_STYLE = [['def_govern', 'color gray'], ['def_detect', 'color indigo'], ['def_reduce', 'color sky'], ['def_bound', 'color green']]
+// Zone frames: the same named groups, in the same order, on every attack and defense view, so a
+// reader always knows what kind of thing a box is. Components sit in their parent's zone.
+// One neutral frame colour: box colours carry the attack role, frames carry the zone.
+const zoneOf = id => byId[id].zone ?? zoneOf(byId[id].parent)
+function zoneGroups(ids) {
+  for (const z of g.zones) {
+    const inZone = ids.filter(id => zoneOf(id) === z.id)
+    if (!inZone.length) continue
+    w(`    group ${q(z.name)} {\n      color slate\n      include ${inZone.map(fqn).join(', ')}\n    }`)
+  }
+  // LikeC4 draws a container's system as an implicit frame, and one frame cannot sit in several zones:
+  // drop the system frames here (the architecture views keep them).
+  w(`    exclude ${g.systems.map(s => camel(s.id)).join(', ')}`)
+}
 for (const v of attackViews) {
   const k = v.key
   const r = v.risk
   w(`  view ${k} {`)
   w(`    title ${q(`${r.risk} ${r.title}: ${v.sub ? `${v.sub.by.toLowerCase()}: ${v.sub.label.toLowerCase()}` : 'how it spreads'}`)}`)
   w(`    description ${q(`${v.sub ? `Only the ${v.scenarios.length} scenarios in "${v.sub.label}" (${v.sub.by.toLowerCase()}). ` : ''}Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.`)}`)
-  w(`    include ${Object.keys(roles[k]).map(fqn).join(', ')}`)
+  zoneGroups(Object.keys(roles[k]))
   w(`    exclude * -> * where tag is not #${k}_atk`)
   w('    style * {\n      color muted\n    }')
   for (const [role, st] of ROLE_STYLE) w(`    style element.tag = #${k}_${role} {\n      ${st}\n    }`)
@@ -189,7 +203,7 @@ for (const r of g.risks) {
   w(`  view ${k}_defenses {`)
   w(`    title ${q(`${r.risk} ${r.title}: where the defenses sit`)}`)
   w(`    description ${q('Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.')}`)
-  w(`    include ${defEls.map(fqn).join(', ')}`)
+  zoneGroups(defEls)
   w('    exclude * -> * where tag is #attack')
   w('    style * {\n      color muted\n    }')
   for (const [t, st] of DEF_STYLE) w(`    style element.tag = #${k}_${t} {\n      ${st}\n    }`)

@@ -42,6 +42,8 @@ flowchart LR
 | Red dashed arrow | One attack step, labelled with the scenario numbers that use it |
 | Not drawn | Anything the risk only mentions in examples or mitigations, with no attack path to it |
 
+**Zones.** Every attack and defense view frames its boxes in the same nine named zones, so a reader always knows what kind of thing a box is: People, Untrusted inputs, Front door, Agent core, Model, Data, Actions, Build and supply chain, Observability (`zones` and each element's `zone` in `data/components.json`; components sit in their parent's zone). Frames carry the zone, box colours carry the attack role. These views drop the C4 system frames, because one system frame cannot sit in several zones; the context and container views keep them. The panel's table lists elements under the same zone headings, always in that order. The diagrams' zone order can still vary from page to page: LikeC4's automatic layout ranks frames by the arrows in each view, and has no way to pin group order.
+
 Defenses views colour each element by the strongest kind of mitigation enforced there: green bounds the damage, blue lowers the odds, indigo detects, grey governs. Architecture views hide attack edges; attack views show only their own.
 
 ## Modeling decisions

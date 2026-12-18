@@ -1371,7 +1371,39 @@ views {
   view llm01 {
     title 'LLM01 Prompt Injection: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.appServices, llmApp.ragStores, downstreamSystems, attacker, publicWebContent, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, llmApp.appServices.outputHandler, llmApp.clientUi, user, llmApp.guardrails, llmApp.agentRuntime.toolRouter, trustedSurfaces, llmApp.tools, mlPlatform.devEnvironment, thirdPartyTools
+    group 'People' {
+      color slate
+      include attacker, user
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include publicWebContent, trustedSurfaces
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices, llmApp.appServices.outputHandler, llmApp.clientUi, llmApp.guardrails
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.ragStores
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems, llmApp.tools, thirdPartyTools
+    }
+    group 'Build and supply chain' {
+      color slate
+      include mlPlatform.devEnvironment
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm01_atk
     style * {
       color muted
@@ -1394,7 +1426,39 @@ views {
   view llm01_actions {
     title 'LLM01 Prompt Injection: kind of harm: unauthorized action'
     description 'Only the 3 scenarios in "Unauthorized action" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.appServices, llmApp.ragStores, downstreamSystems, attacker, publicWebContent, llmApp.llmModel, llmApp.agentRuntime.toolRouter, mlPlatform.devEnvironment, llmApp.agentRuntime.contextAssembly
+    group 'People' {
+      color slate
+      include attacker
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include publicWebContent
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.toolRouter, llmApp.agentRuntime.contextAssembly
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.ragStores
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems
+    }
+    group 'Build and supply chain' {
+      color slate
+      include mlPlatform.devEnvironment
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm01_actions_atk
     style * {
       color muted
@@ -1417,7 +1481,31 @@ views {
   view llm01_leaks {
     title 'LLM01 Prompt Injection: kind of harm: data leaks'
     description 'Only the 3 scenarios in "Data leaks" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include publicWebContent, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, llmApp.appServices.outputHandler, llmApp.clientUi, attacker, trustedSurfaces, llmApp.guardrails, llmApp.agentRuntime.toolRouter, llmApp.tools, thirdPartyTools, downstreamSystems
+    group 'People' {
+      color slate
+      include attacker
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include publicWebContent, trustedSurfaces
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices.outputHandler, llmApp.clientUi, llmApp.guardrails
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools, thirdPartyTools, downstreamSystems
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm01_leaks_atk
     style * {
       color muted
@@ -1440,7 +1528,31 @@ views {
   view llm01_poisons {
     title 'LLM01 Prompt Injection: kind of harm: wrong or poisoned'
     description 'Only the 3 scenarios in "Wrong or poisoned" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include publicWebContent, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, llmApp.appServices, user, llmApp.ragStores, attacker, llmApp.guardrails
+    group 'People' {
+      color slate
+      include user, attacker
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include publicWebContent
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices, llmApp.guardrails
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.ragStores
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm01_poisons_atk
     style * {
       color muted
@@ -1463,7 +1575,35 @@ views {
   view llm02 {
     title 'LLM02 Sensitive Information Disclosure: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.llmModel, attacker, user, logsTelemetry, mlEngineer, llmApp.appServices, llmApp.agentRuntime.contextAssembly, llmApp.ragStores, llmApp.vectorDb, llmApp.agentRuntime.toolRouter, llmApp.tools
+    group 'People' {
+      color slate
+      include attacker, user, mlEngineer
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.ragStores, llmApp.vectorDb
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools
+    }
+    group 'Observability' {
+      color slate
+      include logsTelemetry
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm02_atk
     style * {
       color muted
@@ -1486,7 +1626,15 @@ views {
   view llm02_model {
     title 'LLM02 Sensitive Information Disclosure: where the data leaks from: the model (weights, inference, traffic)'
     description 'Only the 4 scenarios in "The model (weights, inference, traffic)" (where the data leaks from). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.llmModel, attacker, user
+    group 'People' {
+      color slate
+      include attacker, user
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm02_model_atk
     style * {
       color muted
@@ -1509,7 +1657,27 @@ views {
   view llm02_context {
     title 'LLM02 Sensitive Information Disclosure: where the data leaks from: prompt and context'
     description 'Only the 3 scenarios in "Prompt and context" (where the data leaks from). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.appServices, llmApp.agentRuntime.contextAssembly, attacker, user, llmApp.llmModel, llmApp.agentRuntime.toolRouter, llmApp.tools
+    group 'People' {
+      color slate
+      include attacker, user
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm02_context_atk
     style * {
       color muted
@@ -1532,7 +1700,19 @@ views {
   view llm02_stores {
     title 'LLM02 Sensitive Information Disclosure: where the data leaks from: data stores (rag, vectors)'
     description 'Only the 2 scenarios in "Data stores (RAG, vectors)" (where the data leaks from). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include user, llmApp.ragStores, llmApp.llmModel, llmApp.vectorDb, attacker
+    group 'People' {
+      color slate
+      include user, attacker
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.ragStores, llmApp.vectorDb
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm02_stores_atk
     style * {
       color muted
@@ -1555,7 +1735,19 @@ views {
   view llm02_logs {
     title 'LLM02 Sensitive Information Disclosure: where the data leaks from: logs and telemetry'
     description 'Only the 1 scenarios in "Logs and telemetry" (where the data leaks from). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.llmModel, logsTelemetry, mlEngineer
+    group 'People' {
+      color slate
+      include mlEngineer
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Observability' {
+      color slate
+      include logsTelemetry
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm02_logs_atk
     style * {
       color muted
@@ -1578,7 +1770,23 @@ views {
   view llm03 {
     title 'LLM03 Excessive Agency: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include trustedSurfaces, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter, llmApp.tools, attacker
+    group 'People' {
+      color slate
+      include attacker
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include trustedSurfaces
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm03_atk
     style * {
       color muted
@@ -1601,7 +1809,23 @@ views {
   view llm04 {
     title 'LLM04 Supply Chain: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include packageRepo, mlPlatform.devEnvironment, llmApp.llmModel, attacker, modelHub, downstreamSystems, modelSupplier, mlPlatform.modelRegistry, deviceApp.onDeviceApp, user
+    group 'People' {
+      color slate
+      include attacker, user
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems
+    }
+    group 'Build and supply chain' {
+      color slate
+      include packageRepo, mlPlatform.devEnvironment, modelHub, modelSupplier, mlPlatform.modelRegistry, deviceApp.onDeviceApp
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm04_atk
     style * {
       color muted
@@ -1624,7 +1848,19 @@ views {
   view llm04_actions {
     title 'LLM04 Supply Chain: kind of harm: unauthorized action'
     description 'Only the 3 scenarios in "Unauthorized action" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include packageRepo, mlPlatform.devEnvironment, llmApp.llmModel, attacker, modelHub, mlPlatform.modelRegistry
+    group 'People' {
+      color slate
+      include attacker
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Build and supply chain' {
+      color slate
+      include packageRepo, mlPlatform.devEnvironment, modelHub, mlPlatform.modelRegistry
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm04_actions_atk
     style * {
       color muted
@@ -1647,7 +1883,23 @@ views {
   view llm04_poisons {
     title 'LLM04 Supply Chain: kind of harm: wrong or poisoned'
     description 'Only the 5 scenarios in "Wrong or poisoned" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include modelHub, llmApp.llmModel, downstreamSystems, attacker, modelSupplier, mlPlatform.modelRegistry, packageRepo, deviceApp.onDeviceApp, user
+    group 'People' {
+      color slate
+      include attacker, user
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems
+    }
+    group 'Build and supply chain' {
+      color slate
+      include modelHub, modelSupplier, mlPlatform.modelRegistry, packageRepo, deviceApp.onDeviceApp
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm04_poisons_atk
     style * {
       color muted
@@ -1670,7 +1922,39 @@ views {
   view llm05 {
     title 'LLM05 Data and Model Poisoning: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.ragStores, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, user, attacker, publicWebContent, llmApp.memoryStore, llmApp.clientUi, llmApp.appServices, mlPlatform.trainingPipeline, dataScientist, modelHub, mlEngineer, mlPlatform.devEnvironment, downstreamSystems, llmApp.vectorDb, llmApp.agentRuntime
+    group 'People' {
+      color slate
+      include user, attacker, dataScientist, mlEngineer
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include publicWebContent
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.clientUi, llmApp.appServices
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.memoryStore, llmApp.agentRuntime
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.ragStores, llmApp.vectorDb
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems
+    }
+    group 'Build and supply chain' {
+      color slate
+      include mlPlatform.trainingPipeline, modelHub, mlPlatform.devEnvironment
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm05_atk
     style * {
       color muted
@@ -1693,7 +1977,35 @@ views {
   view llm05_poisons {
     title 'LLM05 Data and Model Poisoning: kind of harm: wrong or poisoned'
     description 'Only the 7 scenarios in "Wrong or poisoned" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.ragStores, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, user, attacker, publicWebContent, llmApp.memoryStore, llmApp.clientUi, llmApp.appServices, mlPlatform.trainingPipeline, dataScientist, modelHub, mlEngineer, llmApp.vectorDb
+    group 'People' {
+      color slate
+      include user, attacker, dataScientist, mlEngineer
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include publicWebContent
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.clientUi, llmApp.appServices
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.memoryStore
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.ragStores, llmApp.vectorDb
+    }
+    group 'Build and supply chain' {
+      color slate
+      include mlPlatform.trainingPipeline, modelHub
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm05_poisons_atk
     style * {
       color muted
@@ -1716,7 +2028,23 @@ views {
   view llm05_actions {
     title 'LLM05 Data and Model Poisoning: kind of harm: unauthorized action'
     description 'Only the 2 scenarios in "Unauthorized action" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include modelHub, mlPlatform.devEnvironment, downstreamSystems, llmApp.memoryStore, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime, attacker
+    group 'People' {
+      color slate
+      include attacker
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.memoryStore, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems
+    }
+    group 'Build and supply chain' {
+      color slate
+      include modelHub, mlPlatform.devEnvironment
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm05_actions_atk
     style * {
       color muted
@@ -1739,7 +2067,27 @@ views {
   view llm06 {
     title 'LLM06 Unbounded Consumption: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.appServices, llmApp.llmModel, attacker, user, llmApp.appServices.billingQuotas, modelProviderApi, thirdPartyTools, llmApp.agentRuntime, llmApp.agentRuntime.toolRouter, llmApp.agentRuntime.contextAssembly
+    group 'People' {
+      color slate
+      include attacker, user
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices, llmApp.appServices.billingQuotas
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime, llmApp.agentRuntime.toolRouter, llmApp.agentRuntime.contextAssembly
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel, modelProviderApi
+    }
+    group 'Actions' {
+      color slate
+      include thirdPartyTools
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm06_atk
     style * {
       color muted
@@ -1762,7 +2110,27 @@ views {
   view llm06_cost {
     title 'LLM06 Unbounded Consumption: kind of harm: outage or cost'
     description 'Only the 7 scenarios in "Outage or cost" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.appServices, llmApp.llmModel, attacker, user, llmApp.appServices.billingQuotas, thirdPartyTools, llmApp.agentRuntime, llmApp.agentRuntime.toolRouter, llmApp.agentRuntime.contextAssembly
+    group 'People' {
+      color slate
+      include attacker, user
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices, llmApp.appServices.billingQuotas
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime, llmApp.agentRuntime.toolRouter, llmApp.agentRuntime.contextAssembly
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include thirdPartyTools
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm06_cost_atk
     style * {
       color muted
@@ -1785,7 +2153,15 @@ views {
   view llm06_leaks {
     title 'LLM06 Unbounded Consumption: kind of harm: data leaks'
     description 'Only the 1 scenarios in "Data leaks" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include modelProviderApi, attacker
+    group 'People' {
+      color slate
+      include attacker
+    }
+    group 'Model' {
+      color slate
+      include modelProviderApi
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm06_leaks_atk
     style * {
       color muted
@@ -1808,7 +2184,31 @@ views {
   view llm07 {
     title 'LLM07 Misinformation: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.llmModel, user, packageRepo, mlPlatform.devEnvironment, attacker, llmApp.agentRuntime, downstreamSystems, publicWebContent, llmApp.agentRuntime.contextAssembly, otherAgents
+    group 'People' {
+      color slate
+      include user, attacker
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include publicWebContent, otherAgents
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime, llmApp.agentRuntime.contextAssembly
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems
+    }
+    group 'Build and supply chain' {
+      color slate
+      include packageRepo, mlPlatform.devEnvironment
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm07_atk
     style * {
       color muted
@@ -1831,7 +2231,31 @@ views {
   view llm07_poisons {
     title 'LLM07 Misinformation: kind of harm: wrong or poisoned'
     description 'Only the 4 scenarios in "Wrong or poisoned" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.llmModel, user, packageRepo, mlPlatform.devEnvironment, attacker, downstreamSystems, publicWebContent, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime
+    group 'People' {
+      color slate
+      include user, attacker
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include publicWebContent
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems
+    }
+    group 'Build and supply chain' {
+      color slate
+      include packageRepo, mlPlatform.devEnvironment
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm07_poisons_atk
     style * {
       color muted
@@ -1854,7 +2278,23 @@ views {
   view llm07_actions {
     title 'LLM07 Misinformation: kind of harm: unauthorized action'
     description 'Only the 3 scenarios in "Unauthorized action" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include user, llmApp.agentRuntime, downstreamSystems, otherAgents
+    group 'People' {
+      color slate
+      include user
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include otherAgents
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm07_actions_atk
     style * {
       color muted
@@ -1877,7 +2317,23 @@ views {
   view llm08 {
     title 'LLM08 Hidden Context Exposure: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.llmModel, llmApp.tools, attacker, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter
+    group 'People' {
+      color slate
+      include attacker
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm08_atk
     style * {
       color muted
@@ -1900,7 +2356,31 @@ views {
   view llm09 {
     title 'LLM09 Vector and Embedding Weaknesses: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include externalDataSources, llmApp.vectorDb, user, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, attacker, llmApp.appServices, llmApp.ragStores
+    group 'People' {
+      color slate
+      include user, attacker
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.vectorDb, llmApp.ragStores
+    }
+    group 'Build and supply chain' {
+      color slate
+      include externalDataSources
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm09_atk
     style * {
       color muted
@@ -1923,7 +2403,27 @@ views {
   view llm09_poisons {
     title 'LLM09 Vector and Embedding Weaknesses: kind of harm: wrong or poisoned'
     description 'Only the 1 scenarios in "Wrong or poisoned" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include externalDataSources, llmApp.vectorDb, user, llmApp.agentRuntime.contextAssembly, llmApp.llmModel, attacker
+    group 'People' {
+      color slate
+      include user, attacker
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.vectorDb
+    }
+    group 'Build and supply chain' {
+      color slate
+      include externalDataSources
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm09_poisons_atk
     style * {
       color muted
@@ -1946,7 +2446,19 @@ views {
   view llm09_leaks {
     title 'LLM09 Vector and Embedding Weaknesses: kind of harm: data leaks'
     description 'Only the 2 scenarios in "Data leaks" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include llmApp.appServices, llmApp.vectorDb, attacker, llmApp.ragStores
+    group 'People' {
+      color slate
+      include attacker
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices
+    }
+    group 'Data' {
+      color slate
+      include llmApp.vectorDb, llmApp.ragStores
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm09_leaks_atk
     style * {
       color muted
@@ -1969,7 +2481,31 @@ views {
   view llm10 {
     title 'LLM10 Improper Output Handling: how it spreads'
     description 'Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include user, llmApp.llmModel, llmApp.agentRuntime.toolRouter, llmApp.tools, publicWebContent, attacker, llmApp.appServices.outputHandler, downstreamSystems, llmApp.clientUi
+    group 'People' {
+      color slate
+      include user, attacker
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include publicWebContent
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices.outputHandler, llmApp.clientUi
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.toolRouter
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools, downstreamSystems
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm10_atk
     style * {
       color muted
@@ -1992,7 +2528,27 @@ views {
   view llm10_actions {
     title 'LLM10 Improper Output Handling: kind of harm: unauthorized action'
     description 'Only the 5 scenarios in "Unauthorized action" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include user, llmApp.llmModel, llmApp.agentRuntime.toolRouter, llmApp.tools, llmApp.appServices.outputHandler, downstreamSystems, llmApp.clientUi, attacker
+    group 'People' {
+      color slate
+      include user, attacker
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices.outputHandler, llmApp.clientUi
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.toolRouter
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools, downstreamSystems
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm10_actions_atk
     style * {
       color muted
@@ -2015,7 +2571,19 @@ views {
   view llm10_leaks {
     title 'LLM10 Improper Output Handling: kind of harm: data leaks'
     description 'Only the 1 scenarios in "Data leaks" (kind of harm). Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
-    include publicWebContent, user, llmApp.llmModel, attacker
+    group 'People' {
+      color slate
+      include user, attacker
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include publicWebContent
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is not #llm10_leaks_atk
     style * {
       color muted
@@ -2038,7 +2606,27 @@ views {
   view llm01_defenses {
     title 'LLM01 Prompt Injection: where the defenses sit'
     description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.agentRuntime.contextAssembly, llmApp.appServices.outputHandler, llmApp.guardrails, llmApp.agentRuntime.toolRouter, llmApp.tools, user, llmApp.agentRuntime, llmApp.memoryStore, thirdPartyTools, packageRepo
+    group 'People' {
+      color slate
+      include user
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices.outputHandler, llmApp.guardrails
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter, llmApp.agentRuntime, llmApp.memoryStore
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools, thirdPartyTools
+    }
+    group 'Build and supply chain' {
+      color slate
+      include packageRepo
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is #attack
     style * {
       color muted
@@ -2060,7 +2648,31 @@ views {
   view llm02_defenses {
     title 'LLM02 Sensitive Information Disclosure: where the defenses sit'
     description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include mlPlatform.trainingPipeline, llmApp.ragStores, llmApp.agentRuntime.contextAssembly, modelProviderApi, llmApp.vectorDb, llmApp.guardrails, llmApp.appServices.outputHandler, llmApp.appServices.billingQuotas, logsTelemetry, llmApp.llmModel, llmApp.appServices, llmApp.memoryStore
+    group 'Front door' {
+      color slate
+      include llmApp.guardrails, llmApp.appServices.outputHandler, llmApp.appServices.billingQuotas, llmApp.appServices
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.memoryStore
+    }
+    group 'Model' {
+      color slate
+      include modelProviderApi, llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.ragStores, llmApp.vectorDb
+    }
+    group 'Build and supply chain' {
+      color slate
+      include mlPlatform.trainingPipeline
+    }
+    group 'Observability' {
+      color slate
+      include logsTelemetry
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is #attack
     style * {
       color muted
@@ -2082,7 +2694,31 @@ views {
   view llm03_defenses {
     title 'LLM03 Excessive Agency: where the defenses sit'
     description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.agentRuntime.toolRouter, llmApp.tools, downstreamSystems, otherAgents, user, logsTelemetry, llmApp.appServices.billingQuotas
+    group 'People' {
+      color slate
+      include user
+    }
+    group 'Untrusted inputs' {
+      color slate
+      include otherAgents
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.appServices.billingQuotas
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.toolRouter
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools, downstreamSystems
+    }
+    group 'Observability' {
+      color slate
+      include logsTelemetry
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is #attack
     style * {
       color muted
@@ -2104,7 +2740,15 @@ views {
   view llm04_defenses {
     title 'LLM04 Supply Chain: where the defenses sit'
     description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include modelSupplier, externalDataSources, packageRepo, mlPlatform.devEnvironment, llmApp.llmModel, modelHub, mlPlatform.modelRegistry, deviceApp.onDeviceApp
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Build and supply chain' {
+      color slate
+      include modelSupplier, externalDataSources, packageRepo, mlPlatform.devEnvironment, modelHub, mlPlatform.modelRegistry, deviceApp.onDeviceApp
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is #attack
     style * {
       color muted
@@ -2126,7 +2770,35 @@ views {
   view llm05_defenses {
     title 'LLM05 Data and Model Poisoning: where the defenses sit'
     description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include mlPlatform.modelRegistry, mlPlatform.trainingPipeline, externalDataSources, llmApp.ragStores, llmApp.agentRuntime.contextAssembly, llmApp.guardrails, llmApp.agentRuntime, llmApp.tools, logsTelemetry, llmApp.appServices.billingQuotas, llmApp.llmModel
+    group 'Front door' {
+      color slate
+      include llmApp.guardrails, llmApp.appServices.billingQuotas
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Data' {
+      color slate
+      include llmApp.ragStores
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools
+    }
+    group 'Build and supply chain' {
+      color slate
+      include mlPlatform.modelRegistry, mlPlatform.trainingPipeline, externalDataSources
+    }
+    group 'Observability' {
+      color slate
+      include logsTelemetry
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is #attack
     style * {
       color muted
@@ -2148,7 +2820,27 @@ views {
   view llm06_defenses {
     title 'LLM06 Unbounded Consumption: where the defenses sit'
     description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.appServices.billingQuotas, llmApp.guardrails, llmApp.appServices, llmApp.llmModel, llmApp.agentRuntime, llmApp.tools, llmApp.agentRuntime.toolRouter, logsTelemetry
+    group 'Front door' {
+      color slate
+      include llmApp.appServices.billingQuotas, llmApp.guardrails, llmApp.appServices
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime, llmApp.agentRuntime.toolRouter
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
+    }
+    group 'Actions' {
+      color slate
+      include llmApp.tools
+    }
+    group 'Observability' {
+      color slate
+      include logsTelemetry
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is #attack
     style * {
       color muted
@@ -2170,7 +2862,31 @@ views {
   view llm07_defenses {
     title 'LLM07 Misinformation: where the defenses sit'
     description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.agentRuntime.contextAssembly, llmApp.ragStores, llmApp.agentRuntime, llmApp.guardrails, llmApp.agentRuntime.toolRouter, downstreamSystems, llmApp.appServices.outputHandler, llmApp.tools, llmApp.appServices.billingQuotas, logsTelemetry, llmApp.clientUi, user
+    group 'People' {
+      color slate
+      include user
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.guardrails, llmApp.appServices.outputHandler, llmApp.appServices.billingQuotas, llmApp.clientUi
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime, llmApp.agentRuntime.toolRouter
+    }
+    group 'Data' {
+      color slate
+      include llmApp.ragStores
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems, llmApp.tools
+    }
+    group 'Observability' {
+      color slate
+      include logsTelemetry
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is #attack
     style * {
       color muted
@@ -2192,7 +2908,15 @@ views {
   view llm08_defenses {
     title 'LLM08 Hidden Context Exposure: where the defenses sit'
     description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.agentRuntime.contextAssembly, llmApp.guardrails, llmApp.appServices, llmApp.agentRuntime.toolRouter
+    group 'Front door' {
+      color slate
+      include llmApp.guardrails, llmApp.appServices
+    }
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is #attack
     style * {
       color muted
@@ -2214,7 +2938,23 @@ views {
   view llm09_defenses {
     title 'LLM09 Vector and Embedding Weaknesses: where the defenses sit'
     description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.vectorDb, llmApp.appServices, llmApp.ragStores, externalDataSources, logsTelemetry
+    group 'Front door' {
+      color slate
+      include llmApp.appServices
+    }
+    group 'Data' {
+      color slate
+      include llmApp.vectorDb, llmApp.ragStores
+    }
+    group 'Build and supply chain' {
+      color slate
+      include externalDataSources
+    }
+    group 'Observability' {
+      color slate
+      include logsTelemetry
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is #attack
     style * {
       color muted
@@ -2236,7 +2976,19 @@ views {
   view llm10_defenses {
     title 'LLM10 Improper Output Handling: where the defenses sit'
     description 'Green: bounds the damage. Blue: lowers the odds. Indigo: detects. Grey: governs. Each box shows the strongest kind of mitigation enforced there.'
-    include llmApp.appServices.outputHandler, llmApp.appServices, llmApp.clientUi, downstreamSystems, logsTelemetry
+    group 'Front door' {
+      color slate
+      include llmApp.appServices.outputHandler, llmApp.appServices, llmApp.clientUi
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems
+    }
+    group 'Observability' {
+      color slate
+      include logsTelemetry
+    }
+    exclude llmApp, mlPlatform, deviceApp
     exclude * -> * where tag is #attack
     style * {
       color muted

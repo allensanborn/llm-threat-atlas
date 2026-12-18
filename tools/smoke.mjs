@@ -21,7 +21,7 @@ for (const tab of ['Attack scenarios', 'Defenses', 'Examples', 'Frameworks']) {
 for (const r of ['LLM04', 'LLM08', 'LLM10']) {
   await page.getByRole('button', { name: new RegExp(`^${r}`) }).first().click()
   await page.waitForTimeout(1200)
-  if (!(await page.locator('.c4mount .react-flow__node').count())) fails.push(`${r}: diagram drew no nodes`)
+  if (!(await page.locator('.c4mount .react-flow__node-element').count())) fails.push(`${r}: diagram drew no nodes`)
 }
 await page.getByRole('button', { name: /^LLM01/ }).first().click()
 await page.getByRole('button', { name: /^Data leaks/ }).click()
@@ -33,11 +33,11 @@ await page.getByRole('button', { name: /^Data stores/ }).click()
 await page.waitForTimeout(1500)
 const splitView = await page.locator('.c4mount').first().getAttribute('data-view')
 if (splitView !== 'llm02_stores') fails.push(`LLM02 split: view ${splitView}, want llm02_stores`)
-if (!(await page.locator('.c4mount .react-flow__node').count())) fails.push('LLM02 stores view drew no nodes')
+if (!(await page.locator('.c4mount .react-flow__node-element').count())) fails.push('LLM02 stores view drew no nodes')
 if (SHOTS) await page.screenshot({ path: `${SHOTS}/llm02-stores.png` })
 if (SHOTS) await page.screenshot({ path: `${SHOTS}/llm01-leaks.png` })
 // clicking a box in the island fills the focus card
-await page.locator('.c4mount .react-flow__node').first().click()
+await page.locator('.c4mount .react-flow__node-element').first().click()
 await page.waitForTimeout(500)
 const focus = (await page.locator('#focus h3').textContent().catch(() => '')) ?? ''
 if (!focus.trim()) fails.push('node click: focus card stayed empty')

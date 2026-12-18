@@ -62,6 +62,10 @@ def main():
             errs.append(f"container {e['id']}: system {e.get('system')!r} not in {sorted(systems)}")
         if e["kind"] == "component" and e.get("parent") not in vocab:
             errs.append(f"component {e['id']}: unknown parent {e.get('parent')!r}")
+    zones = {z["id"] for z in comps["zones"]}
+    for e in comps["elements"]:
+        if e["kind"] != "component" and e.get("zone") not in zones:
+            errs.append(f"element {e['id']}: zone {e.get('zone')!r} not in {sorted(zones)}")
     for rel in comps["relations"]:
         errs += [f"relation {rel}: unknown {e}" for e in (rel["from"], rel["to"]) if e not in vocab]
     for t in figs["supply_chain_threats"]:
@@ -84,6 +88,7 @@ def main():
         },
         "rings": figs["rings"],
         "systems": comps["systems"],
+        "zones": comps["zones"],
         "elements": comps["elements"],
         "relations": comps["relations"],
         "risks": risks,

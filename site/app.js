@@ -64,6 +64,11 @@ const tabs = [
 const IMPACT = { disclosure: 'Data leaks', integrity: 'Wrong or poisoned', 'unauthorized-action': 'Unauthorized action', 'availability-cost': 'Outage or cost' }
 const ROLE = { entry: 'Entry', carrier: 'Carrier', impact: 'Impact', persists: 'Stays infected' }
 
+// Zones: the same named groups the diagrams frame (data/components.json); components use their parent's.
+const zoneOf = id => el[id]?.zone ?? zoneOf(el[id].parent)
+const zoneRank = id => g.zones.findIndex(z => z.id === zoneOf(id))
+const zoneName = id => g.zones.find(z => z.id === zoneOf(id)).name
+
 const walk = (r, n) => h('a', { class: 'pg', href: `c4/#/view/${r.risk.toLowerCase()}_${n.toLowerCase()}/`, title: `Step through scenario ${n}` }, n)
 
 // Per element: which roles it plays in this risk's scenarios, and what happens to it there.
@@ -92,8 +97,9 @@ function spreadTable(r, sub) {
   }
   delete rows.attacker
   for (const x of Object.values(rows)) if (!x.roles.size || ![...x.roles].some(k => k !== 'persists')) x.roles.add('carrier')
+  // same zone order as the diagram frames, on every page; within a zone, entry before carrier before impact
   const rank = x => (x.roles.has('entry') ? 0 : x.roles.has('impact') ? 2 : 1)
-  return Object.entries(rows).sort((a, b) => rank(a[1]) - rank(b[1]))
+  return Object.entries(rows).sort((a, b) => zoneRank(a[0]) - zoneRank(b[0]) || rank(a[1]) - rank(b[1]))
 }
 
 function select(id, tab = 'spread') {
@@ -143,7 +149,7 @@ function showElement(r, id, kind) {
   const others = g.risks.filter(o => o.risk !== r.risk && o.scenarios.some(s => s.path.some(st => st.from === id || st.to === id))).map(o => o.risk)
   box.replaceChildren(...[ // replaceChildren would render null as text
     h('h3', {}, el[id].name),
-    h('p', { class: 'where' }, el[id].description),
+    h('p', { class: 'where' }, h('span', { class: 'zone-tag' }, zoneName(id)), ' ', el[id].description),
     kind === 'attack'
       ? (row ? h('div', {},
           h('p', {}, [...row.roles].map(k => h('span', { class: `role ${k}` }, ROLE[k]))),
@@ -184,12 +190,14 @@ const render = {
     h('p', {}, h('a', { href: `c4/#/view/${view}/` }, 'Open in the diagram app →')),
     h('table', { class: 'spread' },
       h('thead', {}, h('tr', {}, h('th', {}, 'Element'), h('th', {}, 'Role'), h('th', {}, 'What happens there (scenario: step)'))),
-      h('tbody', {}, spreadTable(r, sub).map(([id, x]) => h('tr', {},
+      h('tbody', {}, spreadTable(r, sub).flatMap(([id, x], i, rows) => [
+        i === 0 || zoneOf(rows[i - 1][0]) !== zoneOf(id) ? h('tr', { class: 'zone' }, h('th', { colspan: '3', scope: 'colgroup' }, zoneName(id))) : null,
+        h('tr', {},
         h('td', {}, elName(id)),
         h('td', {}, [...x.roles].map(k => h('span', { class: `role ${k}` }, ROLE[k]))),
         h('td', {}, x.what.length
           ? h('ul', {}, x.what.map(([n, t]) => h('li', {}, walk(r, n), ' ', t)))
-          : [...x.ids].map(n => walk(r, n)).concat(x.roles.has('entry') ? ' attacker input enters here' : ' starts a step from here')))))),
+          : [...x.ids].map(n => walk(r, n)).concat(x.roles.has('entry') ? ' attacker input enters here' : ' starts a step from here')))]).filter(Boolean))),
     ]
   },
   scenarios: r => r.scenarios.map(s => h('article', { class: 'card' },

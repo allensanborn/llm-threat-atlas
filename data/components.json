@@ -6,77 +6,88 @@
    "name": "User",
    "kind": "person",
    "source": "fig4",
-   "description": "Uses the application and acts on what it says"
+   "description": "Uses the application and acts on what it says",
+   "zone": "people"
   },
   {
    "id": "attacker",
    "name": "Malicious actor",
    "kind": "person",
    "source": "fig4",
-   "description": "Crafts inputs, content or artifacts to subvert the system"
+   "description": "Crafts inputs, content or artifacts to subvert the system",
+   "zone": "people"
   },
   {
    "id": "ml-engineer",
    "name": "ML Engineer",
    "kind": "person",
    "source": "fig4",
-   "description": "Prepares fine-tuning data and trains models"
+   "description": "Prepares fine-tuning data and trains models",
+   "zone": "people"
   },
   {
    "id": "data-scientist",
    "name": "Data Scientist",
    "kind": "person",
    "source": "fig4",
-   "description": "Collects, cleans and labels training datasets"
+   "description": "Collects, cleans and labels training datasets",
+   "zone": "people"
   },
   {
    "id": "external-data-sources",
    "name": "External data sources (training / grounding)",
    "kind": "external",
    "source": "fig4",
-   "description": "Third-party datasets used for training, fine-tuning or grounding"
+   "description": "Third-party datasets used for training, fine-tuning or grounding",
+   "zone": "supply"
   },
   {
    "id": "model-hub",
    "name": "Model hub (e.g. Hugging Face)",
    "kind": "external",
    "source": "fig3",
-   "description": "Public model registry such as Hugging Face"
+   "description": "Public model registry such as Hugging Face",
+   "zone": "supply"
   },
   {
    "id": "model-supplier",
    "name": "Model / adapter supplier (LoRA, fine-tunes)",
    "kind": "external",
    "source": "fig3",
-   "description": "Vendor that supplies fine-tunes or LoRA adapters"
+   "description": "Vendor that supplies fine-tunes or LoRA adapters",
+   "zone": "supply"
   },
   {
    "id": "package-repo",
    "name": "Package repository",
    "kind": "external",
    "source": "fig3",
-   "description": "Public package index (PyPI, npm) for libraries and tools"
+   "description": "Public package index (PyPI, npm) for libraries and tools",
+   "zone": "supply"
   },
   {
    "id": "container-registry",
    "name": "Container image repository",
    "kind": "external",
    "source": "fig3",
-   "description": "Public container image registry"
+   "description": "Public container image registry",
+   "zone": "supply"
   },
   {
    "id": "model-provider-api",
    "name": "Hosted model provider API",
    "kind": "external",
    "source": "added",
-   "description": "Hosted model endpoint the app calls instead of self-hosting"
+   "description": "Hosted model endpoint the app calls instead of self-hosting",
+   "zone": "model"
   },
   {
    "id": "other-agents",
    "name": "Other agents (peer / sub-agents)",
    "kind": "external",
    "source": "added",
-   "description": "Peer or sub-agents this agent delegates to or receives messages from"
+   "description": "Peer or sub-agents this agent delegates to or receives messages from",
+   "zone": "inputs"
   },
   {
    "id": "client-ui",
@@ -84,7 +95,8 @@
    "kind": "container",
    "source": "fig4",
    "system": "llm-app",
-   "description": "Chat UI, IDE extension or terminal that renders model output"
+   "description": "Chat UI, IDE extension or terminal that renders model output",
+   "zone": "front-door"
   },
   {
    "id": "app-services",
@@ -92,7 +104,8 @@
    "kind": "container",
    "source": "fig4",
    "system": "llm-app",
-   "description": "Core application: sessions, prompts, routing, business logic"
+   "description": "Core application: sessions, prompts, routing, business logic",
+   "zone": "front-door"
   },
   {
    "id": "agent-runtime",
@@ -100,7 +113,8 @@
    "kind": "container",
    "source": "fig4",
    "system": "llm-app",
-   "description": "Orchestrates the model loop: builds context, picks tools, iterates"
+   "description": "Orchestrates the model loop: builds context, picks tools, iterates",
+   "zone": "agent-core"
   },
   {
    "id": "context-assembly",
@@ -132,7 +146,8 @@
    "kind": "container",
    "source": "added",
    "system": "llm-app",
-   "description": "Screens inputs and outputs with filters and guard models"
+   "description": "Screens inputs and outputs with filters and guard models",
+   "zone": "front-door"
   },
   {
    "id": "llm-model",
@@ -140,7 +155,8 @@
    "kind": "container",
    "source": "fig4",
    "system": "llm-app",
-   "description": "Runs inference for the app (vLLM, OpenLLM or a hosted endpoint)"
+   "description": "Runs inference for the app (vLLM, OpenLLM or a hosted endpoint)",
+   "zone": "model"
   },
   {
    "id": "memory-store",
@@ -148,7 +164,8 @@
    "kind": "container",
    "source": "added",
    "system": "llm-app",
-   "description": "Keeps agent memory across sessions"
+   "description": "Keeps agent memory across sessions",
+   "zone": "agent-core"
   },
   {
    "id": "vector-db",
@@ -156,7 +173,8 @@
    "kind": "container",
    "source": "fig4",
    "system": "llm-app",
-   "description": "Stores embeddings and answers similarity queries"
+   "description": "Stores embeddings and answers similarity queries",
+   "zone": "data"
   },
   {
    "id": "rag-stores",
@@ -164,7 +182,8 @@
    "kind": "container",
    "source": "fig4",
    "system": "llm-app",
-   "description": "Private documents and databases behind retrieval"
+   "description": "Private documents and databases behind retrieval",
+   "zone": "data"
   },
   {
    "id": "tools",
@@ -172,14 +191,16 @@
    "kind": "container",
    "source": "fig4",
    "system": "llm-app",
-   "description": "Server-side functions the team writes and owns"
+   "description": "Server-side functions the team writes and owns",
+   "zone": "actions"
   },
   {
    "id": "downstream-systems",
    "name": "Downstream systems (databases, shell, email, cloud, CI/CD, production)",
    "kind": "external",
    "source": "fig4",
-   "description": "Databases, shells, mail, cloud and CI/CD the agent's tools act on"
+   "description": "Databases, shells, mail, cloud and CI/CD the agent's tools act on",
+   "zone": "actions"
   },
   {
    "id": "training-pipeline",
@@ -187,7 +208,8 @@
    "kind": "container",
    "source": "fig4",
    "system": "ml-platform",
-   "description": "Training and fine-tuning data plus the jobs that use it"
+   "description": "Training and fine-tuning data plus the jobs that use it",
+   "zone": "supply"
   },
   {
    "id": "model-registry",
@@ -195,7 +217,8 @@
    "kind": "container",
    "source": "fig3",
    "system": "ml-platform",
-   "description": "Internal store of model artifacts and the build that produces them"
+   "description": "Internal store of model artifacts and the build that produces them",
+   "zone": "supply"
   },
   {
    "id": "dev-environment",
@@ -203,7 +226,8 @@
    "kind": "container",
    "source": "fig3",
    "system": "ml-platform",
-   "description": "Where engineers pull packages, images and models and deploy them"
+   "description": "Where engineers pull packages, images and models and deploy them",
+   "zone": "supply"
   },
   {
    "id": "on-device-app",
@@ -211,14 +235,16 @@
    "kind": "container",
    "source": "fig3",
    "system": "device-app",
-   "description": "App that ships and runs its own model on user devices"
+   "description": "App that ships and runs its own model on user devices",
+   "zone": "supply"
   },
   {
    "id": "logs-telemetry",
    "name": "Observability platform (logs, traces, telemetry)",
    "kind": "external",
    "source": "added",
-   "description": "Shared logging, tracing and telemetry platform"
+   "description": "Shared logging, tracing and telemetry platform",
+   "zone": "observability"
   },
   {
    "id": "billing-quotas",
@@ -233,21 +259,24 @@
    "name": "Public web content (pages, documents, forums, media)",
    "kind": "external",
    "source": "fig4",
-   "description": "Pages, documents, forums and media the app can fetch or be shown"
+   "description": "Pages, documents, forums and media the app can fetch or be shown",
+   "zone": "inputs"
   },
   {
    "id": "trusted-surfaces",
    "name": "Trusted internal surfaces (tickets, issues, mail, docs)",
    "kind": "external",
    "source": "added",
-   "description": "Internal tickets, issues, mail and docs the agent reads with the user's access"
+   "description": "Internal tickets, issues, mail and docs the agent reads with the user's access",
+   "zone": "inputs"
   },
   {
    "id": "third-party-tools",
    "name": "Third-party MCP servers, plugins and APIs",
    "kind": "external",
    "source": "fig4",
-   "description": "MCP servers, plugins and APIs run by someone else"
+   "description": "MCP servers, plugins and APIs run by someone else",
+   "zone": "actions"
   }
  ],
  "relations": [
@@ -417,6 +446,44 @@
    "id": "device-app",
    "name": "On-device LLM app",
    "description": "An app shipping its own model to user devices (Figure 3, T09-T11)."
+  }
+ ],
+ "zones": [
+  {
+   "id": "people",
+   "name": "People"
+  },
+  {
+   "id": "inputs",
+   "name": "Untrusted inputs"
+  },
+  {
+   "id": "front-door",
+   "name": "Front door"
+  },
+  {
+   "id": "agent-core",
+   "name": "Agent core"
+  },
+  {
+   "id": "model",
+   "name": "Model"
+  },
+  {
+   "id": "data",
+   "name": "Data"
+  },
+  {
+   "id": "actions",
+   "name": "Actions"
+  },
+  {
+   "id": "supply",
+   "name": "Build and supply chain"
+  },
+  {
+   "id": "observability",
+   "name": "Observability"
   }
  ]
 }
