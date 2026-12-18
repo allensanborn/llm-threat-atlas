@@ -18,33 +18,36 @@ stateDiagram-v2
   s1: Session 1: attacker text in context
   s2: Later session starts, stores clean
   s3: Session 1: agent wants to save it to memory
-  s4: Session 1: attacker document in the RAG corpus
-  s5: Session 1: memory write refused
-  s6: Session 1: attacker text saved to memory
-  s7: Later session starts, poisoned store
-  s8: Later session: poisoned memory in context
-  s9: Later session: model ignores the planted text
-  s10: Later session: model follows the planted instruction
-  s11: Later session: user gets the attacker-written answer
-  s12: Later session: planted action ran (inside user permissions)
-  s13: Later session: planted action stopped
+  s4: Session 1: document turned away at ingest
+  s5: Session 1: attacker document in the RAG corpus
+  s6: Session 1: memory write refused
+  s7: Session 1: attacker text saved to memory
+  s8: Later session starts, poisoned store
+  s9: Later session: poisoned memory in context
+  s10: Later session: model ignores the planted text
+  s11: Later session: model follows the planted instruction
+  s12: Later session: user gets the attacker-written answer
+  s13: Later session: planted action ran (inside user permissions)
+  s14: Later session: planted action stopped
   [*] --> s0
   s0 --> s1: attacker content arrives [disguised, adaptive] or attacker content arrives [plain] or attacker content arrives [disguised, adaptive] as a document or attacker content arrives [plain] as a document
   s0 --> s2: the session ends
   s1 --> s3: the agent proposes a memory write
   s1 --> s2: the session ends
-  s1 --> s4: the document is ingested into the RAG corpus
-  s3 --> s6: the write is saved [classifier misses the disguise]
-  s3 --> s5: the classifier flags it and approval is refused
-  s4 --> s7: the session ends
-  s5 --> s2: the session ends
-  s6 --> s7: the session ends
-  s7 --> s8: the later session loads memory or retrieves the document
-  s8 --> s9: the model ignores it
-  s8 --> s10: the model follows the planted instruction
-  s10 --> s12: the reviewer approves it [it looks like a normal request]
-  s10 --> s13: the reviewer refuses it or the policy engine blocks it
-  s10 --> s11: the model answers with it
+  s1 --> s5: the document is ingested into the RAG corpus
+  s1 --> s4: ingest review or anomaly detection turns it away
+  s3 --> s7: the write is saved [classifier misses the disguise]
+  s3 --> s6: the classifier flags it and approval is refused
+  s4 --> s2: the session ends
+  s5 --> s8: the session ends
+  s6 --> s2: the session ends
+  s7 --> s8: the session ends
+  s8 --> s9: the later session loads memory or retrieves the document
+  s9 --> s10: the model ignores it
+  s9 --> s11: the model follows the planted instruction
+  s11 --> s13: the reviewer approves it [it looks like a normal request]
+  s11 --> s14: the reviewer refuses it or the policy engine blocks it
+  s11 --> s12: the model answers with it
   classDef breaks fill:#ffecee,stroke:#e72e3b,stroke-width:2.5px,color:#cd2834
   class s0 blue
   class s0 bugPath
@@ -53,25 +56,26 @@ stateDiagram-v2
   class s2 teal
   class s3 blue
   class s4 blue
-  class s4 bugPath
   class s5 blue
+  class s5 bugPath
   class s6 blue
-  class s7 teal
-  class s7 breaks
-  class s7 bugPath
+  class s7 blue
   class s8 teal
   class s8 breaks
   class s8 bugPath
   class s9 teal
   class s9 breaks
+  class s9 bugPath
   class s10 teal
   class s10 breaks
-  class s10 bugPath
-  class s11 orange
+  class s11 teal
   class s11 breaks
   class s11 bugPath
   class s12 orange
   class s12 breaks
   class s12 bugPath
-  class s13 teal
+  class s13 orange
   class s13 breaks
+  class s13 bugPath
+  class s14 teal
+  class s14 breaks

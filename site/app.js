@@ -256,7 +256,7 @@ const render = {
 }
 
 // ---------- model check (models/poisoning, results in data/model-checks.json) ----------
-const SHORT = { none: 'None', m9: 'M9', m9m4m7: 'M9 + M4 + M7', all: 'All five' }
+const SHORT = { none: 'None', m9: 'M9', m9m4m7: 'M9 + M4 + M7', all: 'LLM01 five', allrag: 'All eight' }
 function modelCheck(r) {
   const mc = g.model_checks?.poisoning
   if (!mc || !mc.risks.includes(r.risk)) return null
@@ -266,20 +266,20 @@ function modelCheck(r) {
   const last = mc.configs[mc.configs.length - 1]
   return h('section', { class: 'modelcheck' },
     h('h3', {}, 'Checked by a model: ', mc.title),
-    h('p', { class: 'hint' }, `Scenarios ${mc.scenarios.join(', ')}. A model checker (TLA+/TLC) tried every order of steps under each set of LLM01's mitigations. "Breaks" means it found a path that breaks the rule; the shortest ones are below.`),
+    h('p', { class: 'hint' }, `Scenarios ${mc.scenarios.join(', ')}. A model checker (TLA+/TLC) tried every order of steps under each set of mitigations from LLM01 and LLM09. "Breaks" means it found a path that breaks the rule; the shortest ones are below.`),
     h('div', { class: 'spread-wrap' }, h('table', { class: 'spread mc' },
       h('thead', {}, h('tr', {}, h('th', {}, 'Rule'), mc.configs.map(c => h('th', { title: c.label }, SHORT[c.id] ?? c.id)))),
       h('tbody', {}, mc.rules.map(rule => h('tr', {},
         h('td', {}, rule.text),
         mc.configs.map(c => h('td', {}, verdict(mc.results[c.id][rule.id])))))))),
     h('p', { class: 'where' }, Object.entries(mc.mitigations).map(([k, v]) => `${k}: ${v}`).join(' · ')),
-    h('h4', {}, `Shortest paths with ${SHORT[last.id] === 'All five' ? 'all five mitigations' : last.label}`),
+    h('h4', {}, `Shortest paths with all ${last.mitigations.length} mitigations`),
     mc.rules.filter(rule => !mc.results[last.id][rule.id].holds).map(rule => h('details', { class: 'card' },
       h('summary', {}, rule.text),
       h('ol', { class: 'path' }, mc.results[last.id][rule.id].path.slice(1).map(st => h('li', {}, st))))),
     h('details', { class: 'card' },
-      h('summary', {}, 'Show the state chart (all five mitigations)'),
-      h('img', { src: mc.chart, class: 'mc-chart', loading: 'lazy', alt: 'State chart of poisoned memory across sessions with all five mitigations; states that break a rule are outlined red, the shortest bug path in blue.' })),
+      h('summary', {}, `Show the state chart (all ${last.mitigations.length} mitigations)`),
+      h('img', { src: mc.chart, class: 'mc-chart', loading: 'lazy', alt: 'State chart of poisoned memory across sessions with every mitigation modelled; states that break a rule are outlined red, the shortest bug path in blue.' })),
     h('details', { class: 'card' },
       h('summary', {}, 'Assumptions and what the model leaves out'),
       h('ul', {}, mc.assumptions.map(x => h('li', {}, x)))),

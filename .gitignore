@@ -6,3 +6,4 @@ __pycache__/
 island/likec4.generated.*
 model/.likec4/
 model/.auto-layout.json
+models/poisoning/out-*/

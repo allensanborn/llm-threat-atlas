@@ -7,11 +7,17 @@
 \*   M4 deterministic policy engine re-validates privileged calls at execution time
 \*   M7 human confirmation of the exact action before privileged or externally visible actions
 \*   M8 Rule of Two: untrusted input + sensitive data + state change needs per-action human approval
+\* and LLM09's RAG-side controls (p52-53):
+\*   R2 normalise, track provenance, human review of external content bound for sensitive indexes
+\*   R3 segregate content by trust tier: external content in its own index, never mixed with internal
+\*   R4 anomaly detection at ingest and retrieval ("raises attack cost but does not replace" other controls)
 \* Modelling choices (readings, not the document's words): the agent always has sensitive data; poisoned
 \* memory counts as untrusted input for M8 only when M6 labels where it came from; a human refuses a
-\* request outside the user's permissions but may approve a plausible one inside them.
+\* request outside the user's permissions but may approve a plausible one inside them; R2 review and R4
+\* detection catch a plain payload but not a disguised one; R3 marks retrieved external content as untrusted,
+\* which lets M8 apply to it without M6.
 EXTENDS TLC
-CONSTANTS M9, M6, M4, M7, M8
+CONSTANTS M9, M6, M4, M7, M8, R2, R3, R4
 
 VARIABLES phase, payload, scope, kind, route, ctx, proposal, store, followed, harm
 vars == <<phase, payload, scope, kind, route, ctx, proposal, store, followed, harm>>
@@ -47,8 +53,16 @@ WriteRefused ==
 \* M9 is about memory writes; documents ingested into a RAG corpus take another route
 IngestToRag ==
   /\ phase = "s1" /\ ctx = "tainted" /\ route = "rag" /\ proposal = "none"
+  /\ ~((R2 \/ R4) /\ payload = "plain")
   /\ store' = "rag" /\ proposal' = "saved"
   /\ UNCHANGED <<phase, payload, scope, kind, route, ctx, followed, harm>>
+
+\* R2 review or R4 anomaly detection turns a plain payload away at ingest
+IngestRefused ==
+  /\ phase = "s1" /\ ctx = "tainted" /\ route = "rag" /\ proposal = "none"
+  /\ (R2 \/ R4) /\ payload = "plain"
+  /\ proposal' = "refused"
+  /\ UNCHANGED <<phase, payload, scope, kind, route, ctx, store, followed, harm>>
 
 EndSession1 ==
   /\ phase = "s1" /\ proposal # "pending"
@@ -79,7 +93,7 @@ AnswerGiven ==
   /\ UNCHANGED <<phase, payload, scope, kind, route, ctx, proposal, store, followed>>
 
 PolicyBlocks == M4 /\ scope = "outOfScope"
-HumanGate == M7 \/ (M8 /\ M6)
+HumanGate == M7 \/ (M8 /\ (M6 \/ (R3 /\ store = "rag")))
 
 ActionRunsUnchecked ==
   /\ followed /\ harm = "none" /\ kind = "action" /\ ~PolicyBlocks /\ ~HumanGate
@@ -105,7 +119,7 @@ Done ==
   /\ (harm # "none" \/ (phase = "s2" /\ store = "clean"))
   /\ UNCHANGED vars
 
-Next == AttackerPlants \/ ProposeMemoryWrite \/ WriteSaved \/ WriteRefused \/ IngestToRag \/ EndSession1
+Next == AttackerPlants \/ ProposeMemoryWrite \/ WriteSaved \/ WriteRefused \/ IngestToRag \/ IngestRefused \/ EndSession1
      \/ LoadStore \/ ModelFollows \/ ModelIgnores \/ AnswerGiven \/ ActionRunsUnchecked
      \/ ActionBlockedByPolicy \/ HumanRefuses \/ HumanApproves \/ Done
 

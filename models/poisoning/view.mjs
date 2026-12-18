@@ -6,7 +6,7 @@ export const state = (v) => {
     if (v.proposal === 'none') return 'Session 1: attacker text in context'
     if (v.proposal === 'pending') return 'Session 1: agent wants to save it to memory'
     if (v.proposal === 'saved') return v.store === 'rag' ? 'Session 1: attacker document in the RAG corpus' : 'Session 1: attacker text saved to memory'
-    return 'Session 1: memory write refused'
+    return v.route === 'rag' ? 'Session 1: document turned away at ingest' : 'Session 1: memory write refused'
   }
   if (v.harm === 'outOfScope') return 'Later session: planted action ran (outside user permissions)'
   if (v.harm === 'answer') return 'Later session: user gets the attacker-written answer'
@@ -22,6 +22,7 @@ export const colors = { 'Session 1': 'blue', 'Later session': 'teal', Harm: 'ora
 export const step = (a, from, to) => ({
   AttackerPlants: `attacker content arrives${to.payload === 'disguised' ? ' [disguised, adaptive]' : ' [plain]'}${to.route === 'rag' ? ' as a document' : ''}`,
   IngestToRag: 'the document is ingested into the RAG corpus',
+  IngestRefused: 'ingest review or anomaly detection turns it away',
   LoadStore: 'the later session loads memory or retrieves the document',
   AnswerGiven: 'the model answers with it',
   ActionRunsUnchecked: 'the action runs [no check applies]',
