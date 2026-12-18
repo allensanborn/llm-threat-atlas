@@ -1,5 +1,5 @@
 {
- "_note": "Facts taken from the PDF's figures and its Framework Sources table. rings and rank2025 from Figures 2 and 1 (p9, p6); placed_at from Figure 4 (Appendix B, p107), mapped onto components.json ids by reading the diagram; supply_chain_threats from Figure 3 (p28); frameworks from p105.",
+ "_note": "Facts taken from the PDF's figures and its Framework Sources table. rings and rank2025 from Figures 2 and 1 (p9, p6); placed_at from Figure 4 (Appendix B, p107), mapped onto components.json ids by reading the diagram; supply_chain_threats from Figure 3 (p28); frameworks from p105. placed_added: elements this site adds to Figure 4's placement because the risk's scenarios run through them (review 2026-12-18).",
  "rings": [
   {
    "id": "entry",
@@ -67,6 +67,10 @@
    "rank2025": 3,
    "placed_at": [
     "external-data-sources"
+   ],
+   "placed_added": [
+    "model-hub",
+    "package-repo"
    ]
   },
   {

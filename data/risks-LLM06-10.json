@@ -731,8 +731,13 @@
      "path": [
       {
        "from": "llm-model",
-       "to": "user",
+       "to": "client-ui",
        "action": "recommend hallucinated package name"
+      },
+      {
+       "from": "client-ui",
+       "to": "user",
+       "action": "Shown to the user"
       },
       {
        "from": "attacker",
@@ -755,7 +760,8 @@
      "persists_in": [
       "package-repo",
       "dev-environment"
-     ]
+     ],
+     "path_note": "routed through the Client UI 2026-12-18 in review: Figure 4 places LLM07 at the client edge"
     },
     {
      "id": "LLM07-S2",
@@ -801,8 +807,13 @@
      "path": [
       {
        "from": "llm-model",
-       "to": "user",
+       "to": "client-ui",
        "action": "summary omits contraindication"
+      },
+      {
+       "from": "client-ui",
+       "to": "user",
+       "action": "Shown to the user"
       },
       {
        "from": "user",
@@ -817,7 +828,8 @@
       ],
       "what": "Clinician receives a summary missing a contraindication and acts on it"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "routed through the Client UI 2026-12-18 in review: Figure 4 places LLM07 at the client edge"
     },
     {
      "id": "LLM07-S4",
@@ -843,8 +855,13 @@
       },
       {
        "from": "agent-runtime",
-       "to": "user",
+       "to": "client-ui",
        "action": "repeat false steps as trusted recommendation"
+      },
+      {
+       "from": "client-ui",
+       "to": "user",
+       "action": "Shown to the user"
       }
      ],
      "impact": {
@@ -856,7 +873,8 @@
      },
      "persists_in": [
       "public-web-content"
-     ]
+     ],
+     "path_note": "routed through the Client UI 2026-12-18 in review: Figure 4 places LLM07 at the client edge"
     },
     {
      "id": "LLM07-S5",
@@ -934,8 +952,13 @@
      "path": [
       {
        "from": "agent-runtime",
-       "to": "user",
+       "to": "client-ui",
        "action": "report backup completed"
+      },
+      {
+       "from": "client-ui",
+       "to": "user",
+       "action": "Shown to the user"
       },
       {
        "from": "user",
@@ -950,7 +973,8 @@
       ],
       "what": "No backup exists, so a later restore fails"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "routed through the Client UI 2026-12-18 in review: Figure 4 places LLM07 at the client edge"
     }
    ]
   },

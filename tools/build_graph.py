@@ -53,7 +53,7 @@ def main():
     meta = {m["risk"]: m for m in figs["risks"]}
     for r in risks:
         m = meta[r["risk"]]
-        r.update(ring=m["ring"], rank2025=m["rank2025"], name2025=m.get("name2025"), placed_at=m["placed_at"],
+        r.update(ring=m["ring"], rank2025=m["rank2025"], name2025=m.get("name2025"), placed_at=m["placed_at"], placed_added=m.get("placed_added", []),
                  pages=list(validate_risks.PAGES[r["risk"]]))
         errs += [f"{r['risk']} placed_at: unknown {c}" for c in m["placed_at"] if c not in vocab]
     systems = {s["id"] for s in comps["systems"]}
@@ -77,7 +77,7 @@ def main():
     kin = lambda a: {a, parent.get(a)} | {c for c, p in parent.items() if p == a}  # noqa: E731
     for r in risks:
         on_paths = {x for s in r["scenarios"] for st in s["path"] for x in (st["from"], st["to"])}
-        if not any(kin(pl) & on_paths for pl in r["placed_at"]):
+        if not any(kin(pl) & on_paths for pl in r["placed_at"] + r["placed_added"]):
             print(f"warning: {r['risk']}: Figure 4 places it at {r['placed_at']}, but none of its scenario paths touch that", file=sys.stderr)
     # Harm should arrive at each impact element: it is the target of some step, or the entry itself.
     for r in risks:

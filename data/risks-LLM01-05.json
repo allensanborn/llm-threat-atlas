@@ -387,6 +387,11 @@
        "action": "Matching query retrieves modified content"
       },
       {
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "Retrieved text reaches the model"
+      },
+      {
        "from": "llm-model",
        "to": "user",
        "action": "Injected instructions alter the output"
@@ -402,7 +407,8 @@
      },
      "persists_in": [
       "rag-stores"
-     ]
+     ],
+     "path_note": "added 2026-12-18 in review: the extracted path skipped this link"
     },
     {
      "id": "LLM01-S5",
@@ -1102,6 +1108,11 @@
        "from": "attacker",
        "to": "vector-db",
        "action": "Inverts vectors to source text"
+      },
+      {
+       "from": "vector-db",
+       "to": "attacker",
+       "action": "Source text recovered from vectors"
       }
      ],
      "impact": {
@@ -1112,7 +1123,8 @@
       ],
       "what": "Inversion recovers source-document text from leaked vectors"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "added 2026-12-18 in review: the extracted path skipped this link"
     },
     {
      "id": "LLM02-S7",
@@ -1134,6 +1146,11 @@
        "from": "attacker",
        "to": "llm-model",
        "action": "Observes traffic metadata to infer topic"
+      },
+      {
+       "from": "llm-model",
+       "to": "attacker",
+       "action": "Traffic metadata observed"
       }
      ],
      "impact": {
@@ -1143,7 +1160,8 @@
       ],
       "what": "Attacker infers user topics from encrypted traffic metadata"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "added 2026-12-18 in review: the extracted path skipped this link"
     },
     {
      "id": "LLM02-S8",
@@ -1667,6 +1685,11 @@
        "action": "Dependency pulled into development or inference environment"
       },
       {
+       "from": "dev-environment",
+       "to": "llm-model",
+       "action": "Dependency ships in the inference stack"
+      },
+      {
        "from": "llm-model",
        "to": "attacker",
        "action": "Data exfiltrated or code executed"
@@ -1682,7 +1705,8 @@
      },
      "persists_in": [
       "package-repo"
-     ]
+     ],
+     "path_note": "added 2026-12-18 in review: the extracted path skipped this link"
     },
     {
      "id": "LLM04-S2",
@@ -2368,6 +2392,11 @@
        "action": "Downloads and deploys the model"
       },
       {
+       "from": "model-hub",
+       "to": "llm-model",
+       "action": "Poisoned weights deployed"
+      },
+      {
        "from": "llm-model",
        "to": "app-services",
        "action": "Backdoor survives safety training and triggers"
@@ -2383,7 +2412,8 @@
      "persists_in": [
       "model-hub",
       "llm-model"
-     ]
+     ],
+     "path_note": "added 2026-12-18 in review: the extracted path skipped this link"
     },
     {
      "id": "LLM05-S6",

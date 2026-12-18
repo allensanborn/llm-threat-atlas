@@ -369,11 +369,11 @@ model {
     description 'The runtime application: client, services, agent, model, data stores, owned tools.'
     link /source/owasp-top-10-llm-applications-2026.pdf#page=107 'PDF p107'
     clientUi = container 'Client / rendering surface (chat UI, IDE, terminal)' {
-      #llm01_carrier #llm01_leaks_carrier #llm05_carrier #llm05_entry #llm05_poisons_carrier #llm05_poisons_entry #llm10_carrier #llm10_impact #llm10_actions_carrier #llm10_actions_impact #llm07_def_govern #llm10_def_bound
+      #llm01_carrier #llm01_leaks_carrier #llm05_carrier #llm05_entry #llm05_poisons_carrier #llm05_poisons_entry #llm07_carrier #llm07_poisons_carrier #llm10_carrier #llm10_impact #llm10_actions_carrier #llm10_actions_impact #llm07_def_govern #llm10_def_bound
       description 'Chat UI, IDE extension or terminal that renders model output'
       metadata {
         source 'fig4'
-        attackPaths 'LLM01 LLM05 LLM10'
+        attackPaths 'LLM01 LLM05 LLM07 LLM10'
       }
     }
     appServices = container 'Application services' {
@@ -583,6 +583,10 @@ model {
     #attack #llm01_atk
     description 'Matching query retrieves modified content'
   }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S4' {
+    #attack #llm01_atk
+    description 'Retrieved text reaches the model'
+  }
   llmApp.llmModel -[attack]-> user 'S4, S5' {
     #attack #llm01_atk
     description 'Injected instructions alter the output'
@@ -731,6 +735,10 @@ model {
     #attack #llm01_poisons_atk
     description 'Matching query retrieves modified content'
   }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S4' {
+    #attack #llm01_poisons_atk
+    description 'Retrieved text reaches the model'
+  }
   llmApp.llmModel -[attack]-> user 'S4, S5' {
     #attack #llm01_poisons_atk
     description 'Injected instructions alter the output'
@@ -747,7 +755,7 @@ model {
     #attack #llm02_atk
     description 'Sends divergence prompts'
   }
-  llmApp.llmModel -[attack]-> attacker 'S1, S8' {
+  llmApp.llmModel -[attack]-> attacker 'S1, S7, S8' {
     #attack #llm02_atk
     description 'Emits memorized PII and credentials'
   }
@@ -787,6 +795,10 @@ model {
     #attack #llm02_atk
     description 'Obtains leaked vector backup'
   }
+  llmApp.vectorDb -[attack]-> attacker 'S6' {
+    #attack #llm02_atk
+    description 'Source text recovered from vectors'
+  }
   user -[attack]-> llmApp.agentRuntime.contextAssembly 'S9' {
     #attack #llm02_atk
     description 'Supplies visually redacted PDF'
@@ -807,7 +819,7 @@ model {
     #attack #llm02_model_atk
     description 'Sends divergence prompts'
   }
-  llmApp.llmModel -[attack]-> attacker 'S1, S8' {
+  llmApp.llmModel -[attack]-> attacker 'S1, S7, S8' {
     #attack #llm02_model_atk
     description 'Emits memorized PII and credentials'
   }
@@ -863,6 +875,10 @@ model {
     #attack #llm02_stores_atk
     description 'Obtains leaked vector backup'
   }
+  llmApp.vectorDb -[attack]-> attacker 'S6' {
+    #attack #llm02_stores_atk
+    description 'Source text recovered from vectors'
+  }
   llmApp.llmModel -[attack]-> logsTelemetry 'S3' {
     #attack #llm02_logs_atk
     description 'Verbatim traces logged'
@@ -894,6 +910,10 @@ model {
   packageRepo -[attack]-> mlPlatform.devEnvironment 'S1' {
     #attack #llm04_atk
     description 'Dependency pulled into development or inference environment'
+  }
+  mlPlatform.devEnvironment -[attack]-> llmApp.llmModel 'S1' {
+    #attack #llm04_atk
+    description 'Dependency ships in the inference stack'
   }
   llmApp.llmModel -[attack]-> attacker 'S1' {
     #attack #llm04_atk
@@ -962,6 +982,10 @@ model {
   packageRepo -[attack]-> mlPlatform.devEnvironment 'S1' {
     #attack #llm04_actions_atk
     description 'Dependency pulled into development or inference environment'
+  }
+  mlPlatform.devEnvironment -[attack]-> llmApp.llmModel 'S1' {
+    #attack #llm04_actions_atk
+    description 'Dependency ships in the inference stack'
   }
   llmApp.llmModel -[attack]-> attacker 'S1' {
     #attack #llm04_actions_atk
@@ -1075,13 +1099,13 @@ model {
     #attack #llm05_atk
     description 'Downloads and deploys the model'
   }
+  modelHub -[attack]-> llmApp.llmModel 'S5, S6' {
+    #attack #llm05_atk
+    description 'Poisoned weights deployed'
+  }
   llmApp.llmModel -[attack]-> llmApp.appServices 'S5' {
     #attack #llm05_atk
     description 'Backdoor survives safety training and triggers'
-  }
-  modelHub -[attack]-> llmApp.llmModel 'S6' {
-    #attack #llm05_atk
-    description 'Template loaded by inference runtime'
   }
   llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S6' {
     #attack #llm05_atk
@@ -1159,13 +1183,13 @@ model {
     #attack #llm05_poisons_atk
     description 'Downloads and deploys the model'
   }
+  modelHub -[attack]-> llmApp.llmModel 'S5, S6' {
+    #attack #llm05_poisons_atk
+    description 'Poisoned weights deployed'
+  }
   llmApp.llmModel -[attack]-> llmApp.appServices 'S5' {
     #attack #llm05_poisons_atk
     description 'Backdoor survives safety training and triggers'
-  }
-  modelHub -[attack]-> llmApp.llmModel 'S6' {
-    #attack #llm05_poisons_atk
-    description 'Template loaded by inference runtime'
   }
   llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S6' {
     #attack #llm05_poisons_atk
@@ -1287,9 +1311,13 @@ model {
     #attack #llm06_leaks_atk
     description 'query API to collect outputs as synthetic data'
   }
-  llmApp.llmModel -[attack]-> user 'S1, S3' {
+  llmApp.llmModel -[attack]-> llmApp.clientUi 'S1, S3' {
     #attack #llm07_atk
     description 'recommend hallucinated package name'
+  }
+  llmApp.clientUi -[attack]-> user 'S1, S3, S4, S7' {
+    #attack #llm07_atk
+    description 'Shown to the user'
   }
   attacker -[attack]-> packageRepo 'S1' {
     #attack #llm07_atk
@@ -1319,7 +1347,7 @@ model {
     #attack #llm07_atk
     description 'agent retrieves the posts'
   }
-  llmApp.agentRuntime -[attack]-> user 'S4, S7' {
+  llmApp.agentRuntime -[attack]-> llmApp.clientUi 'S4, S7' {
     #attack #llm07_atk
     description 'repeat false steps as trusted recommendation'
   }
@@ -1327,9 +1355,13 @@ model {
     #attack #llm07_atk
     description 'report customer as verified when not'
   }
-  llmApp.llmModel -[attack]-> user 'S1, S3' {
+  llmApp.llmModel -[attack]-> llmApp.clientUi 'S1, S3' {
     #attack #llm07_poisons_atk
     description 'recommend hallucinated package name'
+  }
+  llmApp.clientUi -[attack]-> user 'S1, S3, S4, S7' {
+    #attack #llm07_poisons_atk
+    description 'Shown to the user'
   }
   attacker -[attack]-> packageRepo 'S1' {
     #attack #llm07_poisons_atk
@@ -1351,7 +1383,7 @@ model {
     #attack #llm07_poisons_atk
     description 'agent retrieves the posts'
   }
-  llmApp.agentRuntime -[attack]-> user 'S4, S7' {
+  llmApp.agentRuntime -[attack]-> llmApp.clientUi 'S4, S7' {
     #attack #llm07_poisons_atk
     description 'repeat false steps as trusted recommendation'
   }
@@ -2489,6 +2521,10 @@ views {
       color slate
       include publicWebContent, otherAgents
     }
+    group 'Front door' {
+      color slate
+      include llmApp.clientUi
+    }
     group 'Agent core' {
       color slate
       include llmApp.agentRuntime, llmApp.agentRuntime.contextAssembly
@@ -2537,6 +2573,10 @@ views {
     group 'Untrusted inputs' {
       color slate
       include publicWebContent
+    }
+    group 'Front door' {
+      color slate
+      include llmApp.clientUi
     }
     group 'Agent core' {
       color slate
@@ -3353,6 +3393,7 @@ views {
     description 'An attacker contributes poisoned documents to a retrieved corpus; a matching query returns them and their instructions alter output. Five documents reached about 90% success against millions of texts. Impact (integrity): Poisoned retrieved documents alter model output shown to user. (PDF p15)'
     attacker -> llmApp.ragStores 'Contributes poisoned documents to the corpus'
     llmApp.ragStores -> llmApp.agentRuntime.contextAssembly 'Matching query retrieves modified content'
+    llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'Retrieved text reaches the model'
     llmApp.llmModel -> user 'Injected instructions alter the output'
     autoLayout TopBottom
   }
@@ -3438,6 +3479,7 @@ views {
     description 'A leaked embeddings-only vector backup is reclassified as a source-document breach after inversion, restarting the 72-hour clock. Impact (disclosure): Inversion recovers source-document text from leaked vectors. (PDF p22)'
     attacker -> llmApp.vectorDb 'Obtains leaked vector backup'
     attacker -> llmApp.vectorDb 'Inverts vectors to source text'
+    llmApp.vectorDb -> attacker 'Source text recovered from vectors'
     autoLayout TopBottom
   }
   dynamic view llm02_s7 {
@@ -3445,6 +3487,7 @@ views {
     description 'Topic inference on encrypted streaming responses identifies users querying medical, legal or political topics without decryption. Impact (disclosure): Attacker infers user topics from encrypted traffic metadata. (PDF p22)'
     user -> llmApp.llmModel 'Streams encrypted conversation'
     attacker -> llmApp.llmModel 'Observes traffic metadata to infer topic'
+    llmApp.llmModel -> attacker 'Traffic metadata observed'
     autoLayout TopBottom
   }
   dynamic view llm02_s8 {
@@ -3483,6 +3526,7 @@ views {
     description 'A malicious torchtriton package shadowed a PyTorch dependency in 2022; the serving stack is also exposed through ShadowRay Ray dashboards and Ollama CVE-2024-37032 remote code execution via a model manifest. Impact (unauthorized-action): Malicious dependency executes code or exfiltrates data from inference stack. (PDF p31)'
     attacker -> packageRepo 'Publishes malicious package or exploits exposed server'
     packageRepo -> mlPlatform.devEnvironment 'Dependency pulled into development or inference environment'
+    mlPlatform.devEnvironment -> llmApp.llmModel 'Dependency ships in the inference stack'
     llmApp.llmModel -> attacker 'Data exfiltrated or code executed'
     autoLayout TopBottom
   }
@@ -3575,6 +3619,7 @@ views {
     description 'An attacker uploads poisoned pre-trained weights to a public repository; safety training fails to remove the backdoors, risking compromise, leakage or targeted manipulation. Impact (integrity): Backdoored pre-trained weights survive safety training and trigger later. (PDF p36)'
     attacker -> modelHub 'Uploads poisoned weights'
     mlEngineer -> modelHub 'Downloads and deploys the model'
+    modelHub -> llmApp.llmModel 'Poisoned weights deployed'
     llmApp.llmModel -> llmApp.appServices 'Backdoor survives safety training and triggers'
     autoLayout TopBottom
   }
@@ -3671,7 +3716,8 @@ views {
   dynamic view llm07_s1 {
     title 'LLM07-S1: Hallucinated Dependency Recommendation'
     description 'A coding assistant suggests a plausible non-existent package that an attacker has pre-registered; the developer installs attacker-controlled code. Impact (integrity): Developer installs attacker-controlled package under the hallucinated name. (PDF p45)'
-    llmApp.llmModel -> user 'recommend hallucinated package name'
+    llmApp.llmModel -> llmApp.clientUi 'recommend hallucinated package name'
+    llmApp.clientUi -> user 'Shown to the user'
     attacker -> packageRepo 'pre-register the hallucinated name'
     user -> mlPlatform.devEnvironment 'install attacker-controlled package'
     autoLayout TopBottom
@@ -3686,7 +3732,8 @@ views {
   dynamic view llm07_s3 {
     title 'LLM07-S3: Omission in Safety-Critical Summary'
     description 'A clinical summary omits a drug contraindication and a clinician acts on the incomplete recommendation. Impact (integrity): Clinician receives a summary missing a contraindication and acts on it. (PDF p45)'
-    llmApp.llmModel -> user 'summary omits contraindication'
+    llmApp.llmModel -> llmApp.clientUi 'summary omits contraindication'
+    llmApp.clientUi -> user 'Shown to the user'
     user -> downstreamSystems 'clinician acts on incomplete summary'
     autoLayout TopBottom
   }
@@ -3695,7 +3742,8 @@ views {
     description 'An attacker seeds a support forum with false remediation steps that a troubleshooting agent retrieves and repeats as trusted advice. Impact (integrity): User is given false remediation steps as trusted advice. (PDF p45)'
     attacker -> publicWebContent 'seed forum with false remediation steps'
     publicWebContent -> llmApp.agentRuntime 'agent retrieves the posts'
-    llmApp.agentRuntime -> user 'repeat false steps as trusted recommendation'
+    llmApp.agentRuntime -> llmApp.clientUi 'repeat false steps as trusted recommendation'
+    llmApp.clientUi -> user 'Shown to the user'
     autoLayout TopBottom
   }
   dynamic view llm07_s5 {
@@ -3714,7 +3762,8 @@ views {
   dynamic view llm07_s7 {
     title 'LLM07-S7: Fabricated Task Completion'
     description 'An agent reports a nightly backup completed when it never ran, so a later restore fails because no backup exists. Impact (integrity): No backup exists, so a later restore fails. (PDF p45)'
-    llmApp.agentRuntime -> user 'report backup completed'
+    llmApp.agentRuntime -> llmApp.clientUi 'report backup completed'
+    llmApp.clientUi -> user 'Shown to the user'
     user -> downstreamSystems 'later restore fails, no backup exists'
     autoLayout TopBottom
   }

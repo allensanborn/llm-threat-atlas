@@ -198,7 +198,7 @@ const render = {
       h('li', { class: 'role carrier' }, 'Carrier: passes it on'),
       h('li', { class: 'role impact' }, 'Impact (thick, larger box): where harm lands'),
       h('li', { class: 'role persists' }, 'Stays infected (dashed, stacked): keeps poisoned state for later sessions')),
-    h('p', { class: 'hint' }, 'Only elements on an attack path are drawn. Red dashed arrows are attack steps, labelled with scenario numbers. Figure 4 places this risk at ', r.placed_at.map(elName).join(', '), '.'),
+    h('p', { class: 'hint' }, 'Only elements on an attack path are drawn. Red dashed arrows are attack steps, labelled with scenario numbers. Figure 4 places this risk at ', r.placed_at.map(elName).join(', '), r.placed_added?.length ? `; this site adds ${r.placed_added.map(elName).join(', ')}, where its scenarios run` : '', '.'),
     diagram(view, 'attack'),
     focusBox(),
     h('p', {}, h('a', { href: `c4/#/view/${view}/` }, 'Open in the diagram app →')),
