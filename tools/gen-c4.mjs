@@ -30,16 +30,14 @@ const steps = s => s.path.filter(st => st.from !== st.to)
 // entry: first element on a path that is not the attacker (where attacker input gets in)
 // impact: where the harm lands (impact.at); persists: keeps poisoned state (persists_in)
 // carrier: everything else on a path; the attacker stays neutral
-// Attack views: one per risk over all its scenarios, plus one per impact type when a risk mixes types,
-// so a busy risk can be read one kind of harm at a time. Each view key gets its own role and edge tags.
-const IMPACT_KEY = { disclosure: 'leaks', integrity: 'poisons', 'unauthorized-action': 'actions', 'availability-cost': 'cost' }
-const IMPACT_TITLE = { disclosure: 'data leaks', integrity: 'wrong or poisoned output and state', 'unauthorized-action': 'unauthorized actions', 'availability-cost': 'outage and cost' }
-const attackViews = [] // { key, risk, type?, scenarios }
+// Attack views: one per risk over all its scenarios, plus one per subset (r.subsets, computed by
+// tools/build_graph.py: a curated split, or by impact type when types mix), so a busy risk can be read
+// a slice at a time. Each view key gets its own role and edge tags.
+const attackViews = [] // { key, risk, sub?, scenarios }
 for (const r of g.risks) {
   attackViews.push({ key: rk(r.risk), risk: r, scenarios: r.scenarios })
-  const types = [...new Set(r.scenarios.map(s => s.impact.type))]
-  if (types.length > 1) for (const t of types) {
-    attackViews.push({ key: `${rk(r.risk)}_${IMPACT_KEY[t]}`, risk: r, type: t, scenarios: r.scenarios.filter(s => s.impact.type === t) })
+  for (const sub of r.subsets) {
+    attackViews.push({ key: sub.key, risk: r, sub, scenarios: r.scenarios.filter(s => sub.scenarios.includes(s.id.split('-')[1])) })
   }
 }
 const roles = {} // view key -> element id -> Set(role)
@@ -123,7 +121,8 @@ for (const v of attackViews) {
     if (ancestor(st.from, st.to) || ancestor(st.to, st.from)) continue
     const k = `${st.from}>${st.to}`
     if (!edges.has(k)) edges.set(k, { ...st, ids: [] })
-    edges.get(k).ids.push(s.id.split('-')[1])
+    const n = s.id.split('-')[1]
+    if (!edges.get(k).ids.includes(n)) edges.get(k).ids.push(n) // a scenario may reuse a step
   }
   for (const e of edges.values()) {
     attackEdges++
@@ -175,8 +174,8 @@ for (const v of attackViews) {
   const k = v.key
   const r = v.risk
   w(`  view ${k} {`)
-  w(`    title ${q(`${r.risk} ${r.title}: ${v.type ? `how it causes ${IMPACT_TITLE[v.type]}` : 'how it spreads'}`)}`)
-  w(`    description ${q(`${v.type ? `Only the ${v.scenarios.length} scenarios whose main harm is ${IMPACT_TITLE[v.type]}. ` : ''}Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.`)}`)
+  w(`    title ${q(`${r.risk} ${r.title}: ${v.sub ? `${v.sub.by.toLowerCase()}: ${v.sub.label.toLowerCase()}` : 'how it spreads'}`)}`)
+  w(`    description ${q(`${v.sub ? `Only the ${v.scenarios.length} scenarios in "${v.sub.label}" (${v.sub.by.toLowerCase()}). ` : ''}Amber: where attacker input gets in. Blue: passes it on. Red: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.`)}`)
   w(`    include ${Object.keys(roles[k]).map(fqn).join(', ')}`)
   w(`    exclude * -> * where tag is not #${k}_atk`)
   w('    style * {\n      color muted\n    }')

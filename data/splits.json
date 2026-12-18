@@ -1,0 +1,12 @@
+{
+  "_note": "Curated sub-views for risks whose scenarios share one kind of harm, so splitting by harm would not help. This site's grouping, read from scenario titles and paths; not in the document. Every scenario of the risk must appear in exactly one group. Risks not listed here split by impact type when they mix types.",
+  "LLM02": {
+    "by": "Where the data leaks from",
+    "groups": [
+      {"key": "model", "label": "The model (weights, inference, traffic)", "scenarios": ["S1", "S2", "S7", "S8"]},
+      {"key": "context", "label": "Prompt and context", "scenarios": ["S4", "S9", "S10"]},
+      {"key": "stores", "label": "Data stores (RAG, vectors)", "scenarios": ["S5", "S6"]},
+      {"key": "logs", "label": "Logs and telemetry", "scenarios": ["S3"]}
+    ]
+  }
+}

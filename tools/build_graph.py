@@ -18,6 +18,28 @@ def load(p):
     return json.load(open(p, encoding="utf-8"))
 
 
+IMPACT_KEY = {"disclosure": "leaks", "integrity": "poisons", "unauthorized-action": "actions", "availability-cost": "cost"}
+IMPACT_LABEL = {"disclosure": "Data leaks", "integrity": "Wrong or poisoned", "unauthorized-action": "Unauthorized action", "availability-cost": "Outage or cost"}
+
+
+def subsets(r, split):
+    """Sub-views of a risk's scenarios: a curated split if given, else by impact type when types mix.
+    Returns ([{key, label, by, scenarios: [S1..]}], errors). key is the LikeC4 view id."""
+    rk = r["risk"].lower()
+    ids = [s["id"].split("-")[1] for s in r["scenarios"]]
+    if split:
+        seen = [n for grp in split["groups"] for n in grp["scenarios"]]
+        errs = [f"{r['risk']} split: {n} listed {seen.count(n)} times" for n in set(seen) if seen.count(n) > 1]
+        errs += [f"{r['risk']} split: {n} missing" for n in ids if n not in seen]
+        errs += [f"{r['risk']} split: unknown {n}" for n in seen if n not in ids]
+        return [{"key": f"{rk}_{grp['key']}", "label": grp["label"], "by": split["by"], "scenarios": grp["scenarios"]} for grp in split["groups"]], errs
+    types = list(dict.fromkeys(s["impact"]["type"] for s in r["scenarios"]))
+    if len(types) < 2:
+        return [], []
+    return [{"key": f"{rk}_{IMPACT_KEY[t]}", "label": IMPACT_LABEL[t], "by": "Kind of harm",
+             "scenarios": [s["id"].split("-")[1] for s in r["scenarios"] if s["impact"]["type"] == t]} for t in types], []
+
+
 def main():
     comps = load("data/components.json")
     vocab = {e["id"] for e in comps["elements"]}
@@ -45,6 +67,10 @@ def main():
     for t in figs["supply_chain_threats"]:
         errs += [f"{t['id']}: unknown {c}" for c in t["components"] if c not in vocab]
     errs += [f"mapping to unknown risk {m['risk']}" for m in appx["mappings"] if m["risk"] not in rids]
+    splits = load("data/splits.json")
+    for r in risks:
+        r["subsets"], e = subsets(r, splits.get(r["risk"]))
+        errs += e
     if errs:
         sys.exit("\n".join(errs))
 

@@ -26,6 +26,7 @@ flowchart LR
 - LikeC4 renders, all top to bottom:
   - two context views (runtime; model supply chain), containers for each of the three systems, components, Figure 4 as drawn, and the Figure 3 supply-chain view;
   - per risk, an **attack view** ("how it spreads") and a **defenses view** ("where the defenses sit");
+  - per risk that mixes kinds of harm, one attack view per kind; LLM02, whose scenarios are all data leaks, is split instead by where the data leaks from (`data/splits.json`, this site's grouping). `tools/build_graph.py` computes these subsets once for both the generator and the page;
   - per attack scenario, a dynamic view with a step-through player (64).
 - `site/` is a small static shell: the bullseye, per-risk panels, and a framework lookup. Its "How it spreads" table says, per element, what role it plays and what happens to it in each scenario; chips filter by kind of harm.
 - `island/` is a React island (`likec4 gen react` + Vite, built to `dist/island.js`) that draws the LikeC4 views inside the panel. Clicking a box opens a card with that element's role, what happens to it, and the mitigations enforced there; clicking an arrow lists its scenarios.

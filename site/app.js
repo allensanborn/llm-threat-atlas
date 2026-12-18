@@ -67,17 +67,16 @@ const ROLE = { entry: 'Entry', carrier: 'Carrier', impact: 'Impact', persists: '
 const walk = (r, n) => h('a', { class: 'pg', href: `c4/#/view/${r.risk.toLowerCase()}_${n.toLowerCase()}/`, title: `Step through scenario ${n}` }, n)
 
 // Per element: which roles it plays in this risk's scenarios, and what happens to it there.
-// Harm filter for "How it spreads": null = all scenarios; otherwise one impact type, matching the
-// per-type LikeC4 views tools/gen-c4.mjs writes for risks that mix types (keys must stay in sync).
-const IMPACT_KEY = { disclosure: 'leaks', integrity: 'poisons', 'unauthorized-action': 'actions', 'availability-cost': 'cost' }
+// Slice filter for "How it spreads": null = all scenarios; otherwise a subset key from r.subsets
+// (computed by tools/build_graph.py), which is also the LikeC4 view id tools/gen-c4.mjs writes.
 let harm = null
 let shownRisk = null
-const harmTypes = r => [...new Set(r.scenarios.map(s => s.impact.type))]
+const subsetOf = r => r.subsets.find(x => x.key === harm) ?? null
 
-function spreadTable(r, type) {
+function spreadTable(r, sub) {
   const rows = {}
   const row = id => (rows[id] ??= { roles: new Set(), ids: new Set(), what: [] })
-  for (const s of r.scenarios.filter(s => !type || s.impact.type === type)) {
+  for (const s of r.scenarios.filter(s => !sub || sub.scenarios.includes(s.id.split('-')[1]))) {
     const p = s.path.filter(st => st.from !== st.to)
     if (!p.length) continue
     const n = s.id.split('-')[1]
@@ -139,8 +138,7 @@ function mountDiagrams(r) {
 function showElement(r, id, kind) {
   const box = document.getElementById('focus')
   if (!box || !el[id]) return
-  const type = harmTypes(r).length > 1 ? harm : null
-  const row = spreadTable(r, type).find(([x]) => x === id)?.[1]
+  const row = spreadTable(r, subsetOf(r)).find(([x]) => x === id)?.[1]
   const mits = r.mitigations.filter(m => m.components.includes(id))
   const others = g.risks.filter(o => o.risk !== r.risk && o.scenarios.some(s => s.path.some(st => st.from === id || st.to === id))).map(o => o.risk)
   box.replaceChildren(...[ // replaceChildren would render null as text
@@ -168,13 +166,13 @@ function showEdge(r, label) {
 
 const render = {
   spread: r => {
-    const types = harmTypes(r)
-    const view = harm && types.length > 1 ? `${r.risk.toLowerCase()}_${IMPACT_KEY[harm]}` : r.risk.toLowerCase()
-    const count = t => r.scenarios.filter(s => s.impact.type === t).length
+    const sub = subsetOf(r)
+    const view = sub ? sub.key : r.risk.toLowerCase()
     return [
-    types.length > 1 ? h('div', { class: 'harms', role: 'group', 'aria-label': 'Show scenarios by kind of harm' },
+    r.subsets.length ? h('div', { class: 'harms', role: 'group', 'aria-label': `Show scenarios by ${r.subsets[0].by.toLowerCase()}` },
+      h('span', { class: 'hint' }, `${r.subsets[0].by}:`),
       h('button', { class: 'xref', 'aria-pressed': String(!harm), onclick: () => { harm = null; select(r.risk, 'spread') } }, `All (${r.scenarios.length})`),
-      types.map(t => h('button', { class: `xref harm-${t}`, 'aria-pressed': String(harm === t), onclick: () => { harm = t; select(r.risk, 'spread') } }, `${IMPACT[t]} (${count(t)})`))) : null,
+      r.subsets.map(x => h('button', { class: 'xref', 'aria-pressed': String(harm === x.key), onclick: () => { harm = x.key; select(r.risk, 'spread') } }, `${x.label} (${x.scenarios.length})`))) : null,
     h('ul', { class: 'legend' },
       h('li', { class: 'role entry' }, 'Entry: where attacker input gets in'),
       h('li', { class: 'role carrier' }, 'Carrier: passes it on'),
@@ -186,7 +184,7 @@ const render = {
     h('p', {}, h('a', { href: `c4/#/view/${view}/` }, 'Open in the diagram app →')),
     h('table', { class: 'spread' },
       h('thead', {}, h('tr', {}, h('th', {}, 'Element'), h('th', {}, 'Role'), h('th', {}, 'What happens there (scenario: step)'))),
-      h('tbody', {}, spreadTable(r, types.length > 1 ? harm : null).map(([id, x]) => h('tr', {},
+      h('tbody', {}, spreadTable(r, sub).map(([id, x]) => h('tr', {},
         h('td', {}, elName(id)),
         h('td', {}, [...x.roles].map(k => h('span', { class: `role ${k}` }, ROLE[k]))),
         h('td', {}, x.what.length

@@ -1084,6 +1084,38 @@
    "pages": [
     10,
     17
+   ],
+   "subsets": [
+    {
+     "key": "llm01_actions",
+     "label": "Unauthorized action",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S1",
+      "S6",
+      "S8"
+     ]
+    },
+    {
+     "key": "llm01_leaks",
+     "label": "Data leaks",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S2",
+      "S7",
+      "S9"
+     ]
+    },
+    {
+     "key": "llm01_poisons",
+     "label": "Wrong or poisoned",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S3",
+      "S4",
+      "S5"
+     ]
+    }
    ]
   },
   {
@@ -1724,6 +1756,46 @@
    "pages": [
     18,
     22
+   ],
+   "subsets": [
+    {
+     "key": "llm02_model",
+     "label": "The model (weights, inference, traffic)",
+     "by": "Where the data leaks from",
+     "scenarios": [
+      "S1",
+      "S2",
+      "S7",
+      "S8"
+     ]
+    },
+    {
+     "key": "llm02_context",
+     "label": "Prompt and context",
+     "by": "Where the data leaks from",
+     "scenarios": [
+      "S4",
+      "S9",
+      "S10"
+     ]
+    },
+    {
+     "key": "llm02_stores",
+     "label": "Data stores (RAG, vectors)",
+     "by": "Where the data leaks from",
+     "scenarios": [
+      "S5",
+      "S6"
+     ]
+    },
+    {
+     "key": "llm02_logs",
+     "label": "Logs and telemetry",
+     "by": "Where the data leaks from",
+     "scenarios": [
+      "S3"
+     ]
+    }
    ]
   },
   {
@@ -1965,7 +2037,8 @@
    "pages": [
     23,
     26
-   ]
+   ],
+   "subsets": []
   },
   {
    "risk": "LLM04",
@@ -2447,6 +2520,30 @@
    "pages": [
     27,
     32
+   ],
+   "subsets": [
+    {
+     "key": "llm04_actions",
+     "label": "Unauthorized action",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S1",
+      "S5",
+      "S6"
+     ]
+    },
+    {
+     "key": "llm04_poisons",
+     "label": "Wrong or poisoned",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S2",
+      "S3",
+      "S4",
+      "S7",
+      "S8"
+     ]
+    }
    ]
   },
   {
@@ -3046,6 +3143,31 @@
    "pages": [
     33,
     37
+   ],
+   "subsets": [
+    {
+     "key": "llm05_poisons",
+     "label": "Wrong or poisoned",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8"
+     ]
+    },
+    {
+     "key": "llm05_actions",
+     "label": "Unauthorized action",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S7",
+      "S9"
+     ]
+    }
    ]
   },
   {
@@ -3568,6 +3690,30 @@
    "pages": [
     38,
     42
+   ],
+   "subsets": [
+    {
+     "key": "llm06_cost",
+     "label": "Outage or cost",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S6",
+      "S7",
+      "S8"
+     ]
+    },
+    {
+     "key": "llm06_leaks",
+     "label": "Data leaks",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S5"
+     ]
+    }
    ]
   },
   {
@@ -4022,6 +4168,29 @@
    "pages": [
     43,
     45
+   ],
+   "subsets": [
+    {
+     "key": "llm07_poisons",
+     "label": "Wrong or poisoned",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S1",
+      "S3",
+      "S4",
+      "S7"
+     ]
+    },
+    {
+     "key": "llm07_actions",
+     "label": "Unauthorized action",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S2",
+      "S5",
+      "S6"
+     ]
+    }
    ]
   },
   {
@@ -4257,7 +4426,8 @@
    "pages": [
     46,
     49
-   ]
+   ],
+   "subsets": []
   },
   {
    "risk": "LLM09",
@@ -4558,6 +4728,25 @@
    "pages": [
     50,
     54
+   ],
+   "subsets": [
+    {
+     "key": "llm09_poisons",
+     "label": "Wrong or poisoned",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S1"
+     ]
+    },
+    {
+     "key": "llm09_leaks",
+     "label": "Data leaks",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S2",
+      "S3"
+     ]
+    }
    ]
   },
   {
@@ -4993,6 +5182,28 @@
    "pages": [
     55,
     57
+   ],
+   "subsets": [
+    {
+     "key": "llm10_actions",
+     "label": "Unauthorized action",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S1",
+      "S3",
+      "S4",
+      "S5",
+      "S6"
+     ]
+    },
+    {
+     "key": "llm10_leaks",
+     "label": "Data leaks",
+     "by": "Kind of harm",
+     "scenarios": [
+      "S2"
+     ]
+    }
    ]
   }
  ],
