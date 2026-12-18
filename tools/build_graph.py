@@ -106,6 +106,7 @@ def main():
         "rings": figs["rings"],
         "systems": comps["systems"],
         "zones": comps["zones"],
+        "model_checks": load("data/model-checks.json"),
         "elements": comps["elements"],
         "relations": comps["relations"],
         "risks": risks,

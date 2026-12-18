@@ -124,3 +124,11 @@ table.spread tr.zone th { padding: .8rem .5rem .25rem; font-size: .72rem; font-w
   .chips.col { flex-direction: row; align-items: stretch; }
   .ring-impact { margin: .75rem 3rem; }
 }
+
+.modelcheck { margin-top: 1.5rem; border-top: 2px solid var(--line); padding-top: 1rem; }
+.modelcheck h3 { font-size: 1.05rem; }
+table.mc td:not(:first-child), table.mc th:not(:first-child) { white-space: nowrap; text-align: center; }
+.mc-holds { font-weight: 700; color: var(--r-entry); }
+.mc-breaks { font-weight: 700; color: var(--r-impact); }
+.modelcheck details summary { cursor: pointer; font-weight: 600; }
+.mc-chart { display: block; max-width: 100%; height: auto; margin-top: .5rem; background: #fff; border-radius: 6px; }
