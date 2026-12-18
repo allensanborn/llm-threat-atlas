@@ -38,15 +38,20 @@ for (const v of Object.values(views)) {
   const rowWidth = r => r.reduce((s, gr) => s + gr.width, 0) + GAP_X * (r.length - 1)
   const maxW = Math.max(...rows.map(rowWidth))
   const delta = {} // group id -> [dx, dy]
+  const rowOf = {} // group id -> row index
+  const rowBox = [] // row index -> { top, bottom }
   let y = 0
-  for (const r of rows) {
+  rows.forEach((r, i) => {
     let x = (maxW - rowWidth(r)) / 2
     for (const gr of r) {
       delta[gr.id] = [Math.round(x - gr.x), Math.round(y - gr.y)]
+      rowOf[gr.id] = i
       x += gr.width + GAP_X
     }
-    y += Math.max(...r.map(gr => gr.height)) + GAP_Y
-  }
+    const h = Math.max(...r.map(gr => gr.height))
+    rowBox.push({ top: y, bottom: y + h })
+    y += h + GAP_Y
+  })
 
   // move every node with its top-level frame
   const top = id => (byId[id].parent ? top(byId[id].parent) : id)
@@ -57,8 +62,26 @@ for (const v of Object.values(views)) {
     shift(n.labelBBox, d)
   }
 
-  // arrows: inside one zone keep their shape; across zones redraw between the moved boxes
+  // arrows: inside one zone keep their shape; across zones redraw between the moved boxes.
+  // Adjacent rows (or neighbouring zones in a row) get one curve, which only crosses the gap between them.
+  // Anything further travels through the gaps: into the gap next to the source row, along a side
+  // channel outside the grid, back in through the gap next to the target row. Each routed arrow takes
+  // its own lane, and its label sits on the side channel, clear of the boxes.
+  const cx = n => n.x + n.width / 2
+  const cy = n => n.y + n.height / 2
+  const gutterBelow = i => rowBox[i].bottom + GAP_Y / 2
+  const gutterAbove = i => rowBox[i].top - GAP_Y / 2
+  const between = (zs, zt) => { // zones strictly between two zones of the same row
+    const [a, b] = [byId[zs], byId[zt]].sort((p, q) => p.x - q.x)
+    return groups.some(gr => rowOf[gr.id] === rowOf[zs] && gr.x > a.x && gr.x < b.x)
+  }
+  const bezier = (...pts) => [pts[0], ...pts.slice(1).flatMap((p, i) => { // straight runs as a cubic chain
+    const a = pts[i]
+    return [[a[0] + (p[0] - a[0]) / 3, a[1] + (p[1] - a[1]) / 3], [a[0] + 2 * (p[0] - a[0]) / 3, a[1] + 2 * (p[1] - a[1]) / 3], p]
+  })]
+  const placeLabel = (e, [x, y]) => e.labelBBox && Object.assign(e.labelBBox, { x: Math.round(x - e.labelBBox.width / 2), y: Math.round(y - e.labelBBox.height / 2) })
   const pairCount = {}
+  const lanes = { left: 0, right: 0, gutter: {} }
   for (const e of v.edges) {
     const zs = top(e.source)
     const zt = top(e.target)
@@ -73,26 +96,46 @@ for (const v of Object.values(views)) {
     const off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 36 // spread parallel arrows
     const s = byId[e.source]
     const t = byId[e.target]
-    const cx = n => n.x + n.width / 2
-    const cy = n => n.y + n.height / 2
-    let p0, p3, c1, c2
-    if (t.y >= s.y + s.height) { // target below
-      p0 = [cx(s) + off, s.y + s.height]; p3 = [cx(t) + off, t.y]
-      const d = (p3[1] - p0[1]) / 2; c1 = [p0[0], p0[1] + d]; c2 = [p3[0], p3[1] - d]
-    } else if (t.y + t.height <= s.y) { // target above
-      p0 = [cx(s) + off, s.y]; p3 = [cx(t) + off, t.y + t.height]
-      const d = (p0[1] - p3[1]) / 2; c1 = [p0[0], p0[1] - d]; c2 = [p3[0], p3[1] + d]
-    } else { // side by side
-      const right = t.x > s.x
-      p0 = [right ? s.x + s.width : s.x, cy(s) + off]; p3 = [right ? t.x : t.x + t.width, cy(t) + off]
-      const d = (p3[0] - p0[0]) / 2; c1 = [p0[0] + d, p0[1]]; c2 = [p3[0] - d, p3[1]]
+    const rs = rowOf[zs]
+    const rt = rowOf[zt]
+    const gutterLane = y0 => { const n = (lanes.gutter[y0] = (lanes.gutter[y0] ?? 0) + 1) - 1; return y0 + ((n % 2 ? 1 : -1) * Math.ceil(n / 2) * 10) }
+    let pts
+    let label
+    if (Math.abs(rt - rs) === 1 || (rs === rt && !between(zs, zt))) { // neighbours: one curve
+      let p0, p3, c1, c2
+      if (rt > rs) {
+        p0 = [cx(s) + off, s.y + s.height]; p3 = [cx(t) + off, t.y]
+        const d = (p3[1] - p0[1]) / 2; c1 = [p0[0], p0[1] + d]; c2 = [p3[0], p3[1] - d]
+      } else if (rt < rs) {
+        p0 = [cx(s) + off, s.y]; p3 = [cx(t) + off, t.y + t.height]
+        const d = (p0[1] - p3[1]) / 2; c1 = [p0[0], p0[1] - d]; c2 = [p3[0], p3[1] + d]
+      } else {
+        const right = t.x > s.x
+        p0 = [right ? s.x + s.width : s.x, cy(s) + off]; p3 = [right ? t.x : t.x + t.width, cy(t) + off]
+        const d = (p3[0] - p0[0]) / 2; c1 = [p0[0] + d, p0[1]]; c2 = [p3[0] - d, p3[1]]
+      }
+      pts = [p0, c1, c2, p3]
+      label = [(p0[0] + 3 * c1[0] + 3 * c2[0] + p3[0]) / 8, (p0[1] + 3 * c1[1] + 3 * c2[1] + p3[1]) / 8]
+    } else if (rs === rt) { // same row, zones in between: dip through the gap below the row
+      const gy = gutterLane(gutterBelow(rs))
+      const a = [cx(s) + off, s.y + s.height]
+      const b = [cx(t) + off, t.y + t.height]
+      pts = bezier(a, [a[0], gy], [b[0], gy], b)
+      label = [(a[0] + b[0]) / 2, gy]
+    } else { // several rows apart: gap, side channel, gap
+      const down = rt > rs
+      const side = (cx(s) + cx(t)) / 2 < maxW / 2 ? 'left' : 'right'
+      const lane = lanes[side]++
+      const xc = side === 'left' ? -60 - lane * 26 : maxW + 60 + lane * 26
+      const y1 = gutterLane(down ? gutterBelow(rs) : gutterAbove(rs))
+      const y2 = gutterLane(down ? gutterAbove(rt) : gutterBelow(rt))
+      const a = [cx(s) + off, down ? s.y + s.height : s.y]
+      const b = [cx(t) + off, down ? t.y : t.y + t.height]
+      pts = bezier(a, [a[0], y1], [xc, y1], [xc, y2], [b[0], y2], b)
+      label = [xc, y1 + (y2 - y1) * (0.25 + 0.25 * (lane % 3))] // stagger so neighbouring lanes' labels don't stack
     }
-    e.points = [p0, c1, c2, p3].map(p => p.map(Math.round))
-    if (e.labelBBox) { // label at the curve's midpoint
-      const mx = (p0[0] + 3 * c1[0] + 3 * c2[0] + p3[0]) / 8
-      const my = (p0[1] + 3 * c1[1] + 3 * c2[1] + p3[1]) / 8
-      Object.assign(e.labelBBox, { x: Math.round(mx - e.labelBBox.width / 2), y: Math.round(my - e.labelBBox.height / 2) })
-    }
+    e.points = pts.map(p => p.map(Math.round))
+    placeLabel(e, label)
   }
 
   // bounds around everything that moved
