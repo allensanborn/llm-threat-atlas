@@ -41,6 +41,10 @@ await page.locator('.c4mount .react-flow__node-element').first().click()
 await page.waitForTimeout(500)
 const focus = (await page.locator('#focus h3').textContent().catch(() => '')) ?? ''
 if (!focus.trim()) fails.push('node click: focus card stayed empty')
+await page.locator('.c4mount .react-flow__edge').first().click({ force: true })
+await page.waitForTimeout(500)
+const edgeCard = (await page.locator('#focus').innerText().catch(() => '')) ?? ''
+if (!/→/.test(edgeCard) || !/S\d+/.test(edgeCard)) fails.push(`edge click: card did not list a step (${edgeCard.slice(0, 60)})`)
 if (SHOTS) await page.screenshot({ path: `${SHOTS}/llm01-focus.png` })
 await page.fill('#lookup-q', 'AML.TA0004')
 const hits = await page.locator('#lookup-out .hit').count()

@@ -6,8 +6,9 @@
     "gen": "node tools/gen-c4.mjs",
     "check": "python3 -I tools/build_graph.py && node tools/gen-c4.mjs && likec4 validate model",
     "artifact": "node tools/build-artifact.mjs",
-    "build": "python3 -I tools/build_graph.py && node tools/gen-c4.mjs && likec4 build model -o dist/c4 --base ${BASE:-/}c4/ --use-hash-history -t 'LLM Threat Atlas' && npm run island && node tools/copy-site.mjs",
-    "island": "likec4 gen react model -o island/likec4.generated.jsx && vite build --config island/vite.config.mjs"
+    "build": "python3 -I tools/build_graph.py && node tools/gen-c4.mjs && npm run layout && likec4 build model -o dist/c4 --base ${BASE:-/}c4/ --use-hash-history -t 'LLM Threat Atlas' && npm run island && node tools/copy-site.mjs",
+    "island": "likec4 gen react model -o island/likec4.generated.jsx && vite build --config island/vite.config.mjs",
+    "layout": "rm -rf model/.likec4 && likec4 export json model -o model/.auto-layout.json && node tools/pin-layout.mjs model/.auto-layout.json model/.likec4"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "6.3.1",

@@ -137,7 +137,7 @@ function mountDiagrams(r) {
     mounted.push(window.LikeC4Island.mountView(el, el.dataset.view, {
       colorScheme: dark ? 'dark' : 'light',
       onElement: id => showElement(r, id, el.dataset.kind),
-      onEdge: label => showEdge(r, label),
+      onEdge: edge => showEdge(r, edge),
     }))
   }
 }
@@ -160,14 +160,21 @@ function showElement(r, id, kind) {
       h('ul', {}, mits.map(m => h('li', {}, m.title, ' ', h('span', { class: `basis ${m.effect_basis}` }, m.effect), ' ', page(m.page))))) : h('p', { class: 'hint' }, 'No mitigation for this risk is enforced here.'),
     others.length ? h('p', { class: 'where' }, 'Also on attack paths for: ', others.map(o => h('button', { class: 'xref', onclick: () => select(o) }, o))) : null].filter(Boolean))
 }
-function showEdge(r, label) {
+// An attack arrow's label is only its scenario numbers; list what each scenario does on that step.
+function showEdge(r, { label, source, target }) {
   const box = document.getElementById('focus')
   if (!box) return
-  const [ids, action] = label.includes(': ') ? [label.slice(0, label.indexOf(': ')), label.slice(label.indexOf(': ') + 2)] : ['', label]
-  const ns = ids.split(',').map(s => s.trim()).filter(s => /^S\d+$/.test(s))
+  const ns = label.split(',').map(s => s.trim()).filter(s => /^S\d+$/.test(s))
+  const steps = ns.map(n => {
+    const s = r.scenarios.find(x => x.id.endsWith(`-${n}`))
+    const st = s?.path.find(p => p.from === source && p.to === target)
+    return [n, s, st]
+  })
   box.replaceChildren(...[ // replaceChildren would render null as text
-    h('h3', {}, 'Attack step: ', action || '(architecture link)'),
-    ns.length ? h('ul', {}, ns.map(n => { const s = r.scenarios.find(x => x.id.endsWith(`-${n}`)); return h('li', {}, walk(r, n), ' ', s?.title ?? '') })) : h('p', { class: 'hint' }, 'Not an attack step.')].filter(Boolean))
+    h('h3', {}, el[source] && el[target] ? `${elName(source)} → ${elName(target)}` : 'Arrow'),
+    ns.length
+      ? h('ul', {}, steps.map(([n, s, st]) => h('li', {}, walk(r, n), ' ', st ? st.action : '', s ? h('span', { class: 'where' }, ` (${s.title})`) : null)))
+      : h('p', { class: 'hint' }, 'Not an attack step.')].filter(Boolean))
 }
 
 const render = {

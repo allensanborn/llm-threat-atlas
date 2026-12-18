@@ -1,5 +1,5 @@
 // React island: renders one LikeC4 view in a plain DOM node and reports clicks back to site/app.js.
-// mountView(el, viewId, { onElement(id), onEdge(label), colorScheme }) -> { show(viewId), unmount() }
+// mountView(el, viewId, { onElement(id), onEdge({ label, source, target }), colorScheme }) -> { show(viewId), unmount() }
 import { createRoot } from 'react-dom/client'
 import { ReactLikeC4 } from './likec4.generated.jsx'
 
@@ -14,7 +14,7 @@ export function mountView(el, viewId, handlers = {}) {
       colorScheme={handlers.colorScheme}
       style={{ width: '100%', height: '100%' }}
       onNodeClick={node => node.modelRef && handlers.onElement?.(elementId(node.modelRef))}
-      onEdgeClick={edge => handlers.onEdge?.(edge.label ?? '')}
+      onEdgeClick={edge => handlers.onEdge?.({ label: edge.label ?? '', source: elementId(edge.source), target: elementId(edge.target) })}
     />,
   )
   render(viewId)

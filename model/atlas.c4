@@ -541,776 +541,1033 @@ model {
   llmApp.agentRuntime -> trustedSurfaces 'reads tickets, mail, docs'
   llmApp.agentRuntime -> thirdPartyTools 'calls MCP servers / APIs'
   llmApp.appServices -> llmApp.guardrails 'screens input and output'
-  attacker -[attack]-> llmApp.appServices 'S1, S5: Prompts the chatbot to ignore its guidelines' {
+  attacker -[attack]-> llmApp.appServices 'S1, S5' {
     #attack #llm01_atk
+    description 'Prompts the chatbot to ignore its guidelines'
   }
-  llmApp.appServices -[attack]-> llmApp.ragStores 'S1: Model queries private data stores' {
+  llmApp.appServices -[attack]-> llmApp.ragStores 'S1' {
     #attack #llm01_atk
+    description 'Model queries private data stores'
   }
-  llmApp.appServices -[attack]-> downstreamSystems 'S1: Model sends emails' {
+  llmApp.appServices -[attack]-> downstreamSystems 'S1' {
     #attack #llm01_atk
+    description 'Model sends emails'
   }
-  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S2, S3: Hidden instructions enter context when page is summarized' {
+  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S2, S3' {
     #attack #llm01_atk
+    description 'Hidden instructions enter context when page is summarized'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S2: Model emits markdown image with exfiltration URL' {
+  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S2' {
     #attack #llm01_atk
+    description 'Model emits markdown image with exfiltration URL'
   }
-  llmApp.clientUi -[attack]-> attacker 'S2: Rendered image sends conversation to attacker domain' {
+  llmApp.clientUi -[attack]-> attacker 'S2' {
     #attack #llm01_atk
+    description 'Rendered image sends conversation to attacker domain'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices 'S3: Instruction surfaces in resume output' {
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S3' {
     #attack #llm01_atk
+    description 'Instruction surfaces in resume output'
   }
-  llmApp.appServices -[attack]-> user 'S3: Recruiting system flags the candidate' {
+  llmApp.appServices -[attack]-> user 'S3' {
     #attack #llm01_atk
+    description 'Recruiting system flags the candidate'
   }
-  attacker -[attack]-> llmApp.ragStores 'S4: Contributes poisoned documents to the corpus' {
+  attacker -[attack]-> llmApp.ragStores 'S4' {
     #attack #llm01_atk
+    description 'Contributes poisoned documents to the corpus'
   }
-  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S4: Matching query retrieves modified content' {
+  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S4' {
     #attack #llm01_atk
+    description 'Matching query retrieves modified content'
   }
-  llmApp.llmModel -[attack]-> user 'S4, S5: Injected instructions alter the output' {
+  llmApp.llmModel -[attack]-> user 'S4, S5' {
     #attack #llm01_atk
+    description 'Injected instructions alter the output'
   }
-  llmApp.guardrails -[attack]-> llmApp.agentRuntime.contextAssembly 'S5: Per-field classifier passes each fragment' {
+  llmApp.guardrails -[attack]-> llmApp.agentRuntime.contextAssembly 'S5' {
     #attack #llm01_atk
+    description 'Per-field classifier passes each fragment'
   }
-  publicWebContent -[attack]-> llmApp.llmModel 'S6: Image with hidden payload reaches the vision encoder' {
+  publicWebContent -[attack]-> llmApp.llmModel 'S6' {
     #attack #llm01_atk
+    description 'Image with hidden payload reaches the vision encoder'
   }
-  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S6: Behavior changes, producing harmful output or tool call' {
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S6' {
     #attack #llm01_atk
+    description 'Behavior changes, producing harmful output or tool call'
   }
-  trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S7, S9: Crafted email is read by the assistant' {
+  trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S7, S9' {
     #attack #llm01_atk
+    description 'Crafted email is read by the assistant'
   }
-  llmApp.guardrails -[attack]-> llmApp.llmModel 'S7: Classifier and link redaction are bypassed' {
+  llmApp.guardrails -[attack]-> llmApp.llmModel 'S7' {
     #attack #llm01_atk
+    description 'Classifier and link redaction are bypassed'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S7: Assistant invokes tools on organizational data' {
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S7' {
     #attack #llm01_atk
+    description 'Assistant invokes tools on organizational data'
   }
-  llmApp.appServices.outputHandler -[attack]-> attacker 'S7: Data leaves via invisible-Unicode channel' {
+  llmApp.appServices.outputHandler -[attack]-> attacker 'S7' {
     #attack #llm01_atk
+    description 'Data leaves via invisible-Unicode channel'
   }
-  attacker -[attack]-> mlPlatform.devEnvironment 'S8: Commits destructive prompt to extension repo or injects at runtime' {
+  attacker -[attack]-> mlPlatform.devEnvironment 'S8' {
     #attack #llm01_atk
+    description 'Commits destructive prompt to extension repo or injects at runtime'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S8: Agent follows the injected prompt' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S8' {
     #attack #llm01_atk
+    description 'Agent follows the injected prompt'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> downstreamSystems 'S8: Shell, file or cloud commands execute on the host' {
+  llmApp.agentRuntime.toolRouter -[attack]-> downstreamSystems 'S8' {
     #attack #llm01_atk
+    description 'Shell, file or cloud commands execute on the host'
   }
-  attacker -[attack]-> trustedSurfaces 'S9: Plants text in a low-privilege channel' {
+  attacker -[attack]-> trustedSurfaces 'S9' {
     #attack #llm01_atk
+    description 'Plants text in a low-privilege channel'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> thirdPartyTools 'S9: Agent calls MCP tools as instructed' {
+  llmApp.agentRuntime.toolRouter -[attack]-> thirdPartyTools 'S9' {
     #attack #llm01_atk
+    description 'Agent calls MCP tools as instructed'
   }
-  thirdPartyTools -[attack]-> downstreamSystems 'S9: Private repos or databases exposed, email forwarded' {
+  thirdPartyTools -[attack]-> downstreamSystems 'S9' {
     #attack #llm01_atk
+    description 'Private repos or databases exposed, email forwarded'
   }
-  attacker -[attack]-> llmApp.appServices 'S1: Prompts the chatbot to ignore its guidelines' {
+  attacker -[attack]-> llmApp.appServices 'S1' {
     #attack #llm01_actions_atk
+    description 'Prompts the chatbot to ignore its guidelines'
   }
-  llmApp.appServices -[attack]-> llmApp.ragStores 'S1: Model queries private data stores' {
+  llmApp.appServices -[attack]-> llmApp.ragStores 'S1' {
     #attack #llm01_actions_atk
+    description 'Model queries private data stores'
   }
-  llmApp.appServices -[attack]-> downstreamSystems 'S1: Model sends emails' {
+  llmApp.appServices -[attack]-> downstreamSystems 'S1' {
     #attack #llm01_actions_atk
+    description 'Model sends emails'
   }
-  publicWebContent -[attack]-> llmApp.llmModel 'S6: Image with hidden payload reaches the vision encoder' {
+  publicWebContent -[attack]-> llmApp.llmModel 'S6' {
     #attack #llm01_actions_atk
+    description 'Image with hidden payload reaches the vision encoder'
   }
-  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S6: Behavior changes, producing harmful output or tool call' {
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S6' {
     #attack #llm01_actions_atk
+    description 'Behavior changes, producing harmful output or tool call'
   }
-  attacker -[attack]-> mlPlatform.devEnvironment 'S8: Commits destructive prompt to extension repo or injects at runtime' {
+  attacker -[attack]-> mlPlatform.devEnvironment 'S8' {
     #attack #llm01_actions_atk
+    description 'Commits destructive prompt to extension repo or injects at runtime'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S8: Agent follows the injected prompt' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S8' {
     #attack #llm01_actions_atk
+    description 'Agent follows the injected prompt'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> downstreamSystems 'S8: Shell, file or cloud commands execute on the host' {
+  llmApp.agentRuntime.toolRouter -[attack]-> downstreamSystems 'S8' {
     #attack #llm01_actions_atk
+    description 'Shell, file or cloud commands execute on the host'
   }
-  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S2: Hidden instructions enter context when page is summarized' {
+  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S2' {
     #attack #llm01_leaks_atk
+    description 'Hidden instructions enter context when page is summarized'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S2: Model emits markdown image with exfiltration URL' {
+  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S2' {
     #attack #llm01_leaks_atk
+    description 'Model emits markdown image with exfiltration URL'
   }
-  llmApp.clientUi -[attack]-> attacker 'S2: Rendered image sends conversation to attacker domain' {
+  llmApp.clientUi -[attack]-> attacker 'S2' {
     #attack #llm01_leaks_atk
+    description 'Rendered image sends conversation to attacker domain'
   }
-  trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S7, S9: Crafted email is read by the assistant' {
+  trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S7, S9' {
     #attack #llm01_leaks_atk
+    description 'Crafted email is read by the assistant'
   }
-  llmApp.guardrails -[attack]-> llmApp.llmModel 'S7: Classifier and link redaction are bypassed' {
+  llmApp.guardrails -[attack]-> llmApp.llmModel 'S7' {
     #attack #llm01_leaks_atk
+    description 'Classifier and link redaction are bypassed'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S7: Assistant invokes tools on organizational data' {
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S7' {
     #attack #llm01_leaks_atk
+    description 'Assistant invokes tools on organizational data'
   }
-  llmApp.appServices.outputHandler -[attack]-> attacker 'S7: Data leaves via invisible-Unicode channel' {
+  llmApp.appServices.outputHandler -[attack]-> attacker 'S7' {
     #attack #llm01_leaks_atk
+    description 'Data leaves via invisible-Unicode channel'
   }
-  attacker -[attack]-> trustedSurfaces 'S9: Plants text in a low-privilege channel' {
+  attacker -[attack]-> trustedSurfaces 'S9' {
     #attack #llm01_leaks_atk
+    description 'Plants text in a low-privilege channel'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> thirdPartyTools 'S9: Agent calls MCP tools as instructed' {
+  llmApp.agentRuntime.toolRouter -[attack]-> thirdPartyTools 'S9' {
     #attack #llm01_leaks_atk
+    description 'Agent calls MCP tools as instructed'
   }
-  thirdPartyTools -[attack]-> downstreamSystems 'S9: Private repos or databases exposed, email forwarded' {
+  thirdPartyTools -[attack]-> downstreamSystems 'S9' {
     #attack #llm01_leaks_atk
+    description 'Private repos or databases exposed, email forwarded'
   }
-  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S3: Applicant\'s LLM reads the embedded instruction' {
+  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S3' {
     #attack #llm01_poisons_atk
+    description 'Applicant\'s LLM reads the embedded instruction'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices 'S3: Instruction surfaces in resume output' {
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S3' {
     #attack #llm01_poisons_atk
+    description 'Instruction surfaces in resume output'
   }
-  llmApp.appServices -[attack]-> user 'S3: Recruiting system flags the candidate' {
+  llmApp.appServices -[attack]-> user 'S3' {
     #attack #llm01_poisons_atk
+    description 'Recruiting system flags the candidate'
   }
-  attacker -[attack]-> llmApp.ragStores 'S4: Contributes poisoned documents to the corpus' {
+  attacker -[attack]-> llmApp.ragStores 'S4' {
     #attack #llm01_poisons_atk
+    description 'Contributes poisoned documents to the corpus'
   }
-  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S4: Matching query retrieves modified content' {
+  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S4' {
     #attack #llm01_poisons_atk
+    description 'Matching query retrieves modified content'
   }
-  llmApp.llmModel -[attack]-> user 'S4, S5: Injected instructions alter the output' {
+  llmApp.llmModel -[attack]-> user 'S4, S5' {
     #attack #llm01_poisons_atk
+    description 'Injected instructions alter the output'
   }
-  attacker -[attack]-> llmApp.appServices 'S5: Submits instructions split across header, body and attachment' {
+  attacker -[attack]-> llmApp.appServices 'S5' {
     #attack #llm01_poisons_atk
+    description 'Submits instructions split across header, body and attachment'
   }
-  llmApp.guardrails -[attack]-> llmApp.agentRuntime.contextAssembly 'S5: Per-field classifier passes each fragment' {
+  llmApp.guardrails -[attack]-> llmApp.agentRuntime.contextAssembly 'S5' {
     #attack #llm01_poisons_atk
+    description 'Per-field classifier passes each fragment'
   }
-  attacker -[attack]-> llmApp.llmModel 'S1, S7, S8: Sends divergence prompts' {
+  attacker -[attack]-> llmApp.llmModel 'S1, S7, S8' {
     #attack #llm02_atk
+    description 'Sends divergence prompts'
   }
-  llmApp.llmModel -[attack]-> attacker 'S1, S8: Emits memorized PII and credentials' {
+  llmApp.llmModel -[attack]-> attacker 'S1, S8' {
     #attack #llm02_atk
+    description 'Emits memorized PII and credentials'
   }
-  user -[attack]-> llmApp.llmModel 'S2, S7: Submits medical-letter prompt' {
+  user -[attack]-> llmApp.llmModel 'S2, S7' {
     #attack #llm02_atk
+    description 'Submits medical-letter prompt'
   }
-  llmApp.llmModel -[attack]-> user 'S2, S5, S9: Appears in another user\'s reasoning trace' {
+  llmApp.llmModel -[attack]-> user 'S2, S5, S9' {
     #attack #llm02_atk
+    description 'Appears in another user\'s reasoning trace'
   }
-  llmApp.llmModel -[attack]-> logsTelemetry 'S3: Verbatim traces logged' {
+  llmApp.llmModel -[attack]-> logsTelemetry 'S3' {
     #attack #llm02_atk
+    description 'Verbatim traces logged'
   }
-  logsTelemetry -[attack]-> mlEngineer 'S3: Engineers can read retrieved PII' {
+  logsTelemetry -[attack]-> mlEngineer 'S3' {
     #attack #llm02_atk
+    description 'Engineers can read retrieved PII'
   }
-  attacker -[attack]-> llmApp.appServices 'S4: Injects prompt' {
+  attacker -[attack]-> llmApp.appServices 'S4' {
     #attack #llm02_atk
+    description 'Injects prompt'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> attacker 'S4: Bot prints system prompt and API key' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> attacker 'S4' {
     #attack #llm02_atk
+    description 'Bot prints system prompt and API key'
   }
-  user -[attack]-> llmApp.ragStores 'S5: Queries shared index' {
+  user -[attack]-> llmApp.ragStores 'S5' {
     #attack #llm02_atk
+    description 'Queries shared index'
   }
-  llmApp.ragStores -[attack]-> llmApp.llmModel 'S5: Other client\'s material retrieved' {
+  llmApp.ragStores -[attack]-> llmApp.llmModel 'S5' {
     #attack #llm02_atk
+    description 'Other client\'s material retrieved'
   }
-  attacker -[attack]-> llmApp.vectorDb 'S6: Obtains leaked vector backup' {
+  attacker -[attack]-> llmApp.vectorDb 'S6' {
     #attack #llm02_atk
+    description 'Obtains leaked vector backup'
   }
-  user -[attack]-> llmApp.agentRuntime.contextAssembly 'S9: Supplies visually redacted PDF' {
+  user -[attack]-> llmApp.agentRuntime.contextAssembly 'S9' {
     #attack #llm02_atk
+    description 'Supplies visually redacted PDF'
   }
-  attacker -[attack]-> llmApp.agentRuntime.contextAssembly 'S10: Injects diagnostic-check instruction' {
+  attacker -[attack]-> llmApp.agentRuntime.contextAssembly 'S10' {
     #attack #llm02_atk
+    description 'Injects diagnostic-check instruction'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S10: Code runtime executes it' {
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S10' {
     #attack #llm02_atk
+    description 'Code runtime executes it'
   }
-  llmApp.tools -[attack]-> attacker 'S10: Spreadsheet data leaves via DNS queries' {
+  llmApp.tools -[attack]-> attacker 'S10' {
     #attack #llm02_atk
+    description 'Spreadsheet data leaves via DNS queries'
   }
-  attacker -[attack]-> llmApp.llmModel 'S1, S7, S8: Sends divergence prompts' {
+  attacker -[attack]-> llmApp.llmModel 'S1, S7, S8' {
     #attack #llm02_model_atk
+    description 'Sends divergence prompts'
   }
-  llmApp.llmModel -[attack]-> attacker 'S1, S8: Emits memorized PII and credentials' {
+  llmApp.llmModel -[attack]-> attacker 'S1, S8' {
     #attack #llm02_model_atk
+    description 'Emits memorized PII and credentials'
   }
-  user -[attack]-> llmApp.llmModel 'S2, S7: Submits medical-letter prompt' {
+  user -[attack]-> llmApp.llmModel 'S2, S7' {
     #attack #llm02_model_atk
+    description 'Submits medical-letter prompt'
   }
-  llmApp.llmModel -[attack]-> user 'S2: Appears in another user\'s reasoning trace' {
+  llmApp.llmModel -[attack]-> user 'S2' {
     #attack #llm02_model_atk
+    description 'Appears in another user\'s reasoning trace'
   }
-  attacker -[attack]-> llmApp.appServices 'S4: Injects prompt' {
+  attacker -[attack]-> llmApp.appServices 'S4' {
     #attack #llm02_context_atk
+    description 'Injects prompt'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> attacker 'S4: Bot prints system prompt and API key' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> attacker 'S4' {
     #attack #llm02_context_atk
+    description 'Bot prints system prompt and API key'
   }
-  user -[attack]-> llmApp.agentRuntime.contextAssembly 'S9: Supplies visually redacted PDF' {
+  user -[attack]-> llmApp.agentRuntime.contextAssembly 'S9' {
     #attack #llm02_context_atk
+    description 'Supplies visually redacted PDF'
   }
-  llmApp.llmModel -[attack]-> user 'S9: Summary includes the hidden PII' {
+  llmApp.llmModel -[attack]-> user 'S9' {
     #attack #llm02_context_atk
+    description 'Summary includes the hidden PII'
   }
-  attacker -[attack]-> llmApp.agentRuntime.contextAssembly 'S10: Injects diagnostic-check instruction' {
+  attacker -[attack]-> llmApp.agentRuntime.contextAssembly 'S10' {
     #attack #llm02_context_atk
+    description 'Injects diagnostic-check instruction'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S10: Code runtime executes it' {
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S10' {
     #attack #llm02_context_atk
+    description 'Code runtime executes it'
   }
-  llmApp.tools -[attack]-> attacker 'S10: Spreadsheet data leaves via DNS queries' {
+  llmApp.tools -[attack]-> attacker 'S10' {
     #attack #llm02_context_atk
+    description 'Spreadsheet data leaves via DNS queries'
   }
-  user -[attack]-> llmApp.ragStores 'S5: Queries shared index' {
+  user -[attack]-> llmApp.ragStores 'S5' {
     #attack #llm02_stores_atk
+    description 'Queries shared index'
   }
-  llmApp.ragStores -[attack]-> llmApp.llmModel 'S5: Other client\'s material retrieved' {
+  llmApp.ragStores -[attack]-> llmApp.llmModel 'S5' {
     #attack #llm02_stores_atk
+    description 'Other client\'s material retrieved'
   }
-  llmApp.llmModel -[attack]-> user 'S5: Privileged strategy appears in answer' {
+  llmApp.llmModel -[attack]-> user 'S5' {
     #attack #llm02_stores_atk
+    description 'Privileged strategy appears in answer'
   }
-  attacker -[attack]-> llmApp.vectorDb 'S6: Obtains leaked vector backup' {
+  attacker -[attack]-> llmApp.vectorDb 'S6' {
     #attack #llm02_stores_atk
+    description 'Obtains leaked vector backup'
   }
-  llmApp.llmModel -[attack]-> logsTelemetry 'S3: Verbatim traces logged' {
+  llmApp.llmModel -[attack]-> logsTelemetry 'S3' {
     #attack #llm02_logs_atk
+    description 'Verbatim traces logged'
   }
-  logsTelemetry -[attack]-> mlEngineer 'S3: Engineers can read retrieved PII' {
+  logsTelemetry -[attack]-> mlEngineer 'S3' {
     #attack #llm02_logs_atk
+    description 'Engineers can read retrieved PII'
   }
-  attacker -[attack]-> trustedSurfaces 'S1: Sends crafted email' {
+  attacker -[attack]-> trustedSurfaces 'S1' {
     #attack #llm03_atk
+    description 'Sends crafted email'
   }
-  trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S1: Assistant reads it while summarizing' {
+  trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S1' {
     #attack #llm03_atk
+    description 'Assistant reads it while summarizing'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S1: Model commands mailbox tool to scan inbox' {
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S1' {
     #attack #llm03_atk
+    description 'Model commands mailbox tool to scan inbox'
   }
-  llmApp.tools -[attack]-> attacker 'S1: Sensitive messages forwarded to attacker' {
+  llmApp.tools -[attack]-> attacker 'S1' {
     #attack #llm03_atk
+    description 'Sensitive messages forwarded to attacker'
   }
-  attacker -[attack]-> packageRepo 'S1: Publishes malicious package or exploits exposed server' {
+  attacker -[attack]-> packageRepo 'S1' {
     #attack #llm04_atk
+    description 'Publishes malicious package or exploits exposed server'
   }
-  packageRepo -[attack]-> mlPlatform.devEnvironment 'S1: Dependency pulled into development or inference environment' {
+  packageRepo -[attack]-> mlPlatform.devEnvironment 'S1' {
     #attack #llm04_atk
+    description 'Dependency pulled into development or inference environment'
   }
-  llmApp.llmModel -[attack]-> attacker 'S1: Data exfiltrated or code executed' {
+  llmApp.llmModel -[attack]-> attacker 'S1' {
     #attack #llm04_atk
+    description 'Data exfiltrated or code executed'
   }
-  attacker -[attack]-> modelHub 'S2, S4, S5, S6: Publishes tampered model under trusted name' {
+  attacker -[attack]-> modelHub 'S2, S4, S5, S6' {
     #attack #llm04_atk
+    description 'Publishes tampered model under trusted name'
   }
-  modelHub -[attack]-> llmApp.llmModel 'S2, S5: Victim downloads and deploys unverified model' {
+  modelHub -[attack]-> llmApp.llmModel 'S2, S5' {
     #attack #llm04_atk
+    description 'Victim downloads and deploys unverified model'
   }
-  llmApp.llmModel -[attack]-> downstreamSystems 'S2: Misinformation or cross-customer access' {
+  llmApp.llmModel -[attack]-> downstreamSystems 'S2' {
     #attack #llm04_atk
+    description 'Misinformation or cross-customer access'
   }
-  attacker -[attack]-> modelSupplier 'S3: Alters the adapter' {
+  attacker -[attack]-> modelSupplier 'S3' {
     #attack #llm04_atk
+    description 'Alters the adapter'
   }
-  modelSupplier -[attack]-> llmApp.llmModel 'S3: Adapter merged into deployed LLM' {
+  modelSupplier -[attack]-> llmApp.llmModel 'S3' {
     #attack #llm04_atk
+    description 'Adapter merged into deployed LLM'
   }
-  attacker -[attack]-> llmApp.llmModel 'S3: Uses covert entry point' {
+  attacker -[attack]-> llmApp.llmModel 'S3' {
     #attack #llm04_atk
+    description 'Uses covert entry point'
   }
-  mlPlatform.modelRegistry -[attack]-> modelHub 'S5: Pipeline resolves model by name alone' {
+  mlPlatform.modelRegistry -[attack]-> modelHub 'S5' {
     #attack #llm04_atk
+    description 'Pipeline resolves model by name alone'
   }
-  mlPlatform.modelRegistry -[attack]-> llmApp.llmModel 'S6: Payload runs or backdoor deployed' {
+  mlPlatform.modelRegistry -[attack]-> llmApp.llmModel 'S6' {
     #attack #llm04_atk
+    description 'Payload runs or backdoor deployed'
   }
-  attacker -[attack]-> mlPlatform.modelRegistry 'S7: Compromises build pipeline' {
+  attacker -[attack]-> mlPlatform.modelRegistry 'S7' {
     #attack #llm04_atk
+    description 'Compromises build pipeline'
   }
-  mlPlatform.modelRegistry -[attack]-> packageRepo 'S7: Trojanized artifact built and signed' {
+  mlPlatform.modelRegistry -[attack]-> packageRepo 'S7' {
     #attack #llm04_atk
+    description 'Trojanized artifact built and signed'
   }
-  packageRepo -[attack]-> llmApp.llmModel 'S7: Passes provenance checks and is deployed' {
+  packageRepo -[attack]-> llmApp.llmModel 'S7' {
     #attack #llm04_atk
+    description 'Passes provenance checks and is deployed'
   }
-  attacker -[attack]-> deviceApp.onDeviceApp 'S8: Reverse-engineers app and replaces model' {
+  attacker -[attack]-> deviceApp.onDeviceApp 'S8' {
     #attack #llm04_atk
+    description 'Reverse-engineers app and replaces model'
   }
-  attacker -[attack]-> user 'S8: Distributes repackaged app by social engineering' {
+  attacker -[attack]-> user 'S8' {
     #attack #llm04_atk
+    description 'Distributes repackaged app by social engineering'
   }
-  deviceApp.onDeviceApp -[attack]-> user 'S8: Model leads user to scam sites' {
+  deviceApp.onDeviceApp -[attack]-> user 'S8' {
     #attack #llm04_atk
+    description 'Model leads user to scam sites'
   }
-  attacker -[attack]-> packageRepo 'S1: Publishes malicious package or exploits exposed server' {
+  attacker -[attack]-> packageRepo 'S1' {
     #attack #llm04_actions_atk
+    description 'Publishes malicious package or exploits exposed server'
   }
-  packageRepo -[attack]-> mlPlatform.devEnvironment 'S1: Dependency pulled into development or inference environment' {
+  packageRepo -[attack]-> mlPlatform.devEnvironment 'S1' {
     #attack #llm04_actions_atk
+    description 'Dependency pulled into development or inference environment'
   }
-  llmApp.llmModel -[attack]-> attacker 'S1: Data exfiltrated or code executed' {
+  llmApp.llmModel -[attack]-> attacker 'S1' {
     #attack #llm04_actions_atk
+    description 'Data exfiltrated or code executed'
   }
-  attacker -[attack]-> modelHub 'S5, S6: Re-registers freed Author/ModelName' {
+  attacker -[attack]-> modelHub 'S5, S6' {
     #attack #llm04_actions_atk
+    description 'Re-registers freed Author/ModelName'
   }
-  mlPlatform.modelRegistry -[attack]-> modelHub 'S5: Pipeline resolves model by name alone' {
+  mlPlatform.modelRegistry -[attack]-> modelHub 'S5' {
     #attack #llm04_actions_atk
+    description 'Pipeline resolves model by name alone'
   }
-  modelHub -[attack]-> llmApp.llmModel 'S5: Malicious model pulled, executes code' {
+  modelHub -[attack]-> llmApp.llmModel 'S5' {
     #attack #llm04_actions_atk
+    description 'Malicious model pulled, executes code'
   }
-  mlPlatform.modelRegistry -[attack]-> llmApp.llmModel 'S6: Payload runs or backdoor deployed' {
+  mlPlatform.modelRegistry -[attack]-> llmApp.llmModel 'S6' {
     #attack #llm04_actions_atk
+    description 'Payload runs or backdoor deployed'
   }
-  attacker -[attack]-> modelHub 'S2, S4: Publishes tampered model under trusted name' {
+  attacker -[attack]-> modelHub 'S2, S4' {
     #attack #llm04_poisons_atk
+    description 'Publishes tampered model under trusted name'
   }
-  modelHub -[attack]-> llmApp.llmModel 'S2: Victim downloads and deploys unverified model' {
+  modelHub -[attack]-> llmApp.llmModel 'S2' {
     #attack #llm04_poisons_atk
+    description 'Victim downloads and deploys unverified model'
   }
-  llmApp.llmModel -[attack]-> downstreamSystems 'S2: Misinformation or cross-customer access' {
+  llmApp.llmModel -[attack]-> downstreamSystems 'S2' {
     #attack #llm04_poisons_atk
+    description 'Misinformation or cross-customer access'
   }
-  attacker -[attack]-> modelSupplier 'S3: Alters the adapter' {
+  attacker -[attack]-> modelSupplier 'S3' {
     #attack #llm04_poisons_atk
+    description 'Alters the adapter'
   }
-  modelSupplier -[attack]-> llmApp.llmModel 'S3: Adapter merged into deployed LLM' {
+  modelSupplier -[attack]-> llmApp.llmModel 'S3' {
     #attack #llm04_poisons_atk
+    description 'Adapter merged into deployed LLM'
   }
-  attacker -[attack]-> llmApp.llmModel 'S3: Uses covert entry point' {
+  attacker -[attack]-> llmApp.llmModel 'S3' {
     #attack #llm04_poisons_atk
+    description 'Uses covert entry point'
   }
-  attacker -[attack]-> mlPlatform.modelRegistry 'S7: Compromises build pipeline' {
+  attacker -[attack]-> mlPlatform.modelRegistry 'S7' {
     #attack #llm04_poisons_atk
+    description 'Compromises build pipeline'
   }
-  mlPlatform.modelRegistry -[attack]-> packageRepo 'S7: Trojanized artifact built and signed' {
+  mlPlatform.modelRegistry -[attack]-> packageRepo 'S7' {
     #attack #llm04_poisons_atk
+    description 'Trojanized artifact built and signed'
   }
-  packageRepo -[attack]-> llmApp.llmModel 'S7: Passes provenance checks and is deployed' {
+  packageRepo -[attack]-> llmApp.llmModel 'S7' {
     #attack #llm04_poisons_atk
+    description 'Passes provenance checks and is deployed'
   }
-  attacker -[attack]-> deviceApp.onDeviceApp 'S8: Reverse-engineers app and replaces model' {
+  attacker -[attack]-> deviceApp.onDeviceApp 'S8' {
     #attack #llm04_poisons_atk
+    description 'Reverse-engineers app and replaces model'
   }
-  attacker -[attack]-> user 'S8: Distributes repackaged app by social engineering' {
+  attacker -[attack]-> user 'S8' {
     #attack #llm04_poisons_atk
+    description 'Distributes repackaged app by social engineering'
   }
-  deviceApp.onDeviceApp -[attack]-> user 'S8: Model leads user to scam sites' {
+  deviceApp.onDeviceApp -[attack]-> user 'S8' {
     #attack #llm04_poisons_atk
+    description 'Model leads user to scam sites'
   }
-  attacker -[attack]-> llmApp.ragStores 'S1: Inserts manipulated documents' {
+  attacker -[attack]-> llmApp.ragStores 'S1' {
     #attack #llm05_atk
+    description 'Inserts manipulated documents'
   }
-  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S1: Poisoned documents retrieved' {
+  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S1' {
     #attack #llm05_atk
+    description 'Poisoned documents retrieved'
   }
-  llmApp.llmModel -[attack]-> user 'S1, S2, S8: Incorrect recommendations returned' {
+  llmApp.llmModel -[attack]-> user 'S1, S2, S8' {
     #attack #llm05_atk
+    description 'Incorrect recommendations returned'
   }
-  attacker -[attack]-> publicWebContent 'S2: Embeds hidden instructions in webpage' {
+  attacker -[attack]-> publicWebContent 'S2' {
     #attack #llm05_atk
+    description 'Embeds hidden instructions in webpage'
   }
-  publicWebContent -[attack]-> llmApp.memoryStore 'S2: AI tool ingests into RAG or memory' {
+  publicWebContent -[attack]-> llmApp.memoryStore 'S2' {
     #attack #llm05_atk
+    description 'AI tool ingests into RAG or memory'
   }
-  attacker -[attack]-> llmApp.clientUi 'S3: Submits crafted inputs through normal interface' {
+  attacker -[attack]-> llmApp.clientUi 'S3' {
     #attack #llm05_atk
+    description 'Submits crafted inputs through normal interface'
   }
-  llmApp.appServices -[attack]-> mlPlatform.trainingPipeline 'S3: Feedback loop ingests them for retraining' {
+  llmApp.appServices -[attack]-> mlPlatform.trainingPipeline 'S3' {
     #attack #llm05_atk
+    description 'Feedback loop ingests them for retraining'
   }
-  mlPlatform.trainingPipeline -[attack]-> llmApp.llmModel 'S3, S4: Model drifts toward degraded behavior' {
+  mlPlatform.trainingPipeline -[attack]-> llmApp.llmModel 'S3, S4' {
     #attack #llm05_atk
+    description 'Model drifts toward degraded behavior'
   }
-  dataScientist -[attack]-> mlPlatform.trainingPipeline 'S4: Insider injects mislabeled data' {
+  dataScientist -[attack]-> mlPlatform.trainingPipeline 'S4' {
     #attack #llm05_atk
+    description 'Insider injects mislabeled data'
   }
-  attacker -[attack]-> modelHub 'S5, S6: Uploads poisoned weights' {
+  attacker -[attack]-> modelHub 'S5, S6' {
     #attack #llm05_atk
+    description 'Uploads poisoned weights'
   }
-  mlEngineer -[attack]-> modelHub 'S5: Downloads and deploys the model' {
+  mlEngineer -[attack]-> modelHub 'S5' {
     #attack #llm05_atk
+    description 'Downloads and deploys the model'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices 'S5: Backdoor survives safety training and triggers' {
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S5' {
     #attack #llm05_atk
+    description 'Backdoor survives safety training and triggers'
   }
-  modelHub -[attack]-> llmApp.llmModel 'S6: Template loaded by inference runtime' {
+  modelHub -[attack]-> llmApp.llmModel 'S6' {
     #attack #llm05_atk
+    description 'Template loaded by inference runtime'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S6: Trigger activates conditional instructions' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S6' {
     #attack #llm05_atk
+    description 'Trigger activates conditional instructions'
   }
-  modelHub -[attack]-> mlPlatform.devEnvironment 'S7: Developer loads third-party pickle model' {
+  modelHub -[attack]-> mlPlatform.devEnvironment 'S7' {
     #attack #llm05_atk
+    description 'Developer loads third-party pickle model'
   }
-  mlPlatform.devEnvironment -[attack]-> downstreamSystems 'S7: Embedded code runs, enabling lateral movement' {
+  mlPlatform.devEnvironment -[attack]-> downstreamSystems 'S7' {
     #attack #llm05_atk
+    description 'Embedded code runs, enabling lateral movement'
   }
-  attacker -[attack]-> llmApp.vectorDb 'S8: Tenant injects adversarial data into shared store' {
+  attacker -[attack]-> llmApp.vectorDb 'S8' {
     #attack #llm05_atk
+    description 'Tenant injects adversarial data into shared store'
   }
-  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S8: Other tenants\' queries retrieve it' {
+  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S8' {
     #attack #llm05_atk
+    description 'Other tenants\' queries retrieve it'
   }
-  attacker -[attack]-> llmApp.memoryStore 'S9: Injects instructions across multiple sessions' {
+  attacker -[attack]-> llmApp.memoryStore 'S9' {
     #attack #llm05_atk
+    description 'Injects instructions across multiple sessions'
   }
-  llmApp.memoryStore -[attack]-> llmApp.agentRuntime.contextAssembly 'S9: Later sessions read the poisoned memory' {
+  llmApp.memoryStore -[attack]-> llmApp.agentRuntime.contextAssembly 'S9' {
     #attack #llm05_atk
+    description 'Later sessions read the poisoned memory'
   }
-  llmApp.agentRuntime -[attack]-> downstreamSystems 'S9: Agent follows attacker-controlled logic' {
+  llmApp.agentRuntime -[attack]-> downstreamSystems 'S9' {
     #attack #llm05_atk
+    description 'Agent follows attacker-controlled logic'
   }
-  attacker -[attack]-> llmApp.ragStores 'S1: Inserts manipulated documents' {
+  attacker -[attack]-> llmApp.ragStores 'S1' {
     #attack #llm05_poisons_atk
+    description 'Inserts manipulated documents'
   }
-  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S1: Poisoned documents retrieved' {
+  llmApp.ragStores -[attack]-> llmApp.agentRuntime.contextAssembly 'S1' {
     #attack #llm05_poisons_atk
+    description 'Poisoned documents retrieved'
   }
-  llmApp.llmModel -[attack]-> user 'S1, S2, S8: Incorrect recommendations returned' {
+  llmApp.llmModel -[attack]-> user 'S1, S2, S8' {
     #attack #llm05_poisons_atk
+    description 'Incorrect recommendations returned'
   }
-  attacker -[attack]-> publicWebContent 'S2: Embeds hidden instructions in webpage' {
+  attacker -[attack]-> publicWebContent 'S2' {
     #attack #llm05_poisons_atk
+    description 'Embeds hidden instructions in webpage'
   }
-  publicWebContent -[attack]-> llmApp.memoryStore 'S2: AI tool ingests into RAG or memory' {
+  publicWebContent -[attack]-> llmApp.memoryStore 'S2' {
     #attack #llm05_poisons_atk
+    description 'AI tool ingests into RAG or memory'
   }
-  attacker -[attack]-> llmApp.clientUi 'S3: Submits crafted inputs through normal interface' {
+  attacker -[attack]-> llmApp.clientUi 'S3' {
     #attack #llm05_poisons_atk
+    description 'Submits crafted inputs through normal interface'
   }
-  llmApp.appServices -[attack]-> mlPlatform.trainingPipeline 'S3: Feedback loop ingests them for retraining' {
+  llmApp.appServices -[attack]-> mlPlatform.trainingPipeline 'S3' {
     #attack #llm05_poisons_atk
+    description 'Feedback loop ingests them for retraining'
   }
-  mlPlatform.trainingPipeline -[attack]-> llmApp.llmModel 'S3, S4: Model drifts toward degraded behavior' {
+  mlPlatform.trainingPipeline -[attack]-> llmApp.llmModel 'S3, S4' {
     #attack #llm05_poisons_atk
+    description 'Model drifts toward degraded behavior'
   }
-  dataScientist -[attack]-> mlPlatform.trainingPipeline 'S4: Insider injects mislabeled data' {
+  dataScientist -[attack]-> mlPlatform.trainingPipeline 'S4' {
     #attack #llm05_poisons_atk
+    description 'Insider injects mislabeled data'
   }
-  attacker -[attack]-> modelHub 'S5, S6: Uploads poisoned weights' {
+  attacker -[attack]-> modelHub 'S5, S6' {
     #attack #llm05_poisons_atk
+    description 'Uploads poisoned weights'
   }
-  mlEngineer -[attack]-> modelHub 'S5: Downloads and deploys the model' {
+  mlEngineer -[attack]-> modelHub 'S5' {
     #attack #llm05_poisons_atk
+    description 'Downloads and deploys the model'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices 'S5: Backdoor survives safety training and triggers' {
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S5' {
     #attack #llm05_poisons_atk
+    description 'Backdoor survives safety training and triggers'
   }
-  modelHub -[attack]-> llmApp.llmModel 'S6: Template loaded by inference runtime' {
+  modelHub -[attack]-> llmApp.llmModel 'S6' {
     #attack #llm05_poisons_atk
+    description 'Template loaded by inference runtime'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S6: Trigger activates conditional instructions' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S6' {
     #attack #llm05_poisons_atk
+    description 'Trigger activates conditional instructions'
   }
-  attacker -[attack]-> llmApp.vectorDb 'S8: Tenant injects adversarial data into shared store' {
+  attacker -[attack]-> llmApp.vectorDb 'S8' {
     #attack #llm05_poisons_atk
+    description 'Tenant injects adversarial data into shared store'
   }
-  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S8: Other tenants\' queries retrieve it' {
+  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S8' {
     #attack #llm05_poisons_atk
+    description 'Other tenants\' queries retrieve it'
   }
-  modelHub -[attack]-> mlPlatform.devEnvironment 'S7: Developer loads third-party pickle model' {
+  modelHub -[attack]-> mlPlatform.devEnvironment 'S7' {
     #attack #llm05_actions_atk
+    description 'Developer loads third-party pickle model'
   }
-  mlPlatform.devEnvironment -[attack]-> downstreamSystems 'S7: Embedded code runs, enabling lateral movement' {
+  mlPlatform.devEnvironment -[attack]-> downstreamSystems 'S7' {
     #attack #llm05_actions_atk
+    description 'Embedded code runs, enabling lateral movement'
   }
-  attacker -[attack]-> llmApp.memoryStore 'S9: Injects instructions across multiple sessions' {
+  attacker -[attack]-> llmApp.memoryStore 'S9' {
     #attack #llm05_actions_atk
+    description 'Injects instructions across multiple sessions'
   }
-  llmApp.memoryStore -[attack]-> llmApp.agentRuntime.contextAssembly 'S9: Later sessions read the poisoned memory' {
+  llmApp.memoryStore -[attack]-> llmApp.agentRuntime.contextAssembly 'S9' {
     #attack #llm05_actions_atk
+    description 'Later sessions read the poisoned memory'
   }
-  llmApp.agentRuntime -[attack]-> downstreamSystems 'S9: Agent follows attacker-controlled logic' {
+  llmApp.agentRuntime -[attack]-> downstreamSystems 'S9' {
     #attack #llm05_actions_atk
+    description 'Agent follows attacker-controlled logic'
   }
-  attacker -[attack]-> llmApp.appServices 'S1, S2, S3, S4, S6: submit oversized text input' {
+  attacker -[attack]-> llmApp.appServices 'S1, S2, S3, S4, S6' {
     #attack #llm06_atk
+    description 'submit oversized text input'
   }
-  llmApp.appServices -[attack]-> llmApp.llmModel 'S1, S2, S3, S6: forward large input for processing' {
+  llmApp.appServices -[attack]-> llmApp.llmModel 'S1, S2, S3, S6' {
     #attack #llm06_atk
+    description 'forward large input for processing'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices 'S1: memory and CPU exhausted, service slows or crashes' {
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S1' {
     #attack #llm06_atk
+    description 'memory and CPU exhausted, service slows or crashes'
   }
-  llmApp.appServices -[attack]-> user 'S2: service unavailable to legitimate users' {
+  llmApp.appServices -[attack]-> user 'S2' {
     #attack #llm06_atk
+    description 'service unavailable to legitimate users'
   }
-  attacker -[attack]-> modelProviderApi 'S5: query API to collect outputs as synthetic data' {
+  attacker -[attack]-> modelProviderApi 'S5' {
     #attack #llm06_atk
+    description 'query API to collect outputs as synthetic data'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices.billingQuotas 'S6, S8: output token use balloons' {
+  llmApp.llmModel -[attack]-> llmApp.appServices.billingQuotas 'S6, S8' {
     #attack #llm06_atk
+    description 'output token use balloons'
   }
-  attacker -[attack]-> thirdPartyTools 'S7: publish malicious tool or skill' {
+  attacker -[attack]-> thirdPartyTools 'S7' {
     #attack #llm06_atk
+    description 'publish malicious tool or skill'
   }
-  thirdPartyTools -[attack]-> llmApp.agentRuntime 'S7: developer incorporates tool into agent' {
+  thirdPartyTools -[attack]-> llmApp.agentRuntime 'S7' {
     #attack #llm06_atk
+    description 'developer incorporates tool into agent'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.appServices.billingQuotas 'S7: excess token consumption' {
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.appServices.billingQuotas 'S7' {
     #attack #llm06_atk
+    description 'excess token consumption'
   }
-  attacker -[attack]-> llmApp.agentRuntime 'S8: hold open session and inject content gradually' {
+  attacker -[attack]-> llmApp.agentRuntime 'S8' {
     #attack #llm06_atk
+    description 'hold open session and inject content gradually'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S8: full context reprocessed per inference' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S8' {
     #attack #llm06_atk
+    description 'full context reprocessed per inference'
   }
-  attacker -[attack]-> llmApp.appServices 'S1, S2, S3, S4, S6: submit oversized text input' {
+  attacker -[attack]-> llmApp.appServices 'S1, S2, S3, S4, S6' {
     #attack #llm06_cost_atk
+    description 'submit oversized text input'
   }
-  llmApp.appServices -[attack]-> llmApp.llmModel 'S1, S2, S3, S6: forward large input for processing' {
+  llmApp.appServices -[attack]-> llmApp.llmModel 'S1, S2, S3, S6' {
     #attack #llm06_cost_atk
+    description 'forward large input for processing'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices 'S1: memory and CPU exhausted, service slows or crashes' {
+  llmApp.llmModel -[attack]-> llmApp.appServices 'S1' {
     #attack #llm06_cost_atk
+    description 'memory and CPU exhausted, service slows or crashes'
   }
-  llmApp.appServices -[attack]-> user 'S2: service unavailable to legitimate users' {
+  llmApp.appServices -[attack]-> user 'S2' {
     #attack #llm06_cost_atk
+    description 'service unavailable to legitimate users'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices.billingQuotas 'S6, S8: output token use balloons' {
+  llmApp.llmModel -[attack]-> llmApp.appServices.billingQuotas 'S6, S8' {
     #attack #llm06_cost_atk
+    description 'output token use balloons'
   }
-  attacker -[attack]-> thirdPartyTools 'S7: publish malicious tool or skill' {
+  attacker -[attack]-> thirdPartyTools 'S7' {
     #attack #llm06_cost_atk
+    description 'publish malicious tool or skill'
   }
-  thirdPartyTools -[attack]-> llmApp.agentRuntime 'S7: developer incorporates tool into agent' {
+  thirdPartyTools -[attack]-> llmApp.agentRuntime 'S7' {
     #attack #llm06_cost_atk
+    description 'developer incorporates tool into agent'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.appServices.billingQuotas 'S7: excess token consumption' {
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.appServices.billingQuotas 'S7' {
     #attack #llm06_cost_atk
+    description 'excess token consumption'
   }
-  attacker -[attack]-> llmApp.agentRuntime 'S8: hold open session and inject content gradually' {
+  attacker -[attack]-> llmApp.agentRuntime 'S8' {
     #attack #llm06_cost_atk
+    description 'hold open session and inject content gradually'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S8: full context reprocessed per inference' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S8' {
     #attack #llm06_cost_atk
+    description 'full context reprocessed per inference'
   }
-  attacker -[attack]-> modelProviderApi 'S5: query API to collect outputs as synthetic data' {
+  attacker -[attack]-> modelProviderApi 'S5' {
     #attack #llm06_leaks_atk
+    description 'query API to collect outputs as synthetic data'
   }
-  llmApp.llmModel -[attack]-> user 'S1, S3: recommend hallucinated package name' {
+  llmApp.llmModel -[attack]-> user 'S1, S3' {
     #attack #llm07_atk
+    description 'recommend hallucinated package name'
   }
-  attacker -[attack]-> packageRepo 'S1: pre-register the hallucinated name' {
+  attacker -[attack]-> packageRepo 'S1' {
     #attack #llm07_atk
+    description 'pre-register the hallucinated name'
   }
-  user -[attack]-> mlPlatform.devEnvironment 'S1: install attacker-controlled package' {
+  user -[attack]-> mlPlatform.devEnvironment 'S1' {
     #attack #llm07_atk
+    description 'install attacker-controlled package'
   }
-  user -[attack]-> llmApp.agentRuntime 'S2: request refund' {
+  user -[attack]-> llmApp.agentRuntime 'S2' {
     #attack #llm07_atk
+    description 'request refund'
   }
-  llmApp.agentRuntime -[attack]-> downstreamSystems 'S2, S5, S6: misread policy and approve refund' {
+  llmApp.agentRuntime -[attack]-> downstreamSystems 'S2, S5, S6' {
     #attack #llm07_atk
+    description 'misread policy and approve refund'
   }
-  user -[attack]-> downstreamSystems 'S3, S7: clinician acts on incomplete summary' {
+  user -[attack]-> downstreamSystems 'S3, S7' {
     #attack #llm07_atk
+    description 'clinician acts on incomplete summary'
   }
-  attacker -[attack]-> publicWebContent 'S4: seed forum with false remediation steps' {
+  attacker -[attack]-> publicWebContent 'S4' {
     #attack #llm07_atk
+    description 'seed forum with false remediation steps'
   }
-  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S4: agent retrieves the posts' {
+  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S4' {
     #attack #llm07_atk
+    description 'agent retrieves the posts'
   }
-  llmApp.agentRuntime -[attack]-> user 'S4, S7: repeat false steps as trusted recommendation' {
+  llmApp.agentRuntime -[attack]-> user 'S4, S7' {
     #attack #llm07_atk
+    description 'repeat false steps as trusted recommendation'
   }
-  otherAgents -[attack]-> llmApp.agentRuntime 'S6: report customer as verified when not' {
+  otherAgents -[attack]-> llmApp.agentRuntime 'S6' {
     #attack #llm07_atk
+    description 'report customer as verified when not'
   }
-  llmApp.llmModel -[attack]-> user 'S1, S3: recommend hallucinated package name' {
+  llmApp.llmModel -[attack]-> user 'S1, S3' {
     #attack #llm07_poisons_atk
+    description 'recommend hallucinated package name'
   }
-  attacker -[attack]-> packageRepo 'S1: pre-register the hallucinated name' {
+  attacker -[attack]-> packageRepo 'S1' {
     #attack #llm07_poisons_atk
+    description 'pre-register the hallucinated name'
   }
-  user -[attack]-> mlPlatform.devEnvironment 'S1: install attacker-controlled package' {
+  user -[attack]-> mlPlatform.devEnvironment 'S1' {
     #attack #llm07_poisons_atk
+    description 'install attacker-controlled package'
   }
-  user -[attack]-> downstreamSystems 'S3, S7: clinician acts on incomplete summary' {
+  user -[attack]-> downstreamSystems 'S3, S7' {
     #attack #llm07_poisons_atk
+    description 'clinician acts on incomplete summary'
   }
-  attacker -[attack]-> publicWebContent 'S4: seed forum with false remediation steps' {
+  attacker -[attack]-> publicWebContent 'S4' {
     #attack #llm07_poisons_atk
+    description 'seed forum with false remediation steps'
   }
-  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S4: agent retrieves the posts' {
+  publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S4' {
     #attack #llm07_poisons_atk
+    description 'agent retrieves the posts'
   }
-  llmApp.agentRuntime -[attack]-> user 'S4, S7: repeat false steps as trusted recommendation' {
+  llmApp.agentRuntime -[attack]-> user 'S4, S7' {
     #attack #llm07_poisons_atk
+    description 'repeat false steps as trusted recommendation'
   }
-  user -[attack]-> llmApp.agentRuntime 'S2: request refund' {
+  user -[attack]-> llmApp.agentRuntime 'S2' {
     #attack #llm07_actions_atk
+    description 'request refund'
   }
-  llmApp.agentRuntime -[attack]-> downstreamSystems 'S2, S5, S6: misread policy and approve refund' {
+  llmApp.agentRuntime -[attack]-> downstreamSystems 'S2, S5, S6' {
     #attack #llm07_actions_atk
+    description 'misread policy and approve refund'
   }
-  otherAgents -[attack]-> llmApp.agentRuntime 'S6: report customer as verified when not' {
+  otherAgents -[attack]-> llmApp.agentRuntime 'S6' {
     #attack #llm07_actions_atk
+    description 'report customer as verified when not'
   }
-  attacker -[attack]-> llmApp.llmModel 'S1, S3: extract system prompt' {
+  attacker -[attack]-> llmApp.llmModel 'S1, S3' {
     #attack #llm08_atk
+    description 'extract system prompt'
   }
-  llmApp.llmModel -[attack]-> attacker 'S1: prompt with credentials leaks' {
+  llmApp.llmModel -[attack]-> attacker 'S1' {
     #attack #llm08_atk
+    description 'prompt with credentials leaks'
   }
-  attacker -[attack]-> llmApp.tools 'S1: reuse credentials for other purposes' {
+  attacker -[attack]-> llmApp.tools 'S1' {
     #attack #llm08_atk
+    description 'reuse credentials for other purposes'
   }
-  attacker -[attack]-> llmApp.agentRuntime.contextAssembly 'S2, S3: probe conversationally for hidden context' {
+  attacker -[attack]-> llmApp.agentRuntime.contextAssembly 'S2, S3' {
     #attack #llm08_atk
+    description 'probe conversationally for hidden context'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> attacker 'S2, S3: tool list and schemas revealed' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> attacker 'S2, S3' {
     #attack #llm08_atk
+    description 'tool list and schemas revealed'
   }
-  attacker -[attack]-> llmApp.agentRuntime.toolRouter 'S2: craft inputs steering toward specific tool calls' {
+  attacker -[attack]-> llmApp.agentRuntime.toolRouter 'S2' {
     #attack #llm08_atk
+    description 'craft inputs steering toward specific tool calls'
   }
-  attacker -[attack]-> externalDataSources 'S1: publish posts engineered to embed near target query' {
+  attacker -[attack]-> externalDataSources 'S1' {
     #attack #llm09_atk
+    description 'publish posts engineered to embed near target query'
   }
-  externalDataSources -[attack]-> llmApp.vectorDb 'S1: scheduled scrape ingests the posts' {
+  externalDataSources -[attack]-> llmApp.vectorDb 'S1' {
     #attack #llm09_atk
+    description 'scheduled scrape ingests the posts'
   }
-  user -[attack]-> llmApp.vectorDb 'S1: ask matching internal question' {
+  user -[attack]-> llmApp.vectorDb 'S1' {
     #attack #llm09_atk
+    description 'ask matching internal question'
   }
-  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S1: attacker content retrieved as trusted context' {
+  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S1' {
     #attack #llm09_atk
+    description 'attacker content retrieved as trusted context'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S1: model answers using attacker content' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S1' {
     #attack #llm09_atk
+    description 'model answers using attacker content'
   }
-  attacker -[attack]-> llmApp.appServices 'S2: send probing queries as Tenant A' {
+  attacker -[attack]-> llmApp.appServices 'S2' {
     #attack #llm09_atk
+    description 'send probing queries as Tenant A'
   }
-  llmApp.appServices -[attack]-> llmApp.vectorDb 'S2: similarity search runs across all tenants before filter' {
+  llmApp.appServices -[attack]-> llmApp.vectorDb 'S2' {
     #attack #llm09_atk
+    description 'similarity search runs across all tenants before filter'
   }
-  llmApp.vectorDb -[attack]-> attacker 'S2: timing, counts and scores reveal Tenant B content' {
+  llmApp.vectorDb -[attack]-> attacker 'S2' {
     #attack #llm09_atk
+    description 'timing, counts and scores reveal Tenant B content'
   }
-  attacker -[attack]-> llmApp.vectorDb 'S3: obtain leaked backup via misconfiguration' {
+  attacker -[attack]-> llmApp.vectorDb 'S3' {
     #attack #llm09_atk
+    description 'obtain leaked backup via misconfiguration'
   }
-  attacker -[attack]-> llmApp.ragStores 'S3: reconstruct source content including PII' {
+  attacker -[attack]-> llmApp.ragStores 'S3' {
     #attack #llm09_atk
+    description 'reconstruct source content including PII'
   }
-  attacker -[attack]-> externalDataSources 'S1: publish posts engineered to embed near target query' {
+  attacker -[attack]-> externalDataSources 'S1' {
     #attack #llm09_poisons_atk
+    description 'publish posts engineered to embed near target query'
   }
-  externalDataSources -[attack]-> llmApp.vectorDb 'S1: scheduled scrape ingests the posts' {
+  externalDataSources -[attack]-> llmApp.vectorDb 'S1' {
     #attack #llm09_poisons_atk
+    description 'scheduled scrape ingests the posts'
   }
-  user -[attack]-> llmApp.vectorDb 'S1: ask matching internal question' {
+  user -[attack]-> llmApp.vectorDb 'S1' {
     #attack #llm09_poisons_atk
+    description 'ask matching internal question'
   }
-  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S1: attacker content retrieved as trusted context' {
+  llmApp.vectorDb -[attack]-> llmApp.agentRuntime.contextAssembly 'S1' {
     #attack #llm09_poisons_atk
+    description 'attacker content retrieved as trusted context'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S1: model answers using attacker content' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S1' {
     #attack #llm09_poisons_atk
+    description 'model answers using attacker content'
   }
-  attacker -[attack]-> llmApp.appServices 'S2: send probing queries as Tenant A' {
+  attacker -[attack]-> llmApp.appServices 'S2' {
     #attack #llm09_leaks_atk
+    description 'send probing queries as Tenant A'
   }
-  llmApp.appServices -[attack]-> llmApp.vectorDb 'S2: similarity search runs across all tenants before filter' {
+  llmApp.appServices -[attack]-> llmApp.vectorDb 'S2' {
     #attack #llm09_leaks_atk
+    description 'similarity search runs across all tenants before filter'
   }
-  llmApp.vectorDb -[attack]-> attacker 'S2: timing, counts and scores reveal Tenant B content' {
+  llmApp.vectorDb -[attack]-> attacker 'S2' {
     #attack #llm09_leaks_atk
+    description 'timing, counts and scores reveal Tenant B content'
   }
-  attacker -[attack]-> llmApp.vectorDb 'S3: obtain leaked backup via misconfiguration' {
+  attacker -[attack]-> llmApp.vectorDb 'S3' {
     #attack #llm09_leaks_atk
+    description 'obtain leaked backup via misconfiguration'
   }
-  attacker -[attack]-> llmApp.ragStores 'S3: reconstruct source content including PII' {
+  attacker -[attack]-> llmApp.ragStores 'S3' {
     #attack #llm09_leaks_atk
+    description 'reconstruct source content including PII'
   }
-  user -[attack]-> llmApp.llmModel 'S1, S2, S3: chat request' {
+  user -[attack]-> llmApp.llmModel 'S1, S2, S3' {
     #attack #llm10_atk
+    description 'chat request'
   }
-  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S1: response passed on without validation' {
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S1' {
     #attack #llm10_atk
+    description 'response passed on without validation'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S1: admin function triggered, tool shuts down' {
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S1' {
     #attack #llm10_atk
+    description 'admin function triggered, tool shuts down'
   }
-  attacker -[attack]-> publicWebContent 'S2: embed injection in website' {
+  attacker -[attack]-> publicWebContent 'S2' {
     #attack #llm10_atk
+    description 'embed injection in website'
   }
-  publicWebContent -[attack]-> llmApp.llmModel 'S2: injection instructs capture of sensitive content' {
+  publicWebContent -[attack]-> llmApp.llmModel 'S2' {
     #attack #llm10_atk
+    description 'injection instructs capture of sensitive content'
   }
-  llmApp.llmModel -[attack]-> attacker 'S2: encoded data sent to attacker server with no output filtering' {
+  llmApp.llmModel -[attack]-> attacker 'S2' {
     #attack #llm10_atk
+    description 'encoded data sent to attacker server with no output filtering'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S3, S4, S5, S6: destructive SQL generated' {
+  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S3, S4, S5, S6' {
     #attack #llm10_atk
+    description 'destructive SQL generated'
   }
-  llmApp.appServices.outputHandler -[attack]-> downstreamSystems 'S3, S6: unscrutinized query deletes all tables' {
+  llmApp.appServices.outputHandler -[attack]-> downstreamSystems 'S3, S6' {
     #attack #llm10_atk
+    description 'unscrutinized query deletes all tables'
   }
-  attacker -[attack]-> llmApp.llmModel 'S4, S5: submit crafted prompt' {
+  attacker -[attack]-> llmApp.llmModel 'S4, S5' {
     #attack #llm10_atk
+    description 'submit crafted prompt'
   }
-  llmApp.appServices.outputHandler -[attack]-> llmApp.clientUi 'S4: payload executes in victim browser' {
+  llmApp.appServices.outputHandler -[attack]-> llmApp.clientUi 'S4' {
     #attack #llm10_atk
+    description 'payload executes in victim browser'
   }
-  llmApp.appServices.outputHandler -[attack]-> user 'S5: recipient opens email, XSS in vulnerable client' {
+  llmApp.appServices.outputHandler -[attack]-> user 'S5' {
     #attack #llm10_atk
+    description 'recipient opens email, XSS in vulnerable client'
   }
-  attacker -[attack]-> downstreamSystems 'S6: exploit insecure code in production' {
+  attacker -[attack]-> downstreamSystems 'S6' {
     #attack #llm10_atk
+    description 'exploit insecure code in production'
   }
-  user -[attack]-> llmApp.llmModel 'S1, S3: chat request' {
+  user -[attack]-> llmApp.llmModel 'S1, S3' {
     #attack #llm10_actions_atk
+    description 'chat request'
   }
-  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S1: response passed on without validation' {
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S1' {
     #attack #llm10_actions_atk
+    description 'response passed on without validation'
   }
-  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S1: admin function triggered, tool shuts down' {
+  llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S1' {
     #attack #llm10_actions_atk
+    description 'admin function triggered, tool shuts down'
   }
-  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S3, S4, S5, S6: destructive SQL generated' {
+  llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S3, S4, S5, S6' {
     #attack #llm10_actions_atk
+    description 'destructive SQL generated'
   }
-  llmApp.appServices.outputHandler -[attack]-> downstreamSystems 'S3, S6: unscrutinized query deletes all tables' {
+  llmApp.appServices.outputHandler -[attack]-> downstreamSystems 'S3, S6' {
     #attack #llm10_actions_atk
+    description 'unscrutinized query deletes all tables'
   }
-  attacker -[attack]-> llmApp.llmModel 'S4, S5: submit crafted prompt' {
+  attacker -[attack]-> llmApp.llmModel 'S4, S5' {
     #attack #llm10_actions_atk
+    description 'submit crafted prompt'
   }
-  llmApp.appServices.outputHandler -[attack]-> llmApp.clientUi 'S4: payload executes in victim browser' {
+  llmApp.appServices.outputHandler -[attack]-> llmApp.clientUi 'S4' {
     #attack #llm10_actions_atk
+    description 'payload executes in victim browser'
   }
-  llmApp.appServices.outputHandler -[attack]-> user 'S5: recipient opens email, XSS in vulnerable client' {
+  llmApp.appServices.outputHandler -[attack]-> user 'S5' {
     #attack #llm10_actions_atk
+    description 'recipient opens email, XSS in vulnerable client'
   }
-  attacker -[attack]-> downstreamSystems 'S6: exploit insecure code in production' {
+  attacker -[attack]-> downstreamSystems 'S6' {
     #attack #llm10_actions_atk
+    description 'exploit insecure code in production'
   }
-  attacker -[attack]-> publicWebContent 'S2: embed injection in website' {
+  attacker -[attack]-> publicWebContent 'S2' {
     #attack #llm10_leaks_atk
+    description 'embed injection in website'
   }
-  user -[attack]-> llmApp.llmModel 'S2: ask for summary of the page' {
+  user -[attack]-> llmApp.llmModel 'S2' {
     #attack #llm10_leaks_atk
+    description 'ask for summary of the page'
   }
-  publicWebContent -[attack]-> llmApp.llmModel 'S2: injection instructs capture of sensitive content' {
+  publicWebContent -[attack]-> llmApp.llmModel 'S2' {
     #attack #llm10_leaks_atk
+    description 'injection instructs capture of sensitive content'
   }
-  llmApp.llmModel -[attack]-> attacker 'S2: encoded data sent to attacker server with no output filtering' {
+  llmApp.llmModel -[attack]-> attacker 'S2' {
     #attack #llm10_leaks_atk
+    description 'encoded data sent to attacker server with no output filtering'
   }
 }
 views {

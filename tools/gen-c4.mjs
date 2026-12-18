@@ -126,7 +126,9 @@ for (const v of attackViews) {
   }
   for (const e of edges.values()) {
     attackEdges++
-    w(`  ${fqn(e.from)} -[attack]-> ${fqn(e.to)} ${q(`${e.ids.join(', ')}: ${e.action}`)} {\n    #attack #${v.key}_atk\n  }`)
+    // label is only the scenario numbers, so labels stay small on the pinned grid; the step text is the
+    // description, and the panel lists each scenario's step when the arrow is clicked
+    w(`  ${fqn(e.from)} -[attack]-> ${fqn(e.to)} ${q(e.ids.join(', '))} {\n    #attack #${v.key}_atk\n    description ${q(e.action)}\n  }`)
   }
 }
 w('}')
