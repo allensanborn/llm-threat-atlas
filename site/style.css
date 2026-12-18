@@ -30,7 +30,7 @@ a { color: var(--entry); }
 /* one column: the bullseye band sits above the panel at every width, so diagrams get the full width */
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 1.5rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .layout > * { min-width: 0; }
-.bullseye { display: grid; grid-template-columns: minmax(300px, 520px) minmax(0, 1fr); grid-template-areas: "head head" "rings side"; gap: .5rem 2rem; align-items: start; }
+.bullseye { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); grid-template-areas: "head head" "rings side"; gap: .5rem 2rem; align-items: start; }
 .bullseye h2 { grid-area: head; }
 #rings { grid-area: rings; }
 .bullseye-side { grid-area: side; display: grid; gap: .75rem; align-content: start; }
@@ -68,7 +68,7 @@ a { color: var(--entry); }
 .tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--line); margin: 1rem 0; flex-wrap: wrap; }
 .tabs button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: .45rem .7rem; color: var(--muted); cursor: pointer; }
 .tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
-.c4mount { display: block; height: 62vh; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.c4mount { display: block; height: 62vh; /* island sets the real height from the view's proportions */ border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .focus { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: .6rem .9rem; margin: .6rem 0; background: var(--bg); }
 .focus h3 { margin: 0 0 .2rem; font-size: 1rem; }
 .focus h4 { margin: .5rem 0 .2rem; font-size: .9rem; }
@@ -117,4 +117,10 @@ table.spread tr.zone th { padding: .8rem .5rem .25rem; font-size: .72rem; font-w
   /* the table scrolls inside itself, never the page */
   table.spread { display: block; overflow-x: auto; }
   table.spread td:first-child { min-width: 6.5rem; }
+}
+
+/* wide screens: each ring lays its risks out in a row, so the bullseye is short and wide */
+@media (min-width: 761px) {
+  .chips.col { flex-direction: row; align-items: stretch; }
+  .ring-impact { margin: .75rem 3rem; }
 }

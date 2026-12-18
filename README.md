@@ -29,7 +29,7 @@ flowchart LR
   - per risk that mixes kinds of harm, one attack view per kind; LLM02, whose scenarios are all data leaks, is split instead by where the data leaks from (`data/splits.json`, this site's grouping). `tools/build_graph.py` computes these subsets once for both the generator and the page;
   - per attack scenario, a dynamic view with a step-through player (64).
 - `site/` is a small static shell: the bullseye, per-risk panels, and a framework lookup. Its "How it spreads" table says, per element, what role it plays and what happens to it in each scenario; chips filter by kind of harm.
-- `island/` is a React island (`likec4 gen react` + Vite, built to `dist/island.js`) that draws the LikeC4 views inside the panel. Clicking a box opens a card with that element's role, what happens to it, and the mitigations enforced there; clicking an arrow lists its scenarios.
+- `island/` is a React island (`likec4 gen react` + Vite, built to `dist/island.js`) that draws the LikeC4 views inside the panel. Clicking a box opens a card with that element's role, what happens to it, and the mitigations enforced there; clicking an arrow lists its scenarios. The panel sizes each diagram to the page width from the view's own proportions and turns off wheel zoom and panning, so the page scrolls normally; the diagram app keeps full zoom.
 
 ## Reading the risk views
 
