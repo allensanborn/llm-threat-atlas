@@ -382,6 +382,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "model-provider-api",
        "attacker"
       ],
       "what": "Attacker obtains a functionally equivalent copy of the model via fine-tuning"
@@ -1123,6 +1124,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "llm-model",
        "attacker"
       ],
       "what": "System prompt credentials leak and are reused against the tool"
@@ -1159,6 +1161,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "context-assembly",
        "attacker"
       ],
       "what": "Tool list and parameter schemas revealed, aiding later injection"
@@ -1195,6 +1198,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "context-assembly",
        "attacker"
       ],
       "what": "Guardrail restrictions disclosed, enabling a tailored bypass"
@@ -1450,6 +1454,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "vector-db",
        "attacker"
       ],
       "what": "Timing, counts and scores reveal existence and topic of Tenant B content"
@@ -1485,6 +1490,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "vector-db",
        "attacker"
       ],
       "what": "Source text including PII reconstructed from leaked embeddings"
@@ -1761,6 +1767,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "llm-model",
        "attacker"
       ],
       "what": "Encoded sensitive content sent unfiltered to attacker server"

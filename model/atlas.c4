@@ -310,7 +310,7 @@ model {
     }
   }
   modelProviderApi = external 'Hosted model provider API' {
-    #llm06_carrier #llm06_entry #llm06_leaks_carrier #llm06_leaks_entry #llm02_def_bound
+    #llm06_carrier #llm06_entry #llm06_impact #llm06_leaks_carrier #llm06_leaks_entry #llm06_leaks_impact #llm02_def_bound
     description 'Hosted model endpoint the app calls instead of self-hosting'
     metadata {
       source 'added'
@@ -350,7 +350,7 @@ model {
     }
   }
   trustedSurfaces = external 'Trusted internal surfaces (tickets, issues, mail, docs)' {
-    #llm01_carrier #llm01_entry #llm01_persists #llm01_leaks_carrier #llm01_leaks_entry #llm01_leaks_persists #llm03_carrier #llm03_entry
+    #llm01_carrier #llm01_entry #llm01_persists #llm01_leaks_carrier #llm01_leaks_entry #llm01_leaks_persists #llm03_carrier #llm03_entry #llm03_impact
     description 'Internal tickets, issues, mail and docs the agent reads with the user\'s access'
     metadata {
       source 'added'
@@ -408,7 +408,7 @@ model {
         attackPaths 'LLM06 LLM07'
       }
       contextAssembly = component 'Context assembly (system prompt, history, retrieved text, hidden context)' {
-        #llm01_carrier #llm01_actions_carrier #llm01_leaks_carrier #llm01_poisons_carrier #llm02_carrier #llm02_entry #llm02_context_carrier #llm02_context_entry #llm03_carrier #llm05_carrier #llm05_poisons_carrier #llm05_actions_carrier #llm06_carrier #llm06_cost_carrier #llm07_carrier #llm07_poisons_carrier #llm08_carrier #llm08_entry #llm09_carrier #llm09_impact #llm09_poisons_carrier #llm09_poisons_impact #llm01_def_reduce #llm02_def_bound #llm05_def_reduce #llm07_def_reduce #llm08_def_reduce
+        #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_leaks_carrier #llm01_leaks_impact #llm01_poisons_carrier #llm02_carrier #llm02_impact #llm02_entry #llm02_context_carrier #llm02_context_impact #llm02_context_entry #llm03_carrier #llm05_carrier #llm05_poisons_carrier #llm05_actions_carrier #llm06_carrier #llm06_cost_carrier #llm07_carrier #llm07_poisons_carrier #llm08_carrier #llm08_entry #llm08_impact #llm09_carrier #llm09_impact #llm09_poisons_carrier #llm09_poisons_impact #llm01_def_reduce #llm02_def_bound #llm05_def_reduce #llm07_def_reduce #llm08_def_reduce
         description 'Builds the prompt from system prompt, history, retrieved text and hidden context'
         metadata {
           source 'added'
@@ -433,7 +433,7 @@ model {
       }
     }
     llmModel = container 'LLM inference service (vLLM, OpenLLM, or a hosted endpoint)' {
-      #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_leaks_carrier #llm01_poisons_carrier #llm01_poisons_impact #llm02_carrier #llm02_entry #llm02_model_carrier #llm02_model_entry #llm02_context_carrier #llm02_stores_carrier #llm02_logs_carrier #llm02_logs_entry #llm04_carrier #llm04_impact #llm04_persists #llm04_actions_carrier #llm04_actions_impact #llm04_actions_persists #llm04_poisons_carrier #llm04_poisons_impact #llm04_poisons_persists #llm05_carrier #llm05_impact #llm05_persists #llm05_poisons_carrier #llm05_poisons_impact #llm05_poisons_persists #llm05_actions_carrier #llm06_carrier #llm06_impact #llm06_cost_carrier #llm06_cost_impact #llm07_carrier #llm07_entry #llm07_poisons_carrier #llm07_poisons_entry #llm08_carrier #llm08_entry #llm09_carrier #llm09_poisons_carrier #llm10_carrier #llm10_entry #llm10_actions_carrier #llm10_actions_entry #llm10_leaks_carrier #llm02_def_bound #llm04_def_reduce #llm05_def_reduce #llm06_def_bound #fig3
+      #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_leaks_carrier #llm01_poisons_carrier #llm01_poisons_impact #llm02_carrier #llm02_entry #llm02_impact #llm02_model_carrier #llm02_model_entry #llm02_model_impact #llm02_context_carrier #llm02_stores_carrier #llm02_logs_carrier #llm02_logs_entry #llm04_carrier #llm04_impact #llm04_persists #llm04_actions_carrier #llm04_actions_impact #llm04_actions_persists #llm04_poisons_carrier #llm04_poisons_impact #llm04_poisons_persists #llm05_carrier #llm05_impact #llm05_persists #llm05_poisons_carrier #llm05_poisons_impact #llm05_poisons_persists #llm05_actions_carrier #llm06_carrier #llm06_impact #llm06_cost_carrier #llm06_cost_impact #llm07_carrier #llm07_entry #llm07_poisons_carrier #llm07_poisons_entry #llm08_carrier #llm08_entry #llm08_impact #llm09_carrier #llm09_poisons_carrier #llm10_carrier #llm10_impact #llm10_entry #llm10_actions_carrier #llm10_actions_entry #llm10_leaks_carrier #llm10_leaks_impact #llm02_def_bound #llm04_def_reduce #llm05_def_reduce #llm06_def_bound #fig3
       description 'Runs inference for the app (vLLM, OpenLLM or a hosted endpoint)'
       metadata {
         source 'fig4'
@@ -449,7 +449,7 @@ model {
       }
     }
     vectorDb = store 'Vector DB' {
-      #llm02_carrier #llm02_entry #llm02_impact #llm02_stores_carrier #llm02_stores_entry #llm02_stores_impact #llm05_carrier #llm05_entry #llm05_persists #llm05_poisons_carrier #llm05_poisons_entry #llm05_poisons_persists #llm09_carrier #llm09_persists #llm09_entry #llm09_poisons_carrier #llm09_poisons_persists #llm09_leaks_carrier #llm09_leaks_entry #llm02_def_reduce #llm09_def_bound
+      #llm02_carrier #llm02_entry #llm02_impact #llm02_stores_carrier #llm02_stores_entry #llm02_stores_impact #llm05_carrier #llm05_entry #llm05_persists #llm05_poisons_carrier #llm05_poisons_entry #llm05_poisons_persists #llm09_carrier #llm09_persists #llm09_impact #llm09_entry #llm09_poisons_carrier #llm09_poisons_persists #llm09_leaks_carrier #llm09_leaks_impact #llm09_leaks_entry #llm02_def_reduce #llm09_def_bound
       description 'Stores embeddings and answers similarity queries'
       metadata {
         source 'fig4'
@@ -457,7 +457,7 @@ model {
       }
     }
     ragStores = store 'RAG private data stores (embeddings, databases, documents)' {
-      #llm01_carrier #llm01_impact #llm01_entry #llm01_persists #llm01_actions_carrier #llm01_actions_impact #llm01_poisons_carrier #llm01_poisons_entry #llm01_poisons_persists #llm02_carrier #llm02_stores_carrier #llm05_carrier #llm05_entry #llm05_persists #llm05_poisons_carrier #llm05_poisons_entry #llm05_poisons_persists #llm09_carrier #llm09_leaks_carrier #llm02_def_reduce #llm05_def_reduce #llm07_def_reduce #llm09_def_bound
+      #llm01_carrier #llm01_impact #llm01_entry #llm01_persists #llm01_actions_carrier #llm01_actions_impact #llm01_poisons_carrier #llm01_poisons_entry #llm01_poisons_persists #llm02_carrier #llm02_impact #llm02_stores_carrier #llm02_stores_impact #llm05_carrier #llm05_entry #llm05_persists #llm05_poisons_carrier #llm05_poisons_entry #llm05_poisons_persists #llm09_carrier #llm09_leaks_carrier #llm02_def_reduce #llm05_def_reduce #llm07_def_reduce #llm09_def_bound
       description 'Private documents and databases behind retrieval'
       metadata {
         source 'fig4'
@@ -465,7 +465,7 @@ model {
       }
     }
     tools = container 'Owned tools and server-side functions' {
-      #llm01_carrier #llm01_leaks_carrier #llm02_carrier #llm02_context_carrier #llm03_carrier #llm08_carrier #llm10_carrier #llm10_impact #llm10_actions_carrier #llm10_actions_impact #llm01_def_bound #llm03_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
+      #llm01_carrier #llm01_impact #llm01_leaks_carrier #llm01_leaks_impact #llm02_carrier #llm02_impact #llm02_context_carrier #llm02_context_impact #llm03_carrier #llm08_carrier #llm10_carrier #llm10_impact #llm10_actions_carrier #llm10_actions_impact #llm01_def_bound #llm03_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
       description 'Server-side functions the team writes and owns'
       metadata {
         source 'fig4'

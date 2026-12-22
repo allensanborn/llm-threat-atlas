@@ -134,6 +134,11 @@ def check(vocab, risks, elements=None):
                     errs += order_errors(path, path_steps, imp, pers)
                     if elements:
                         errs += continuity_errors(path, path_steps, elements)
+                        # a data leak names where it leaked from, not only who received it (review 2026-12-22)
+                        kinds = {e["id"]: e["kind"] for e in elements}
+                        if isinstance(imp, dict) and imp.get("type") == "disclosure" and isinstance(imp.get("at"), list) \
+                                and imp["at"] and all(kinds.get(a) == "person" for a in imp["at"]):
+                            errs.append(f"{path}: a data leak must name the element the data leaked from in impact.at")
                     a = it.get("anatomy")
                     if a is not None and not (isinstance(a, dict) and set(a) <= {"surface", "propagation", "encoding"}):
                         errs.append(f"{path}: anatomy must be null or {{surface, propagation, encoding}}")

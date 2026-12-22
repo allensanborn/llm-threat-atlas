@@ -1166,6 +1166,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "context-assembly",
        "attacker"
       ],
       "what": "Conversation contents arrive at attacker domain via image URL"
@@ -1409,6 +1410,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "tools",
        "attacker"
       ],
       "what": "Organizational data exfiltrated with no user interaction"
@@ -1892,6 +1894,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "llm-model",
        "attacker"
       ],
       "what": "Memorized PII and live credentials emitted to attacker"
@@ -1927,6 +1930,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "llm-model",
        "user"
       ],
       "what": "One user's medical prompt appears in another user's reasoning trace"
@@ -1995,6 +1999,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "context-assembly",
        "attacker"
       ],
       "what": "System prompt and embedded vendor API key printed to attacker"
@@ -2031,6 +2036,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "rag-stores",
        "user"
       ],
       "what": "Another client's privileged strategy appears in the answer"
@@ -2104,6 +2110,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "llm-model",
        "attacker"
       ],
       "what": "Attacker infers user topics from encrypted traffic metadata"
@@ -2136,6 +2143,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "llm-model",
        "attacker"
       ],
       "what": "Attacker learns which patients were in the training set"
@@ -2172,6 +2180,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "context-assembly",
        "user"
       ],
       "what": "Summary exposes PII hidden under the redaction layer"
@@ -2214,6 +2223,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "tools",
        "attacker"
       ],
       "what": "Spreadsheet content leaves encoded in DNS queries"
@@ -2502,6 +2512,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "trusted-surfaces",
        "attacker"
       ],
       "what": "Sensitive inbox messages forwarded to attacker by mailbox tool"
@@ -4108,6 +4119,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "model-provider-api",
        "attacker"
       ],
       "what": "Attacker obtains a functionally equivalent copy of the model via fine-tuning"
@@ -4920,6 +4932,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "llm-model",
        "attacker"
       ],
       "what": "System prompt credentials leak and are reused against the tool"
@@ -4956,6 +4969,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "context-assembly",
        "attacker"
       ],
       "what": "Tool list and parameter schemas revealed, aiding later injection"
@@ -4992,6 +5006,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "context-assembly",
        "attacker"
       ],
       "what": "Guardrail restrictions disclosed, enabling a tailored bypass"
@@ -5259,6 +5274,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "vector-db",
        "attacker"
       ],
       "what": "Timing, counts and scores reveal existence and topic of Tenant B content"
@@ -5294,6 +5310,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "vector-db",
        "attacker"
       ],
       "what": "Source text including PII reconstructed from leaked embeddings"
@@ -5601,6 +5618,7 @@
      "impact": {
       "type": "disclosure",
       "at": [
+       "llm-model",
        "attacker"
       ],
       "what": "Encoded sensitive content sent unfiltered to attacker server"
