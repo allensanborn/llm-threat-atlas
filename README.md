@@ -79,7 +79,7 @@ python3 -I tools/appendix_a.py layout.txt data/appendix-a.json   # asserts every
 ## Data caveats
 
 - Examples, mitigations and scenarios in `data/risks-*.json` were extracted by a model from the transcription and checked by script (ids, page ranges, component vocabulary, scenario counts against the headings). The attack `path` in each scenario, and every mitigation `effect` marked `inferred`, are readings, not the document's words.
-- Each scenario's `impact` (type, where it lands) and `persists_in` were added by a model from the scenario's summary and path, not from a fresh reading of the PDF; the validator only guarantees they sit on the scenario's path. They drive the attack-view colours, so treat those as a first reading until reviewed.
+- Each scenario's `impact` (type, where it lands) and `persists_in` were added by a model from the scenario's summary and path, not from a fresh reading of the PDF; the validator only guarantees they sit on the scenario's path. They drive the attack-view colours. Reviewed 2026-12-22 against the document's scenario text, risk by risk: path gaps were bridged, data leaks now name where they leaked from, and corrections carry a `path_note` or `impact_note`. Paths and impact labels remain this site's reading of the text, not the document's words.
 - Figure 3 and Figure 4 labels are not in the PDF's text layer; they were read from the images. One ATLAS id on LLM07 in Figure 4 is partly hidden.
 - Appendix A mappings are parsed mechanically from the PDF's layout text and checked against the coverage matrix.
 
