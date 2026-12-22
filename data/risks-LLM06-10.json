@@ -900,13 +900,14 @@
       }
      ],
      "impact": {
-      "type": "unauthorized-action",
+      "type": "availability-cost",
       "at": [
        "downstream-systems"
       ],
       "what": "Normal traffic blocked on a production segment, causing an outage"
      },
-     "persists_in": []
+     "persists_in": [],
+     "impact_note": "review 2026-12-22: the document's harm is 'causing an outage'"
     },
     {
      "id": "LLM07-S6",

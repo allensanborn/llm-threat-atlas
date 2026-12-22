@@ -152,6 +152,12 @@ specification {
   tag llm07_actions_impact
   tag llm07_actions_persists
   tag llm07_actions_atk
+  tag llm07_cost_source
+  tag llm07_cost_entry
+  tag llm07_cost_carrier
+  tag llm07_cost_impact
+  tag llm07_cost_persists
+  tag llm07_cost_atk
   tag llm08_source
   tag llm08_entry
   tag llm08_carrier
@@ -326,7 +332,7 @@ model {
     }
   }
   downstreamSystems = external 'Downstream systems (databases, shell, email, cloud, CI/CD, production)' {
-    #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_actions_impact #llm01_leaks_carrier #llm01_leaks_impact #llm04_carrier #llm04_poisons_carrier #llm05_carrier #llm05_impact #llm05_actions_carrier #llm05_actions_impact #llm07_carrier #llm07_impact #llm07_poisons_carrier #llm07_poisons_impact #llm07_actions_carrier #llm07_actions_impact #llm10_carrier #llm10_impact #llm10_persists #llm10_actions_carrier #llm10_actions_impact #llm10_actions_persists #llm03_def_bound #llm07_def_govern #llm10_def_reduce
+    #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_actions_impact #llm01_leaks_carrier #llm01_leaks_impact #llm04_carrier #llm04_poisons_carrier #llm05_carrier #llm05_impact #llm05_actions_carrier #llm05_actions_impact #llm07_carrier #llm07_impact #llm07_poisons_carrier #llm07_poisons_impact #llm07_actions_carrier #llm07_actions_impact #llm07_cost_carrier #llm07_cost_impact #llm10_carrier #llm10_impact #llm10_persists #llm10_actions_carrier #llm10_actions_impact #llm10_actions_persists #llm03_def_bound #llm07_def_govern #llm10_def_reduce
     description 'Databases, shells, mail, cloud and CI/CD the agent\'s tools act on'
     metadata {
       source 'fig4'
@@ -401,7 +407,7 @@ model {
       }
     }
     agentRuntime = container 'LLM automation (agent runtime / orchestrator)' {
-      #llm06_carrier #llm06_entry #llm06_cost_carrier #llm06_cost_entry #llm07_carrier #llm07_entry #llm07_poisons_carrier #llm07_poisons_entry #llm07_actions_carrier #llm07_actions_entry #llm01_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
+      #llm06_carrier #llm06_entry #llm06_cost_carrier #llm06_cost_entry #llm07_carrier #llm07_entry #llm07_poisons_carrier #llm07_poisons_entry #llm07_actions_carrier #llm07_cost_carrier #llm07_cost_entry #llm01_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
       description 'Orchestrates the model loop: builds context, picks tools, iterates'
       metadata {
         source 'fig4'
@@ -1003,7 +1009,7 @@ model {
     #attack #llm04_atk
     description 'Publishes tampered model under trusted name'
   }
-  modelHub -[attack]-> llmApp.llmModel 'S2, S5' {
+  modelHub -[attack]-> llmApp.llmModel 'S2' {
     #attack #llm04_atk
     description 'Victim downloads and deploys unverified model'
   }
@@ -1025,15 +1031,11 @@ model {
   }
   modelHub -[attack]-> mlPlatform.modelRegistry 'S5, S6' {
     #attack #llm04_atk
-    description 'Model pulled into the registry'
+    description 'Pipeline resolves the name alone and pulls the attacker\'s model'
   }
-  mlPlatform.modelRegistry -[attack]-> modelHub 'S5' {
+  mlPlatform.modelRegistry -[attack]-> llmApp.llmModel 'S5, S6' {
     #attack #llm04_atk
-    description 'Pipeline resolves model by name alone'
-  }
-  mlPlatform.modelRegistry -[attack]-> llmApp.llmModel 'S6' {
-    #attack #llm04_atk
-    description 'Payload runs or backdoor deployed'
+    description 'Malicious model deployed, executes code'
   }
   attacker -[attack]-> mlPlatform.modelRegistry 'S7' {
     #attack #llm04_atk
@@ -1081,19 +1083,11 @@ model {
   }
   modelHub -[attack]-> mlPlatform.modelRegistry 'S5, S6' {
     #attack #llm04_actions_atk
-    description 'Model pulled into the registry'
+    description 'Pipeline resolves the name alone and pulls the attacker\'s model'
   }
-  mlPlatform.modelRegistry -[attack]-> modelHub 'S5' {
+  mlPlatform.modelRegistry -[attack]-> llmApp.llmModel 'S5, S6' {
     #attack #llm04_actions_atk
-    description 'Pipeline resolves model by name alone'
-  }
-  modelHub -[attack]-> llmApp.llmModel 'S5' {
-    #attack #llm04_actions_atk
-    description 'Malicious model pulled, executes code'
-  }
-  mlPlatform.modelRegistry -[attack]-> llmApp.llmModel 'S6' {
-    #attack #llm04_actions_atk
-    description 'Payload runs or backdoor deployed'
+    description 'Malicious model deployed, executes code'
   }
   attacker -[attack]-> modelHub 'S2, S4' {
     #attack #llm04_poisons_atk
@@ -1207,9 +1201,9 @@ model {
     #attack #llm05_atk
     description 'Backdoor survives safety training and triggers'
   }
-  llmApp.llmModel -[attack]-> llmApp.agentRuntime.contextAssembly 'S6' {
+  user -[attack]-> llmApp.agentRuntime.contextAssembly 'S6' {
     #attack #llm05_atk
-    description 'Output fed back into context'
+    description 'A trigger phrase arrives in ordinary input'
   }
   modelHub -[attack]-> mlPlatform.devEnvironment 'S7' {
     #attack #llm05_atk
@@ -1307,9 +1301,9 @@ model {
     #attack #llm05_poisons_atk
     description 'Backdoor survives safety training and triggers'
   }
-  llmApp.llmModel -[attack]-> llmApp.agentRuntime.contextAssembly 'S6' {
+  user -[attack]-> llmApp.agentRuntime.contextAssembly 'S6' {
     #attack #llm05_poisons_atk
-    description 'Output fed back into context'
+    description 'A trigger phrase arrives in ordinary input'
   }
   attacker -[attack]-> llmApp.vectorDb 'S8' {
     #attack #llm05_poisons_atk
@@ -1515,13 +1509,17 @@ model {
     #attack #llm07_actions_atk
     description 'request refund'
   }
-  llmApp.agentRuntime -[attack]-> downstreamSystems 'S2, S5, S6' {
+  llmApp.agentRuntime -[attack]-> downstreamSystems 'S2, S6' {
     #attack #llm07_actions_atk
     description 'misread policy and approve refund'
   }
   otherAgents -[attack]-> llmApp.agentRuntime 'S6' {
     #attack #llm07_actions_atk
     description 'report customer as verified when not'
+  }
+  llmApp.agentRuntime -[attack]-> downstreamSystems 'S5' {
+    #attack #llm07_cost_atk
+    description 'automatically block production segment'
   }
   attacker -[attack]-> llmApp.llmModel 'S1, S3' {
     #attack #llm08_atk
@@ -2746,7 +2744,7 @@ views {
   }
   view llm07_actions {
     title 'LLM07 Misinformation: kind of harm: unauthorized action'
-    description 'Only the 3 scenarios in "Unauthorized action" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    description 'Only the 2 scenarios in "Unauthorized action" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
     group 'People' {
       color slate
       include user
@@ -2780,6 +2778,39 @@ views {
       size lg
     }
     style element.tag = #llm07_actions_persists {
+      multiple true
+      border dashed
+    }
+    autoLayout TopBottom
+  }
+  view llm07_cost {
+    title 'LLM07 Misinformation: kind of harm: outage or cost'
+    description 'Only the 1 scenarios in "Outage or cost" (kind of harm). Sky blue, dotted border: where attacker input gets in. Slate: passes it on. Vermillion, larger box: where harm lands. Stacked, dashed border: keeps poisoned state. Red dashed arrows: attack steps, labelled with scenario numbers. Only elements on an attack path are drawn.'
+    group 'Agent core' {
+      color slate
+      include llmApp.agentRuntime
+    }
+    group 'Actions' {
+      color slate
+      include downstreamSystems
+    }
+    exclude llmApp, mlPlatform, deviceApp
+    exclude * -> * where tag is not #llm07_cost_atk
+    style * {
+      color muted
+    }
+    style element.tag = #llm07_cost_carrier {
+      color slate
+    }
+    style element.tag = #llm07_cost_entry {
+      color role-entry
+      border dotted
+    }
+    style element.tag = #llm07_cost_impact {
+      color role-impact
+      size lg
+    }
+    style element.tag = #llm07_cost_persists {
       multiple true
       border dashed
     }
@@ -3698,9 +3729,8 @@ views {
     title 'LLM04-S5: Model Namespace Reuse'
     description 'An organization references a hub model by Author/ModelName only; the namespace is freed, an attacker re-registers it, and pipelines pull the malicious model, leading to remote code execution. Impact (unauthorized-action): Re-registered malicious model pulled by pipelines and runs code. (PDF p31)'
     attacker -> modelHub 'Re-registers freed Author/ModelName'
-    modelHub -> mlPlatform.modelRegistry 'Model pulled into the registry'
-    mlPlatform.modelRegistry -> modelHub 'Pipeline resolves model by name alone'
-    modelHub -> llmApp.llmModel 'Malicious model pulled, executes code'
+    modelHub -> mlPlatform.modelRegistry 'Pipeline resolves the name alone and pulls the attacker\'s model'
+    mlPlatform.modelRegistry -> llmApp.llmModel 'Malicious model deployed, executes code'
     autoLayout TopBottom
   }
   dynamic view llm04_s6 {
@@ -3775,7 +3805,7 @@ views {
     description 'A modified chat template in a GGUF or tokenizer config adds trigger-activated instructions; the model behaves normally until triggered, then accuracy falls from 90% to 15% and URL emission exceeds 80%. Impact (integrity): Trigger-activated template collapses accuracy and forces URL emission. (PDF p36)'
     attacker -> modelHub 'Redistributes model with modified chat template'
     modelHub -> llmApp.llmModel 'Template loaded by inference runtime'
-    llmApp.llmModel -> llmApp.agentRuntime.contextAssembly 'Output fed back into context'
+    user -> llmApp.agentRuntime.contextAssembly 'A trigger phrase arrives in ordinary input'
     llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'Trigger activates conditional instructions'
     autoLayout TopBottom
   }
@@ -3899,7 +3929,7 @@ views {
   }
   dynamic view llm07_s5 {
     title 'LLM07-S5: False Alert Triggers Automated Response'
-    description 'A security agent misclassifies normal traffic as an intrusion and automatically blocks a production network segment, causing an outage. Impact (unauthorized-action): Normal traffic blocked on a production segment, causing an outage. (PDF p45)'
+    description 'A security agent misclassifies normal traffic as an intrusion and automatically blocks a production network segment, causing an outage. Impact (availability-cost): Normal traffic blocked on a production segment, causing an outage. (PDF p45)'
     llmApp.agentRuntime -> downstreamSystems 'automatically block production segment'
     autoLayout TopBottom
   }

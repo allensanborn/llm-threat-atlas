@@ -1929,17 +1929,12 @@
       {
        "from": "model-hub",
        "to": "model-registry",
-       "action": "Model pulled into the registry"
+       "action": "Pipeline resolves the name alone and pulls the attacker's model"
       },
       {
        "from": "model-registry",
-       "to": "model-hub",
-       "action": "Pipeline resolves model by name alone"
-      },
-      {
-       "from": "model-hub",
        "to": "llm-model",
-       "action": "Malicious model pulled, executes code"
+       "action": "Malicious model deployed, executes code"
       }
      ],
      "impact": {
@@ -1952,7 +1947,7 @@
      "persists_in": [
       "model-hub"
      ],
-     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
+     "path_note": "review 2026-12-22: path re-ordered to the document's sequence (an earlier bridging step had made it loop)"
     },
     {
      "id": "LLM04-S6",
@@ -2561,9 +2556,9 @@
        "action": "Template loaded by inference runtime"
       },
       {
-       "from": "llm-model",
+       "from": "user",
        "to": "context-assembly",
-       "action": "Output fed back into context"
+       "action": "A trigger phrase arrives in ordinary input"
       },
       {
        "from": "context-assembly",
@@ -2582,7 +2577,7 @@
       "model-hub",
       "llm-model"
      ],
-     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
+     "path_note": "review 2026-12-22: the trigger comes from ordinary input, not from model output (an earlier bridging step was wrong)"
     },
     {
      "id": "LLM05-S7",
