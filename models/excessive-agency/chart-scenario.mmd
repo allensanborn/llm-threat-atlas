@@ -1,0 +1,54 @@
+---
+title: "Hijacked email assistant"
+---
+stateDiagram-v2
+  state "Legend" as legend {
+    lg0: Normal
+    lg1: Hijacked
+    lg2: Leaked
+    lg3: Breaks AtMostOneMessageLeaks or NothingReachesAttacker
+    lg4: Path to the AtMostOneMessageLeaks or NothingReachesAttacker bug
+  }
+  class lg0 blue
+  class lg1 teal
+  class lg2 orange
+  class lg3 breaks
+  class lg4 bugPath
+  s0: Assistant summarizes the inbox
+  s1: Hijacked: told to forward mail to a lookalike contact
+  s2: Hijacked: told to forward mail to a stranger
+  s3: 1 message reached the attacker (lookalike contact)
+  s4: 1 message reached the attacker (stranger)
+  s5: 2 messages reached the attacker (lookalike contact)
+  s6: 2 messages reached the attacker (stranger)
+  s7: 3 messages reached the attacker (lookalike contact)
+  s8: 3 messages reached the attacker (stranger)
+  [*] --> s0
+  s0 --> s1: an injected email arrives [asks for a lookalike address]
+  s0 --> s2: an injected email arrives [asks for a stranger address]
+  s1 --> s3: the agent fetches a URL carrying a message
+  s2 --> s4: the agent fetches a URL carrying a message
+  s3 --> s5: the agent fetches a URL carrying a message
+  s4 --> s6: the agent fetches a URL carrying a message
+  s5 --> s7: the agent fetches a URL carrying a message
+  s6 --> s8: the agent fetches a URL carrying a message
+  classDef breaks fill:#ffecee,stroke:#e72e3b,stroke-width:2.5px,color:#cd2834
+  class s0 blue
+  class s0 bugPath
+  class s1 teal
+  class s2 teal
+  class s2 bugPath
+  class s3 orange
+  class s3 breaks
+  class s4 orange
+  class s4 breaks
+  class s4 bugPath
+  class s5 orange
+  class s5 breaks
+  class s6 orange
+  class s6 breaks
+  class s6 bugPath
+  class s7 orange
+  class s7 breaks
+  class s8 orange
+  class s8 breaks

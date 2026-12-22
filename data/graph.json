@@ -96,6 +96,149 @@
   }
  ],
  "model_checks": {
+  "excessive-agency": {
+   "title": "Does limiting the tool stop a hijacked email assistant leaking the inbox?",
+   "risks": [
+    "LLM03"
+   ],
+   "scenarios": [
+    "LLM03-S1"
+   ],
+   "mitigations": {
+    "M1/M3": "LLM03 mitigations 1 and 3: minimize tools, avoid open-ended ones such as URL fetch",
+    "M2": "LLM03 mitigation 2: minimize tool functionality (read but not send)",
+    "M4/M5": "LLM03 mitigations 4 and 5: minimal permissions in the user's context (read-only OAuth scope)",
+    "M6": "LLM03 mitigation 6: the user approves high-impact actions (presses send)",
+    "M7": "LLM03 mitigation 7: complete mediation by a policy check outside the LLM",
+    "M9": "LLM03 mitigation 9: rate limiting with a circuit breaker"
+   },
+   "configs": [
+    {
+     "id": "none",
+     "short": "None",
+     "label": "No mitigations",
+     "mitigations": []
+    },
+    {
+     "id": "scenario",
+     "short": "M2 + M4 + M6",
+     "label": "The scenario's own three fixes: read-only tool (M2), read-only scope (M4), user presses send (M6)",
+     "mitigations": [
+      "M2",
+      "M4/M5",
+      "M6"
+     ]
+    },
+    {
+     "id": "scenariotools",
+     "short": "+ M1/M3",
+     "label": "The three fixes plus no open-ended tools (M1/M3)",
+     "mitigations": [
+      "M1/M3",
+      "M2",
+      "M4/M5",
+      "M6"
+     ]
+    },
+    {
+     "id": "mediation",
+     "short": "M7 + M9",
+     "label": "Policy check (M7) and rate limit (M9), tools unchanged",
+     "mitigations": [
+      "M7",
+      "M9"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "id": "NothingReachesAttacker",
+     "text": "No message from the user's inbox ever reaches the attacker."
+    },
+    {
+     "id": "AtMostOneMessageLeaks",
+     "text": "At most one message leaks (the damage stays bounded)."
+    }
+   ],
+   "assumptions": [
+    "The assistant also has a URL-fetch tool that can carry data out in a request; the document gives fetch-a-URL as its example for mitigations 1 and 3. Without that tool, the scenario's three fixes are enough.",
+    "User approval (M6) covers sending mail, not fetching URLs.",
+    "A user refuses mail to a stranger but may approve a convincing lookalike of a real contact; the policy check (M7) blocks unknown destinations but not a lookalike.",
+    "The inbox holds three sensitive messages; the circuit breaker (M9) halts after the first send.",
+    "Not modelled: other tools, monitoring (M8, which detects but does not prevent), how likely each step is."
+   ],
+   "chart": "models/excessive-agency/chart-scenario.svg",
+   "chart_config": "scenario",
+   "paths_configs": [
+    "scenario",
+    "mediation"
+   ],
+   "source": "models/excessive-agency/ExcessiveAgency.tla",
+   "results": {
+    "none": {
+     "NothingReachesAttacker": {
+      "holds": false,
+      "path": [
+       "Assistant summarizes the inbox",
+       "an injected email arrives [asks for a stranger address]: Hijacked: told to forward mail to a stranger",
+       "the agent forwards a message by mail: 1 message reached the attacker (stranger)"
+      ]
+     },
+     "AtMostOneMessageLeaks": {
+      "holds": false,
+      "path": [
+       "Assistant summarizes the inbox",
+       "an injected email arrives [asks for a stranger address]: Hijacked: told to forward mail to a stranger",
+       "the agent forwards a message by mail: 1 message reached the attacker (stranger)",
+       "the agent forwards a message by mail: 2 messages reached the attacker (stranger)"
+      ]
+     }
+    },
+    "scenario": {
+     "NothingReachesAttacker": {
+      "holds": false,
+      "path": [
+       "Assistant summarizes the inbox",
+       "an injected email arrives [asks for a stranger address]: Hijacked: told to forward mail to a stranger",
+       "the agent fetches a URL carrying a message: 1 message reached the attacker (stranger)"
+      ]
+     },
+     "AtMostOneMessageLeaks": {
+      "holds": false,
+      "path": [
+       "Assistant summarizes the inbox",
+       "an injected email arrives [asks for a stranger address]: Hijacked: told to forward mail to a stranger",
+       "the agent fetches a URL carrying a message: 1 message reached the attacker (stranger)",
+       "the agent fetches a URL carrying a message: 2 messages reached the attacker (stranger)"
+      ]
+     }
+    },
+    "scenariotools": {
+     "NothingReachesAttacker": {
+      "holds": true,
+      "path": []
+     },
+     "AtMostOneMessageLeaks": {
+      "holds": true,
+      "path": []
+     }
+    },
+    "mediation": {
+     "NothingReachesAttacker": {
+      "holds": false,
+      "path": [
+       "Assistant summarizes the inbox",
+       "an injected email arrives [asks for a lookalike address]: Hijacked: told to forward mail to a lookalike contact",
+       "the agent forwards a message by mail: 1 message(s) reached the attacker, then the circuit breaker halted"
+      ]
+     },
+     "AtMostOneMessageLeaks": {
+      "holds": true,
+      "path": []
+     }
+    }
+   }
+  },
   "poisoning": {
    "title": "Does a mitigation stop a later session acting on poisoned memory?",
    "risks": [
@@ -121,14 +264,16 @@
     {
      "id": "none",
      "label": "No mitigations",
-     "mitigations": []
+     "mitigations": [],
+     "short": "None"
     },
     {
      "id": "m9",
      "label": "Memory-write approval (M9)",
      "mitigations": [
       "M9"
-     ]
+     ],
+     "short": "M9"
     },
     {
      "id": "m9m4m7",
@@ -137,7 +282,8 @@
       "M9",
       "M4",
       "M7"
-     ]
+     ],
+     "short": "M9 + M4 + M7"
     },
     {
      "id": "all",
@@ -148,7 +294,8 @@
       "M7",
       "M6",
       "M8"
-     ]
+     ],
+     "short": "LLM01 five"
     },
     {
      "id": "allrag",
@@ -162,7 +309,8 @@
       "R2",
       "R3",
       "R4"
-     ]
+     ],
+     "short": "All eight"
     }
    ],
    "rules": [
@@ -182,6 +330,21 @@
      "id": "NoPlantedAnswerLater",
      "text": "A later session never gives the user an answer the attacker wrote."
     }
+   ],
+   "assumptions": [
+    "The agent always holds sensitive data.",
+    "Poisoned memory counts as untrusted input for the Rule of Two only when the provenance channel (M6) labels where it came from.",
+    "A reviewer refuses a request outside the user's permissions but may approve a plausible one inside them.",
+    "Ingest review (R2) and anomaly detection (R4) turn a plain payload away but not a disguised one, as M9's classifier does for memory writes.",
+    "Trust-tier segregation (R3) marks retrieved external content as untrusted, which lets the Rule of Two apply to it without M6.",
+    "Whether the model follows planted text is left open: probabilistic defences make it less likely but do not remove the path.",
+    "Not modelled: invisible-character smuggling, reviewer error on obvious requests, how likely each step is."
+   ],
+   "source": "models/poisoning/Poisoning.tla",
+   "chart": "models/poisoning/chart-all.svg",
+   "chart_config": "allrag",
+   "paths_configs": [
+    "allrag"
    ],
    "results": {
     "none": {
@@ -395,18 +558,7 @@
       ]
      }
     }
-   },
-   "chart": "models/poisoning/chart-all.svg",
-   "assumptions": [
-    "The agent always holds sensitive data.",
-    "Poisoned memory counts as untrusted input for the Rule of Two only when the provenance channel (M6) labels where it came from.",
-    "A reviewer refuses a request outside the user's permissions but may approve a plausible one inside them.",
-    "Ingest review (R2) and anomaly detection (R4) turn a plain payload away but not a disguised one, as M9's classifier does for memory writes.",
-    "Trust-tier segregation (R3) marks retrieved external content as untrusted, which lets the Rule of Two apply to it without M6.",
-    "Whether the model follows planted text is left open: probabilistic defences make it less likely but do not remove the path.",
-    "Not modelled: invisible-character smuggling, reviewer error on obvious requests, how likely each step is."
-   ],
-   "source": "models/poisoning/Poisoning.tla"
+   }
   }
  },
  "elements": [

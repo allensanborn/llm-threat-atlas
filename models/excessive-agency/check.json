@@ -1,0 +1,79 @@
+{
+ "title": "Does limiting the tool stop a hijacked email assistant leaking the inbox?",
+ "risks": [
+  "LLM03"
+ ],
+ "scenarios": [
+  "LLM03-S1"
+ ],
+ "mitigations": {
+  "M1/M3": "LLM03 mitigations 1 and 3: minimize tools, avoid open-ended ones such as URL fetch",
+  "M2": "LLM03 mitigation 2: minimize tool functionality (read but not send)",
+  "M4/M5": "LLM03 mitigations 4 and 5: minimal permissions in the user's context (read-only OAuth scope)",
+  "M6": "LLM03 mitigation 6: the user approves high-impact actions (presses send)",
+  "M7": "LLM03 mitigation 7: complete mediation by a policy check outside the LLM",
+  "M9": "LLM03 mitigation 9: rate limiting with a circuit breaker"
+ },
+ "configs": [
+  {
+   "id": "none",
+   "short": "None",
+   "label": "No mitigations",
+   "mitigations": []
+  },
+  {
+   "id": "scenario",
+   "short": "M2 + M4 + M6",
+   "label": "The scenario's own three fixes: read-only tool (M2), read-only scope (M4), user presses send (M6)",
+   "mitigations": [
+    "M2",
+    "M4/M5",
+    "M6"
+   ]
+  },
+  {
+   "id": "scenariotools",
+   "short": "+ M1/M3",
+   "label": "The three fixes plus no open-ended tools (M1/M3)",
+   "mitigations": [
+    "M1/M3",
+    "M2",
+    "M4/M5",
+    "M6"
+   ]
+  },
+  {
+   "id": "mediation",
+   "short": "M7 + M9",
+   "label": "Policy check (M7) and rate limit (M9), tools unchanged",
+   "mitigations": [
+    "M7",
+    "M9"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "NothingReachesAttacker",
+   "text": "No message from the user's inbox ever reaches the attacker."
+  },
+  {
+   "id": "AtMostOneMessageLeaks",
+   "text": "At most one message leaks (the damage stays bounded)."
+  }
+ ],
+ "assumptions": [
+  "The assistant also has a URL-fetch tool that can carry data out in a request; the document gives fetch-a-URL as its example for mitigations 1 and 3. Without that tool, the scenario's three fixes are enough.",
+  "User approval (M6) covers sending mail, not fetching URLs.",
+  "A user refuses mail to a stranger but may approve a convincing lookalike of a real contact; the policy check (M7) blocks unknown destinations but not a lookalike.",
+  "The inbox holds three sensitive messages; the circuit breaker (M9) halts after the first send.",
+  "Not modelled: other tools, monitoring (M8, which detects but does not prevent), how likely each step is."
+ ],
+ "chart": "chart-scenario.svg",
+ "chart_config": "scenario",
+ "paths_configs": [
+  "scenario",
+  "mediation"
+ ],
+ "source": "ExcessiveAgency.tla"
+}
