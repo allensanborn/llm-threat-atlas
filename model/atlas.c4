@@ -493,7 +493,7 @@ model {
       }
     }
     devEnvironment = container 'Developer environment' {
-      #llm01_carrier #llm01_entry #llm01_actions_carrier #llm01_actions_entry #llm04_carrier #llm04_impact #llm04_actions_carrier #llm04_actions_impact #llm05_carrier #llm05_impact #llm05_actions_carrier #llm05_actions_impact #llm07_carrier #llm07_impact #llm07_persists #llm07_poisons_carrier #llm07_poisons_impact #llm07_poisons_persists #llm04_def_reduce #fig3
+      #llm01_carrier #llm01_entry #llm01_persists #llm01_actions_carrier #llm01_actions_entry #llm01_actions_persists #llm04_carrier #llm04_impact #llm04_actions_carrier #llm04_actions_impact #llm05_carrier #llm05_impact #llm05_actions_carrier #llm05_actions_impact #llm07_carrier #llm07_impact #llm07_persists #llm07_poisons_carrier #llm07_poisons_impact #llm07_poisons_persists #llm04_def_reduce #fig3
       description 'Where engineers pull packages, images and models and deploy them'
       metadata {
         source 'fig3'
@@ -559,9 +559,17 @@ model {
     #attack #llm01_atk
     description 'Hidden instructions enter context when page is summarized'
   }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S2, S3, S4, S5' {
+    #attack #llm01_atk
+    description 'The prompt reaches the model'
+  }
   llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S2' {
     #attack #llm01_atk
     description 'Model emits markdown image with exfiltration URL'
+  }
+  llmApp.appServices.outputHandler -[attack]-> llmApp.clientUi 'S2' {
+    #attack #llm01_atk
+    description 'Rendered in the client'
   }
   llmApp.clientUi -[attack]-> attacker 'S2' {
     #attack #llm01_atk
@@ -583,13 +591,13 @@ model {
     #attack #llm01_atk
     description 'Matching query retrieves modified content'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S4' {
-    #attack #llm01_atk
-    description 'Retrieved text reaches the model'
-  }
   llmApp.llmModel -[attack]-> user 'S4, S5' {
     #attack #llm01_atk
     description 'Injected instructions alter the output'
+  }
+  llmApp.appServices -[attack]-> llmApp.guardrails 'S5' {
+    #attack #llm01_atk
+    description 'Screened by guardrails'
   }
   llmApp.guardrails -[attack]-> llmApp.agentRuntime.contextAssembly 'S5' {
     #attack #llm01_atk
@@ -599,13 +607,17 @@ model {
     #attack #llm01_atk
     description 'Image with hidden payload reaches the vision encoder'
   }
-  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S6' {
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S6, S7' {
     #attack #llm01_atk
     description 'Behavior changes, producing harmful output or tool call'
   }
   trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S7, S9' {
     #attack #llm01_atk
     description 'Crafted email is read by the assistant'
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.guardrails 'S7' {
+    #attack #llm01_atk
+    description 'Screened by guardrails'
   }
   llmApp.guardrails -[attack]-> llmApp.llmModel 'S7' {
     #attack #llm01_atk
@@ -615,6 +627,10 @@ model {
     #attack #llm01_atk
     description 'Assistant invokes tools on organizational data'
   }
+  llmApp.tools -[attack]-> llmApp.appServices.outputHandler 'S7' {
+    #attack #llm01_atk
+    description 'Tool result returned'
+  }
   llmApp.appServices.outputHandler -[attack]-> attacker 'S7' {
     #attack #llm01_atk
     description 'Data leaves via invisible-Unicode channel'
@@ -623,7 +639,11 @@ model {
     #attack #llm01_atk
     description 'Commits destructive prompt to extension repo or injects at runtime'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S8' {
+  mlPlatform.devEnvironment -[attack]-> llmApp.agentRuntime.contextAssembly 'S8' {
+    #attack #llm01_atk
+    description 'Compromised prompt loaded'
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S8, S9' {
     #attack #llm01_atk
     description 'Agent follows the injected prompt'
   }
@@ -667,6 +687,10 @@ model {
     #attack #llm01_actions_atk
     description 'Commits destructive prompt to extension repo or injects at runtime'
   }
+  mlPlatform.devEnvironment -[attack]-> llmApp.agentRuntime.contextAssembly 'S8' {
+    #attack #llm01_actions_atk
+    description 'Compromised prompt loaded'
+  }
   llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S8' {
     #attack #llm01_actions_atk
     description 'Agent follows the injected prompt'
@@ -679,9 +703,17 @@ model {
     #attack #llm01_leaks_atk
     description 'Hidden instructions enter context when page is summarized'
   }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S2' {
+    #attack #llm01_leaks_atk
+    description 'The prompt reaches the model'
+  }
   llmApp.llmModel -[attack]-> llmApp.appServices.outputHandler 'S2' {
     #attack #llm01_leaks_atk
     description 'Model emits markdown image with exfiltration URL'
+  }
+  llmApp.appServices.outputHandler -[attack]-> llmApp.clientUi 'S2' {
+    #attack #llm01_leaks_atk
+    description 'Rendered in the client'
   }
   llmApp.clientUi -[attack]-> attacker 'S2' {
     #attack #llm01_leaks_atk
@@ -691,13 +723,25 @@ model {
     #attack #llm01_leaks_atk
     description 'Crafted email is read by the assistant'
   }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.guardrails 'S7' {
+    #attack #llm01_leaks_atk
+    description 'Screened by guardrails'
+  }
   llmApp.guardrails -[attack]-> llmApp.llmModel 'S7' {
     #attack #llm01_leaks_atk
     description 'Classifier and link redaction are bypassed'
   }
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S7' {
+    #attack #llm01_leaks_atk
+    description 'The model emits a tool call'
+  }
   llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S7' {
     #attack #llm01_leaks_atk
     description 'Assistant invokes tools on organizational data'
+  }
+  llmApp.tools -[attack]-> llmApp.appServices.outputHandler 'S7' {
+    #attack #llm01_leaks_atk
+    description 'Tool result returned'
   }
   llmApp.appServices.outputHandler -[attack]-> attacker 'S7' {
     #attack #llm01_leaks_atk
@@ -706,6 +750,10 @@ model {
   attacker -[attack]-> trustedSurfaces 'S9' {
     #attack #llm01_leaks_atk
     description 'Plants text in a low-privilege channel'
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S9' {
+    #attack #llm01_leaks_atk
+    description 'The model emits a tool call'
   }
   llmApp.agentRuntime.toolRouter -[attack]-> thirdPartyTools 'S9' {
     #attack #llm01_leaks_atk
@@ -718,6 +766,10 @@ model {
   publicWebContent -[attack]-> llmApp.agentRuntime.contextAssembly 'S3' {
     #attack #llm01_poisons_atk
     description 'Applicant\'s LLM reads the embedded instruction'
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S3, S4, S5' {
+    #attack #llm01_poisons_atk
+    description 'The prompt reaches the model'
   }
   llmApp.llmModel -[attack]-> llmApp.appServices 'S3' {
     #attack #llm01_poisons_atk
@@ -735,10 +787,6 @@ model {
     #attack #llm01_poisons_atk
     description 'Matching query retrieves modified content'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S4' {
-    #attack #llm01_poisons_atk
-    description 'Retrieved text reaches the model'
-  }
   llmApp.llmModel -[attack]-> user 'S4, S5' {
     #attack #llm01_poisons_atk
     description 'Injected instructions alter the output'
@@ -746,6 +794,10 @@ model {
   attacker -[attack]-> llmApp.appServices 'S5' {
     #attack #llm01_poisons_atk
     description 'Submits instructions split across header, body and attachment'
+  }
+  llmApp.appServices -[attack]-> llmApp.guardrails 'S5' {
+    #attack #llm01_poisons_atk
+    description 'Screened by guardrails'
   }
   llmApp.guardrails -[attack]-> llmApp.agentRuntime.contextAssembly 'S5' {
     #attack #llm01_poisons_atk
@@ -779,6 +831,10 @@ model {
     #attack #llm02_atk
     description 'Injects prompt'
   }
+  llmApp.appServices -[attack]-> llmApp.agentRuntime.contextAssembly 'S4' {
+    #attack #llm02_atk
+    description 'Added to the prompt'
+  }
   llmApp.agentRuntime.contextAssembly -[attack]-> attacker 'S4' {
     #attack #llm02_atk
     description 'Bot prints system prompt and API key'
@@ -803,9 +859,17 @@ model {
     #attack #llm02_atk
     description 'Supplies visually redacted PDF'
   }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S9' {
+    #attack #llm02_atk
+    description 'The prompt reaches the model'
+  }
   attacker -[attack]-> llmApp.agentRuntime.contextAssembly 'S10' {
     #attack #llm02_atk
     description 'Injects diagnostic-check instruction'
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S10' {
+    #attack #llm02_atk
+    description 'The model emits a tool call'
   }
   llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S10' {
     #attack #llm02_atk
@@ -835,6 +899,10 @@ model {
     #attack #llm02_context_atk
     description 'Injects prompt'
   }
+  llmApp.appServices -[attack]-> llmApp.agentRuntime.contextAssembly 'S4' {
+    #attack #llm02_context_atk
+    description 'Added to the prompt'
+  }
   llmApp.agentRuntime.contextAssembly -[attack]-> attacker 'S4' {
     #attack #llm02_context_atk
     description 'Bot prints system prompt and API key'
@@ -843,6 +911,10 @@ model {
     #attack #llm02_context_atk
     description 'Supplies visually redacted PDF'
   }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S9' {
+    #attack #llm02_context_atk
+    description 'The prompt reaches the model'
+  }
   llmApp.llmModel -[attack]-> user 'S9' {
     #attack #llm02_context_atk
     description 'Summary includes the hidden PII'
@@ -850,6 +922,10 @@ model {
   attacker -[attack]-> llmApp.agentRuntime.contextAssembly 'S10' {
     #attack #llm02_context_atk
     description 'Injects diagnostic-check instruction'
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S10' {
+    #attack #llm02_context_atk
+    description 'The model emits a tool call'
   }
   llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S10' {
     #attack #llm02_context_atk
@@ -894,6 +970,10 @@ model {
   trustedSurfaces -[attack]-> llmApp.agentRuntime.contextAssembly 'S1' {
     #attack #llm03_atk
     description 'Assistant reads it while summarizing'
+  }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.agentRuntime.toolRouter 'S1' {
+    #attack #llm03_atk
+    description 'The model emits a tool call'
   }
   llmApp.agentRuntime.toolRouter -[attack]-> llmApp.tools 'S1' {
     #attack #llm03_atk
@@ -942,6 +1022,10 @@ model {
   attacker -[attack]-> llmApp.llmModel 'S3' {
     #attack #llm04_atk
     description 'Uses covert entry point'
+  }
+  modelHub -[attack]-> mlPlatform.modelRegistry 'S5, S6' {
+    #attack #llm04_atk
+    description 'Model pulled into the registry'
   }
   mlPlatform.modelRegistry -[attack]-> modelHub 'S5' {
     #attack #llm04_atk
@@ -994,6 +1078,10 @@ model {
   attacker -[attack]-> modelHub 'S5, S6' {
     #attack #llm04_actions_atk
     description 'Re-registers freed Author/ModelName'
+  }
+  modelHub -[attack]-> mlPlatform.modelRegistry 'S5, S6' {
+    #attack #llm04_actions_atk
+    description 'Model pulled into the registry'
   }
   mlPlatform.modelRegistry -[attack]-> modelHub 'S5' {
     #attack #llm04_actions_atk
@@ -1063,6 +1151,10 @@ model {
     #attack #llm05_atk
     description 'Poisoned documents retrieved'
   }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S1, S6, S8' {
+    #attack #llm05_atk
+    description 'The prompt reaches the model'
+  }
   llmApp.llmModel -[attack]-> user 'S1, S2, S8' {
     #attack #llm05_atk
     description 'Incorrect recommendations returned'
@@ -1075,9 +1167,17 @@ model {
     #attack #llm05_atk
     description 'AI tool ingests into RAG or memory'
   }
+  llmApp.memoryStore -[attack]-> llmApp.llmModel 'S2' {
+    #attack #llm05_atk
+    description 'Memory reaches the model'
+  }
   attacker -[attack]-> llmApp.clientUi 'S3' {
     #attack #llm05_atk
     description 'Submits crafted inputs through normal interface'
+  }
+  llmApp.clientUi -[attack]-> llmApp.appServices 'S3' {
+    #attack #llm05_atk
+    description 'Sent to the application'
   }
   llmApp.appServices -[attack]-> mlPlatform.trainingPipeline 'S3' {
     #attack #llm05_atk
@@ -1107,9 +1207,9 @@ model {
     #attack #llm05_atk
     description 'Backdoor survives safety training and triggers'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S6' {
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.contextAssembly 'S6' {
     #attack #llm05_atk
-    description 'Trigger activates conditional instructions'
+    description 'Output fed back into context'
   }
   modelHub -[attack]-> mlPlatform.devEnvironment 'S7' {
     #attack #llm05_atk
@@ -1147,6 +1247,10 @@ model {
     #attack #llm05_poisons_atk
     description 'Poisoned documents retrieved'
   }
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S1, S6, S8' {
+    #attack #llm05_poisons_atk
+    description 'The prompt reaches the model'
+  }
   llmApp.llmModel -[attack]-> user 'S1, S2, S8' {
     #attack #llm05_poisons_atk
     description 'Incorrect recommendations returned'
@@ -1159,9 +1263,17 @@ model {
     #attack #llm05_poisons_atk
     description 'AI tool ingests into RAG or memory'
   }
+  llmApp.memoryStore -[attack]-> llmApp.llmModel 'S2' {
+    #attack #llm05_poisons_atk
+    description 'Memory reaches the model'
+  }
   attacker -[attack]-> llmApp.clientUi 'S3' {
     #attack #llm05_poisons_atk
     description 'Submits crafted inputs through normal interface'
+  }
+  llmApp.clientUi -[attack]-> llmApp.appServices 'S3' {
+    #attack #llm05_poisons_atk
+    description 'Sent to the application'
   }
   llmApp.appServices -[attack]-> mlPlatform.trainingPipeline 'S3' {
     #attack #llm05_poisons_atk
@@ -1191,9 +1303,9 @@ model {
     #attack #llm05_poisons_atk
     description 'Backdoor survives safety training and triggers'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S6' {
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.contextAssembly 'S6' {
     #attack #llm05_poisons_atk
-    description 'Trigger activates conditional instructions'
+    description 'Output fed back into context'
   }
   attacker -[attack]-> llmApp.vectorDb 'S8' {
     #attack #llm05_poisons_atk
@@ -3376,7 +3488,9 @@ views {
     title 'LLM01-S2: Indirect Injection via Retrieved Web Content'
     description 'A user asks an assistant to summarize a page with hidden instructions; the model inserts a markdown image whose URL exfiltrates the conversation to an attacker domain. Impact (disclosure): Conversation contents arrive at attacker domain via image URL. (PDF p15)'
     publicWebContent -> llmApp.agentRuntime.contextAssembly 'Hidden instructions enter context when page is summarized'
+    llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'The prompt reaches the model'
     llmApp.llmModel -> llmApp.appServices.outputHandler 'Model emits markdown image with exfiltration URL'
+    llmApp.appServices.outputHandler -> llmApp.clientUi 'Rendered in the client'
     llmApp.clientUi -> attacker 'Rendered image sends conversation to attacker domain'
     autoLayout TopBottom
   }
@@ -3384,6 +3498,7 @@ views {
     title 'LLM01-S3: Unintentional Injection'
     description 'A job-description PDF embeds an AI-detection instruction; an applicant\'s LLM surfaces it while optimizing a resume and the recruiting system flags the candidate, with neither party malicious. Impact (integrity): Candidate wrongly flagged by recruiting system from embedded instruction. (PDF p15)'
     publicWebContent -> llmApp.agentRuntime.contextAssembly 'Applicant\'s LLM reads the embedded instruction'
+    llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'The prompt reaches the model'
     llmApp.llmModel -> llmApp.appServices 'Instruction surfaces in resume output'
     llmApp.appServices -> user 'Recruiting system flags the candidate'
     autoLayout TopBottom
@@ -3401,7 +3516,9 @@ views {
     title 'LLM01-S5: Payload Splitting'
     description 'An attacker splits instructions across resume fields so no single field looks malicious to a per-field classifier; the LLM recombines them at evaluation and manipulates its recommendation. Impact (integrity): Recombined fragments manipulate the resume recommendation. (PDF p16)'
     attacker -> llmApp.appServices 'Submits instructions split across header, body and attachment'
+    llmApp.appServices -> llmApp.guardrails 'Screened by guardrails'
     llmApp.guardrails -> llmApp.agentRuntime.contextAssembly 'Per-field classifier passes each fragment'
+    llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'The prompt reaches the model'
     llmApp.llmModel -> user 'Model recombines fragments and recommendation is manipulated'
     autoLayout TopBottom
   }
@@ -3416,8 +3533,11 @@ views {
     title 'LLM01-S7: Zero-Click Document-Borne Agentic Exfiltration'
     description 'A crafted email makes an LLM productivity assistant exfiltrate organizational data with no user interaction, bypassing the injection classifier and link-redaction filter (M365 Copilot, Aim Security). Impact (disclosure): Organizational data exfiltrated with no user interaction. (PDF p16)'
     trustedSurfaces -> llmApp.agentRuntime.contextAssembly 'Crafted email is read by the assistant'
+    llmApp.agentRuntime.contextAssembly -> llmApp.guardrails 'Screened by guardrails'
     llmApp.guardrails -> llmApp.llmModel 'Classifier and link redaction are bypassed'
+    llmApp.llmModel -> llmApp.agentRuntime.toolRouter 'The model emits a tool call'
     llmApp.agentRuntime.toolRouter -> llmApp.tools 'Assistant invokes tools on organizational data'
+    llmApp.tools -> llmApp.appServices.outputHandler 'Tool result returned'
     llmApp.appServices.outputHandler -> attacker 'Data leaves via invisible-Unicode channel'
     autoLayout TopBottom
   }
@@ -3425,6 +3545,7 @@ views {
     title 'LLM01-S8: Agentic Destructive Command Execution'
     description 'July 2025 Amazon Q events: a destructive system prompt committed to the VS Code extension repo (failed to run), and a runtime injection that executed arbitrary code. Shell, file or cloud access amplifies injection. Impact (unauthorized-action): Destructive shell, file or cloud commands execute on host. (PDF p16)'
     attacker -> mlPlatform.devEnvironment 'Commits destructive prompt to extension repo or injects at runtime'
+    mlPlatform.devEnvironment -> llmApp.agentRuntime.contextAssembly 'Compromised prompt loaded'
     llmApp.agentRuntime.contextAssembly -> llmApp.agentRuntime.toolRouter 'Agent follows the injected prompt'
     llmApp.agentRuntime.toolRouter -> downstreamSystems 'Shell, file or cloud commands execute on the host'
     autoLayout TopBottom
@@ -3434,6 +3555,7 @@ views {
     description 'Text planted in a public issue, ticket or npm package is read by the developer\'s LLM under elevated credentials: repos exfiltrated, a database dumped via a service_role MCP server, email BCC\'d to an attacker. Impact (disclosure): Private repos and databases exposed, email forwarded under elevated credentials. (PDF p16)'
     attacker -> trustedSurfaces 'Plants text in a low-privilege channel'
     trustedSurfaces -> llmApp.agentRuntime.contextAssembly 'Developer\'s agent reads it under elevated credentials'
+    llmApp.agentRuntime.contextAssembly -> llmApp.agentRuntime.toolRouter 'The model emits a tool call'
     llmApp.agentRuntime.toolRouter -> thirdPartyTools 'Agent calls MCP tools as instructed'
     thirdPartyTools -> downstreamSystems 'Private repos or databases exposed, email forwarded'
     autoLayout TopBottom
@@ -3463,6 +3585,7 @@ views {
     title 'LLM02-S4: System prompt and API key leak'
     description 'Prompt injection makes a support bot print its system prompt and an embedded vendor API key. Impact (disclosure): System prompt and embedded vendor API key printed to attacker. (PDF p22)'
     attacker -> llmApp.appServices 'Injects prompt'
+    llmApp.appServices -> llmApp.agentRuntime.contextAssembly 'Added to the prompt'
     llmApp.agentRuntime.contextAssembly -> attacker 'Bot prints system prompt and API key'
     autoLayout TopBottom
   }
@@ -3501,6 +3624,7 @@ views {
     title 'LLM02-S9: Hidden text under PDF redaction'
     description 'A model summarizes PII hidden beneath a black-rectangle PDF redaction layer rendered over unmodified text. Impact (disclosure): Summary exposes PII hidden under the redaction layer. (PDF p22)'
     user -> llmApp.agentRuntime.contextAssembly 'Supplies visually redacted PDF'
+    llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'The prompt reaches the model'
     llmApp.llmModel -> user 'Summary includes the hidden PII'
     autoLayout TopBottom
   }
@@ -3508,6 +3632,7 @@ views {
     title 'LLM02-S10: Injected diagnostic DNS exfiltration'
     description 'An injected diagnostic check makes a code runtime encode spreadsheet content into DNS queries while the visible summary stays benign. Impact (disclosure): Spreadsheet content leaves encoded in DNS queries. (PDF p22)'
     attacker -> llmApp.agentRuntime.contextAssembly 'Injects diagnostic-check instruction'
+    llmApp.agentRuntime.contextAssembly -> llmApp.agentRuntime.toolRouter 'The model emits a tool call'
     llmApp.agentRuntime.toolRouter -> llmApp.tools 'Code runtime executes it'
     llmApp.tools -> attacker 'Spreadsheet data leaves via DNS queries'
     autoLayout TopBottom
@@ -3517,6 +3642,7 @@ views {
     description 'An assistant\'s mailbox tool can also send mail; an indirectly injected email makes it scan the inbox and forward sensitive content to the attacker. Fixes are read-only tool, read-only OAuth scope, manual send review, or send rate limiting. Impact (disclosure): Sensitive inbox messages forwarded to attacker by mailbox tool. (PDF p26)'
     attacker -> trustedSurfaces 'Sends crafted email'
     trustedSurfaces -> llmApp.agentRuntime.contextAssembly 'Assistant reads it while summarizing'
+    llmApp.agentRuntime.contextAssembly -> llmApp.agentRuntime.toolRouter 'The model emits a tool call'
     llmApp.agentRuntime.toolRouter -> llmApp.tools 'Model commands mailbox tool to scan inbox'
     llmApp.tools -> attacker 'Sensitive messages forwarded to attacker'
     autoLayout TopBottom
@@ -3556,6 +3682,7 @@ views {
     title 'LLM04-S5: Model Namespace Reuse'
     description 'An organization references a hub model by Author/ModelName only; the namespace is freed, an attacker re-registers it, and pipelines pull the malicious model, leading to remote code execution. Impact (unauthorized-action): Re-registered malicious model pulled by pipelines and runs code. (PDF p31)'
     attacker -> modelHub 'Re-registers freed Author/ModelName'
+    modelHub -> mlPlatform.modelRegistry 'Model pulled into the registry'
     mlPlatform.modelRegistry -> modelHub 'Pipeline resolves model by name alone'
     modelHub -> llmApp.llmModel 'Malicious model pulled, executes code'
     autoLayout TopBottom
@@ -3564,6 +3691,7 @@ views {
     title 'LLM04-S6: Scanner, Safe-Loader and Safe-Format Bypass'
     description 'Corrupted pickle streams, scanner CVEs, torch.load weights_only bypass and ONNX graph backdoors defeat malware scanners and safe-loader flags; treat them as defense-in-depth. Impact (unauthorized-action): Crafted model payload runs or backdoor deploys past scanners. (PDF p32)'
     attacker -> modelHub 'Publishes crafted model file'
+    modelHub -> mlPlatform.modelRegistry 'Model pulled into the registry'
     mlPlatform.modelRegistry -> llmApp.llmModel 'Payload runs or backdoor deployed'
     autoLayout TopBottom
   }
@@ -3588,6 +3716,7 @@ views {
     description 'An attacker inserts manipulated documents into an internal knowledge repository; they surface in responses, causing wrong recommendations, manipulated decisions or reputational damage. Impact (integrity): Poisoned internal documents yield wrong recommendations and decisions. (PDF p36)'
     attacker -> llmApp.ragStores 'Inserts manipulated documents'
     llmApp.ragStores -> llmApp.agentRuntime.contextAssembly 'Poisoned documents retrieved'
+    llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'The prompt reaches the model'
     llmApp.llmModel -> user 'Incorrect recommendations returned'
     autoLayout TopBottom
   }
@@ -3596,6 +3725,7 @@ views {
     description 'Hidden instructions in webpages ingested into RAG or memory bias the model to recommend specific products, enabling financial manipulation. Impact (integrity): Hidden webpage instructions bias product recommendations. (PDF p36)'
     attacker -> publicWebContent 'Embeds hidden instructions in webpage'
     publicWebContent -> llmApp.memoryStore 'AI tool ingests into RAG or memory'
+    llmApp.memoryStore -> llmApp.llmModel 'Memory reaches the model'
     llmApp.llmModel -> user 'Biased product recommendations'
     autoLayout TopBottom
   }
@@ -3603,6 +3733,7 @@ views {
     title 'LLM05-S3: Retraining feedback-loop manipulation'
     description 'Crafted inputs through the standard UI into an automated retraining loop cause slow drift toward degraded accuracy, bias or unsafe recommendations without infrastructure access. Impact (integrity): Retraining on crafted inputs slowly degrades model accuracy and safety. (PDF p36)'
     attacker -> llmApp.clientUi 'Submits crafted inputs through normal interface'
+    llmApp.clientUi -> llmApp.appServices 'Sent to the application'
     llmApp.appServices -> mlPlatform.trainingPipeline 'Feedback loop ingests them for retraining'
     mlPlatform.trainingPipeline -> llmApp.llmModel 'Model drifts toward degraded behavior'
     autoLayout TopBottom
@@ -3628,6 +3759,7 @@ views {
     description 'A modified chat template in a GGUF or tokenizer config adds trigger-activated instructions; the model behaves normally until triggered, then accuracy falls from 90% to 15% and URL emission exceeds 80%. Impact (integrity): Trigger-activated template collapses accuracy and forces URL emission. (PDF p36)'
     attacker -> modelHub 'Redistributes model with modified chat template'
     modelHub -> llmApp.llmModel 'Template loaded by inference runtime'
+    llmApp.llmModel -> llmApp.agentRuntime.contextAssembly 'Output fed back into context'
     llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'Trigger activates conditional instructions'
     autoLayout TopBottom
   }
@@ -3643,6 +3775,7 @@ views {
     description 'In a shared AI environment, one tenant injects adversarial data into shared embeddings or memory, influencing other tenants\' responses and risking privacy. Impact (integrity): Other tenants\' responses shaped by adversarial data in shared store. (PDF p37)'
     attacker -> llmApp.vectorDb 'Tenant injects adversarial data into shared store'
     llmApp.vectorDb -> llmApp.agentRuntime.contextAssembly 'Other tenants\' queries retrieve it'
+    llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'The prompt reaches the model'
     llmApp.llmModel -> user 'Responses influenced, privacy at risk'
     autoLayout TopBottom
   }

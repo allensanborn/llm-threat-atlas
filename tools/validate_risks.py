@@ -30,7 +30,22 @@ def order_errors(path, steps, imp, pers):
     return [f"{path}: persists_in {p!r} is only reached after the harm lands" for p in pers if p in seq and seq.index(p) > harm_last]
 
 
-def check(vocab, risks):
+def continuity_errors(path, steps, elements):
+    """Each step starts where the attack already is (an element reached earlier, or its parent or child),
+    unless a person starts it: a user or attacker acts on their own."""
+    kind = {e["id"]: e["kind"] for e in elements}
+    parent = {e["id"]: e.get("parent") for e in elements}
+    related = lambda a, b: a == b or parent.get(a) == b or parent.get(b) == a  # noqa: E731
+    reached, errs = {steps[0].get("from"), steps[0].get("to")}, []
+    for j, st in enumerate(steps[1:], start=2):
+        f = st.get("from")
+        if f in kind and kind[f] != "person" and not any(related(f, x) for x in reached):
+            errs.append(f"{path}.path[{j}]: starts at {f!r}, which no earlier step reaches")
+        reached |= {st.get("from"), st.get("to")}
+    return errs
+
+
+def check(vocab, risks, elements=None):
     errs = []
     ids = set()
 
@@ -117,6 +132,8 @@ def check(vocab, risks):
                     else:
                         errs += [f"{path}: persists_in {e!r} is not on the scenario path" for e in pers if e not in on_path]
                     errs += order_errors(path, path_steps, imp, pers)
+                    if elements:
+                        errs += continuity_errors(path, path_steps, elements)
                     a = it.get("anatomy")
                     if a is not None and not (isinstance(a, dict) and set(a) <= {"surface", "propagation", "encoding"}):
                         errs.append(f"{path}: anatomy must be null or {{surface, propagation, encoding}}")
@@ -126,11 +143,12 @@ def check(vocab, risks):
 
 
 def main(vocab_path, *parts):
-    vocab = {e["id"] for e in json.load(open(vocab_path, encoding="utf-8"))["elements"]}
+    elements = json.load(open(vocab_path, encoding="utf-8"))["elements"]
+    vocab = {e["id"] for e in elements}
     errs = []
     for p in parts:
         data = json.load(open(p, encoding="utf-8"))
-        errs += [f"{p}: {e}" for e in check(vocab, data["risks"])]
+        errs += [f"{p}: {e}" for e in check(vocab, data["risks"], elements)]
     print("\n".join(errs) or "OK")
     sys.exit(1 if errs else 0)
 

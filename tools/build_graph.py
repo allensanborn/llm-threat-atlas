@@ -45,7 +45,7 @@ def main():
     vocab = {e["id"] for e in comps["elements"]}
     figs = load("data/figures.json")
     risks = [r for p in sorted(glob.glob("data/risks-*.json")) for r in load(p)["risks"]]
-    errs = validate_risks.check(vocab, risks)
+    errs = validate_risks.check(vocab, risks, comps["elements"])
     appx = load("data/appendix-a.json")
 
     rids = [r["risk"] for r in risks]

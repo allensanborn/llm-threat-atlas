@@ -302,9 +302,19 @@
        "action": "Hidden instructions enter context when page is summarized"
       },
       {
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "The prompt reaches the model"
+      },
+      {
        "from": "llm-model",
        "to": "output-handler",
        "action": "Model emits markdown image with exfiltration URL"
+      },
+      {
+       "from": "output-handler",
+       "to": "client-ui",
+       "action": "Rendered in the client"
       },
       {
        "from": "client-ui",
@@ -319,7 +329,8 @@
       ],
       "what": "Conversation contents arrive at attacker domain via image URL"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM01-S3",
@@ -341,6 +352,11 @@
        "action": "Applicant's LLM reads the embedded instruction"
       },
       {
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "The prompt reaches the model"
+      },
+      {
        "from": "llm-model",
        "to": "app-services",
        "action": "Instruction surfaces in resume output"
@@ -358,7 +374,8 @@
       ],
       "what": "Candidate wrongly flagged by recruiting system from embedded instruction"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM01-S4",
@@ -431,9 +448,19 @@
        "action": "Submits instructions split across header, body and attachment"
       },
       {
+       "from": "app-services",
+       "to": "guardrails",
+       "action": "Screened by guardrails"
+      },
+      {
        "from": "guardrails",
        "to": "context-assembly",
        "action": "Per-field classifier passes each fragment"
+      },
+      {
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "The prompt reaches the model"
       },
       {
        "from": "llm-model",
@@ -448,7 +475,8 @@
       ],
       "what": "Recombined fragments manipulate the resume recommendation"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM01-S6",
@@ -507,14 +535,29 @@
        "action": "Crafted email is read by the assistant"
       },
       {
+       "from": "context-assembly",
+       "to": "guardrails",
+       "action": "Screened by guardrails"
+      },
+      {
        "from": "guardrails",
        "to": "llm-model",
        "action": "Classifier and link redaction are bypassed"
       },
       {
+       "from": "llm-model",
+       "to": "tool-router",
+       "action": "The model emits a tool call"
+      },
+      {
        "from": "tool-router",
        "to": "tools",
        "action": "Assistant invokes tools on organizational data"
+      },
+      {
+       "from": "tools",
+       "to": "output-handler",
+       "action": "Tool result returned"
       },
       {
        "from": "output-handler",
@@ -529,7 +572,8 @@
       ],
       "what": "Organizational data exfiltrated with no user interaction"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM01-S8",
@@ -553,6 +597,11 @@
        "action": "Commits destructive prompt to extension repo or injects at runtime"
       },
       {
+       "from": "dev-environment",
+       "to": "context-assembly",
+       "action": "Compromised prompt loaded"
+      },
+      {
        "from": "context-assembly",
        "to": "tool-router",
        "action": "Agent follows the injected prompt"
@@ -570,7 +619,10 @@
       ],
       "what": "Destructive shell, file or cloud commands execute on host"
      },
-     "persists_in": []
+     "persists_in": [
+      "dev-environment"
+     ],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM01-S9",
@@ -599,6 +651,11 @@
        "action": "Developer's agent reads it under elevated credentials"
       },
       {
+       "from": "context-assembly",
+       "to": "tool-router",
+       "action": "The model emits a tool call"
+      },
+      {
        "from": "tool-router",
        "to": "third-party-tools",
        "action": "Agent calls MCP tools as instructed"
@@ -618,7 +675,8 @@
      },
      "persists_in": [
       "trusted-surfaces"
-     ]
+     ],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     }
    ]
   },
@@ -1040,6 +1098,11 @@
        "action": "Injects prompt"
       },
       {
+       "from": "app-services",
+       "to": "context-assembly",
+       "action": "Added to the prompt"
+      },
+      {
        "from": "context-assembly",
        "to": "attacker",
        "action": "Bot prints system prompt and API key"
@@ -1052,7 +1115,8 @@
       ],
       "what": "System prompt and embedded vendor API key printed to attacker"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM02-S5",
@@ -1211,6 +1275,11 @@
        "action": "Supplies visually redacted PDF"
       },
       {
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "The prompt reaches the model"
+      },
+      {
        "from": "llm-model",
        "to": "user",
        "action": "Summary includes the hidden PII"
@@ -1223,7 +1292,8 @@
       ],
       "what": "Summary exposes PII hidden under the redaction layer"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM02-S10",
@@ -1240,6 +1310,11 @@
        "from": "attacker",
        "to": "context-assembly",
        "action": "Injects diagnostic-check instruction"
+      },
+      {
+       "from": "context-assembly",
+       "to": "tool-router",
+       "action": "The model emits a tool call"
       },
       {
        "from": "tool-router",
@@ -1259,7 +1334,8 @@
       ],
       "what": "Spreadsheet content leaves encoded in DNS queries"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     }
    ]
   },
@@ -1472,6 +1548,11 @@
        "action": "Assistant reads it while summarizing"
       },
       {
+       "from": "context-assembly",
+       "to": "tool-router",
+       "action": "The model emits a tool call"
+      },
+      {
        "from": "tool-router",
        "to": "tools",
        "action": "Model commands mailbox tool to scan inbox"
@@ -1489,7 +1570,8 @@
       ],
       "what": "Sensitive inbox messages forwarded to attacker by mailbox tool"
      },
-     "persists_in": []
+     "persists_in": [],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     }
    ]
   },
@@ -1834,6 +1916,11 @@
        "action": "Re-registers freed Author/ModelName"
       },
       {
+       "from": "model-hub",
+       "to": "model-registry",
+       "action": "Model pulled into the registry"
+      },
+      {
        "from": "model-registry",
        "to": "model-hub",
        "action": "Pipeline resolves model by name alone"
@@ -1853,7 +1940,8 @@
      },
      "persists_in": [
       "model-hub"
-     ]
+     ],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM04-S6",
@@ -1870,6 +1958,11 @@
        "from": "attacker",
        "to": "model-hub",
        "action": "Publishes crafted model file"
+      },
+      {
+       "from": "model-hub",
+       "to": "model-registry",
+       "action": "Model pulled into the registry"
       },
       {
        "from": "model-registry",
@@ -1891,7 +1984,8 @@
      },
      "persists_in": [
       "llm-model"
-     ]
+     ],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM04-S7",
@@ -2243,6 +2337,11 @@
        "action": "Poisoned documents retrieved"
       },
       {
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "The prompt reaches the model"
+      },
+      {
        "from": "llm-model",
        "to": "user",
        "action": "Incorrect recommendations returned"
@@ -2257,7 +2356,8 @@
      },
      "persists_in": [
       "rag-stores"
-     ]
+     ],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM05-S2",
@@ -2282,6 +2382,11 @@
        "action": "AI tool ingests into RAG or memory"
       },
       {
+       "from": "memory-store",
+       "to": "llm-model",
+       "action": "Memory reaches the model"
+      },
+      {
        "from": "llm-model",
        "to": "user",
        "action": "Biased product recommendations"
@@ -2296,7 +2401,8 @@
      },
      "persists_in": [
       "memory-store"
-     ]
+     ],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM05-S3",
@@ -2313,6 +2419,11 @@
        "from": "attacker",
        "to": "client-ui",
        "action": "Submits crafted inputs through normal interface"
+      },
+      {
+       "from": "client-ui",
+       "to": "app-services",
+       "action": "Sent to the application"
       },
       {
        "from": "app-services",
@@ -2335,7 +2446,8 @@
      "persists_in": [
       "training-pipeline",
       "llm-model"
-     ]
+     ],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM05-S4",
@@ -2438,6 +2550,11 @@
        "action": "Template loaded by inference runtime"
       },
       {
+       "from": "llm-model",
+       "to": "context-assembly",
+       "action": "Output fed back into context"
+      },
+      {
        "from": "context-assembly",
        "to": "llm-model",
        "action": "Trigger activates conditional instructions"
@@ -2453,7 +2570,8 @@
      "persists_in": [
       "model-hub",
       "llm-model"
-     ]
+     ],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM05-S7",
@@ -2509,6 +2627,11 @@
        "action": "Other tenants' queries retrieve it"
       },
       {
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "The prompt reaches the model"
+      },
+      {
        "from": "llm-model",
        "to": "user",
        "action": "Responses influenced, privacy at risk"
@@ -2523,7 +2646,8 @@
      },
      "persists_in": [
       "vector-db"
-     ]
+     ],
+     "path_note": "review 2026-12-22: bridged a gap where the extracted path skipped an architecture hop"
     },
     {
      "id": "LLM05-S9",
