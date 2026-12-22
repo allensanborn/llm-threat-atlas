@@ -3590,7 +3590,9 @@
       ],
       "what": "Pickle payload runs on load, enabling host compromise and lateral movement"
      },
-     "persists_in": []
+     "persists_in": [
+      "dev-environment"
+     ]
     },
     {
      "id": "LLM05-S8",
@@ -3658,7 +3660,17 @@
        "action": "Later sessions read the poisoned memory"
       },
       {
-       "from": "agent-runtime",
+       "from": "context-assembly",
+       "to": "llm-model",
+       "action": "The prompt reaches the model"
+      },
+      {
+       "from": "llm-model",
+       "to": "tool-router",
+       "action": "The model emits a tool call"
+      },
+      {
+       "from": "tool-router",
        "to": "downstream-systems",
        "action": "Agent follows attacker-controlled logic"
       }
@@ -3672,7 +3684,8 @@
      },
      "persists_in": [
       "memory-store"
-     ]
+     ],
+     "path_note": "review 2026-12-22: routed through the model and tool router"
     }
    ],
    "ring": "entry",

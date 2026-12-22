@@ -401,11 +401,11 @@ model {
       }
     }
     agentRuntime = container 'LLM automation (agent runtime / orchestrator)' {
-      #llm05_carrier #llm05_actions_carrier #llm06_carrier #llm06_entry #llm06_cost_carrier #llm06_cost_entry #llm07_carrier #llm07_entry #llm07_poisons_carrier #llm07_poisons_entry #llm07_actions_carrier #llm07_actions_entry #llm01_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
+      #llm06_carrier #llm06_entry #llm06_cost_carrier #llm06_cost_entry #llm07_carrier #llm07_entry #llm07_poisons_carrier #llm07_poisons_entry #llm07_actions_carrier #llm07_actions_entry #llm01_def_bound #llm05_def_bound #llm06_def_bound #llm07_def_bound
       description 'Orchestrates the model loop: builds context, picks tools, iterates'
       metadata {
         source 'fig4'
-        attackPaths 'LLM05 LLM06 LLM07'
+        attackPaths 'LLM06 LLM07'
       }
       contextAssembly = component 'Context assembly (system prompt, history, retrieved text, hidden context)' {
         #llm01_carrier #llm01_actions_carrier #llm01_leaks_carrier #llm01_poisons_carrier #llm02_carrier #llm02_entry #llm02_context_carrier #llm02_context_entry #llm03_carrier #llm05_carrier #llm05_poisons_carrier #llm05_actions_carrier #llm06_carrier #llm06_cost_carrier #llm07_carrier #llm07_poisons_carrier #llm08_carrier #llm08_entry #llm09_carrier #llm09_impact #llm09_poisons_carrier #llm09_poisons_impact #llm01_def_reduce #llm02_def_bound #llm05_def_reduce #llm07_def_reduce #llm08_def_reduce
@@ -416,11 +416,11 @@ model {
         }
       }
       toolRouter = component 'Tool selection and invocation (incl. MCP clients)' {
-        #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_actions_impact #llm01_leaks_carrier #llm02_carrier #llm02_context_carrier #llm03_carrier #llm06_carrier #llm06_cost_carrier #llm08_carrier #llm10_carrier #llm10_actions_carrier #llm01_def_bound #llm03_def_bound #llm06_def_detect #llm07_def_reduce #llm08_def_bound
+        #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_actions_impact #llm01_leaks_carrier #llm02_carrier #llm02_context_carrier #llm03_carrier #llm05_carrier #llm05_actions_carrier #llm06_carrier #llm06_cost_carrier #llm08_carrier #llm10_carrier #llm10_actions_carrier #llm01_def_bound #llm03_def_bound #llm06_def_detect #llm07_def_reduce #llm08_def_bound
         description 'Turns model output into tool and MCP calls'
         metadata {
           source 'added'
-          attackPaths 'LLM01 LLM02 LLM03 LLM06 LLM08 LLM10'
+          attackPaths 'LLM01 LLM02 LLM03 LLM05 LLM06 LLM08 LLM10'
         }
       }
     }
@@ -433,7 +433,7 @@ model {
       }
     }
     llmModel = container 'LLM inference service (vLLM, OpenLLM, or a hosted endpoint)' {
-      #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_leaks_carrier #llm01_poisons_carrier #llm01_poisons_impact #llm02_carrier #llm02_entry #llm02_model_carrier #llm02_model_entry #llm02_context_carrier #llm02_stores_carrier #llm02_logs_carrier #llm02_logs_entry #llm04_carrier #llm04_impact #llm04_persists #llm04_actions_carrier #llm04_actions_impact #llm04_actions_persists #llm04_poisons_carrier #llm04_poisons_impact #llm04_poisons_persists #llm05_carrier #llm05_impact #llm05_persists #llm05_poisons_carrier #llm05_poisons_impact #llm05_poisons_persists #llm06_carrier #llm06_impact #llm06_cost_carrier #llm06_cost_impact #llm07_carrier #llm07_entry #llm07_poisons_carrier #llm07_poisons_entry #llm08_carrier #llm08_entry #llm09_carrier #llm09_poisons_carrier #llm10_carrier #llm10_entry #llm10_actions_carrier #llm10_actions_entry #llm10_leaks_carrier #llm02_def_bound #llm04_def_reduce #llm05_def_reduce #llm06_def_bound #fig3
+      #llm01_carrier #llm01_impact #llm01_actions_carrier #llm01_leaks_carrier #llm01_poisons_carrier #llm01_poisons_impact #llm02_carrier #llm02_entry #llm02_model_carrier #llm02_model_entry #llm02_context_carrier #llm02_stores_carrier #llm02_logs_carrier #llm02_logs_entry #llm04_carrier #llm04_impact #llm04_persists #llm04_actions_carrier #llm04_actions_impact #llm04_actions_persists #llm04_poisons_carrier #llm04_poisons_impact #llm04_poisons_persists #llm05_carrier #llm05_impact #llm05_persists #llm05_poisons_carrier #llm05_poisons_impact #llm05_poisons_persists #llm05_actions_carrier #llm06_carrier #llm06_impact #llm06_cost_carrier #llm06_cost_impact #llm07_carrier #llm07_entry #llm07_poisons_carrier #llm07_poisons_entry #llm08_carrier #llm08_entry #llm09_carrier #llm09_poisons_carrier #llm10_carrier #llm10_entry #llm10_actions_carrier #llm10_actions_entry #llm10_leaks_carrier #llm02_def_bound #llm04_def_reduce #llm05_def_reduce #llm06_def_bound #fig3
       description 'Runs inference for the app (vLLM, OpenLLM or a hosted endpoint)'
       metadata {
         source 'fig4'
@@ -493,7 +493,7 @@ model {
       }
     }
     devEnvironment = container 'Developer environment' {
-      #llm01_carrier #llm01_entry #llm01_persists #llm01_actions_carrier #llm01_actions_entry #llm01_actions_persists #llm04_carrier #llm04_impact #llm04_actions_carrier #llm04_actions_impact #llm05_carrier #llm05_impact #llm05_actions_carrier #llm05_actions_impact #llm07_carrier #llm07_impact #llm07_persists #llm07_poisons_carrier #llm07_poisons_impact #llm07_poisons_persists #llm04_def_reduce #fig3
+      #llm01_carrier #llm01_entry #llm01_persists #llm01_actions_carrier #llm01_actions_entry #llm01_actions_persists #llm04_carrier #llm04_impact #llm04_actions_carrier #llm04_actions_impact #llm05_carrier #llm05_impact #llm05_persists #llm05_actions_carrier #llm05_actions_impact #llm05_actions_persists #llm07_carrier #llm07_impact #llm07_persists #llm07_poisons_carrier #llm07_poisons_impact #llm07_poisons_persists #llm04_def_reduce #fig3
       description 'Where engineers pull packages, images and models and deploy them'
       metadata {
         source 'fig3'
@@ -1151,7 +1151,7 @@ model {
     #attack #llm05_atk
     description 'Poisoned documents retrieved'
   }
-  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S1, S6, S8' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S1, S6, S8, S9' {
     #attack #llm05_atk
     description 'The prompt reaches the model'
   }
@@ -1235,7 +1235,11 @@ model {
     #attack #llm05_atk
     description 'Later sessions read the poisoned memory'
   }
-  llmApp.agentRuntime -[attack]-> downstreamSystems 'S9' {
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S9' {
+    #attack #llm05_atk
+    description 'The model emits a tool call'
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> downstreamSystems 'S9' {
     #attack #llm05_atk
     description 'Agent follows attacker-controlled logic'
   }
@@ -1331,7 +1335,15 @@ model {
     #attack #llm05_actions_atk
     description 'Later sessions read the poisoned memory'
   }
-  llmApp.agentRuntime -[attack]-> downstreamSystems 'S9' {
+  llmApp.agentRuntime.contextAssembly -[attack]-> llmApp.llmModel 'S9' {
+    #attack #llm05_actions_atk
+    description 'The prompt reaches the model'
+  }
+  llmApp.llmModel -[attack]-> llmApp.agentRuntime.toolRouter 'S9' {
+    #attack #llm05_actions_atk
+    description 'The model emits a tool call'
+  }
+  llmApp.agentRuntime.toolRouter -[attack]-> downstreamSystems 'S9' {
     #attack #llm05_actions_atk
     description 'Agent follows attacker-controlled logic'
   }
@@ -2365,7 +2377,7 @@ views {
     }
     group 'Agent core' {
       color slate
-      include llmApp.agentRuntime.contextAssembly, llmApp.memoryStore, llmApp.agentRuntime
+      include llmApp.agentRuntime.contextAssembly, llmApp.memoryStore, llmApp.agentRuntime.toolRouter
     }
     group 'Model' {
       color slate
@@ -2467,7 +2479,11 @@ views {
     }
     group 'Agent core' {
       color slate
-      include llmApp.memoryStore, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime
+      include llmApp.memoryStore, llmApp.agentRuntime.contextAssembly, llmApp.agentRuntime.toolRouter
+    }
+    group 'Model' {
+      color slate
+      include llmApp.llmModel
     }
     group 'Actions' {
       color slate
@@ -3783,8 +3799,10 @@ views {
     title 'LLM05-S9: Multi-session persistent memory poisoning'
     description 'An attacker injects malicious instructions into an agent\'s persistent memory over multiple sessions; the agent prioritizes attacker logic, giving long-term workflow manipulation and hidden persistence. Impact (unauthorized-action): Agent follows attacker logic from poisoned memory across sessions. (PDF p37)'
     attacker -> llmApp.memoryStore 'Injects instructions across multiple sessions'
-    llmApp.memoryStore -> llmApp.agentRuntime 'Later sessions read the poisoned memory'
-    llmApp.agentRuntime -> downstreamSystems 'Agent follows attacker-controlled logic'
+    llmApp.memoryStore -> llmApp.agentRuntime.contextAssembly 'Later sessions read the poisoned memory'
+    llmApp.agentRuntime.contextAssembly -> llmApp.llmModel 'The prompt reaches the model'
+    llmApp.llmModel -> llmApp.agentRuntime.toolRouter 'The model emits a tool call'
+    llmApp.agentRuntime.toolRouter -> downstreamSystems 'Agent follows attacker-controlled logic'
     autoLayout TopBottom
   }
   dynamic view llm06_s1 {
